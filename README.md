@@ -93,9 +93,15 @@ public/                  Lo que se publica
 fuentes/                 Texto extraído de los PDF oficiales
 scripts/extraer.py       Extracción y verificación
 scripts/plantilla.py     Menú, pie, aviso de cookies y metadatos de todas las páginas
+scripts/imagenes.js      Imágenes para compartir el sitio y el repositorio
 ```
 
 Para cambiar el menú, el pie o el título de una página, edita `scripts/plantilla.py` y ejecuta `python3 scripts/plantilla.py`.
+
+Para rehacer las imágenes, ejecuta `node scripts/imagenes.js` (requiere Playwright). Genera dos:
+
+- `public/assets/compartir.png`, la que sale al compartir el sitio. Si cambia, sube el número de `?v=` en `scripts/plantilla.py`.
+- `.github/social-preview.png`, la que sale al compartir el repositorio. GitHub no la toma sola: súbela en *Settings > General > Social preview*.
 
 ## Accesibilidad y cookies
 

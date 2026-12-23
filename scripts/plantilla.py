@@ -26,6 +26,7 @@ PAGINAS = {
 MENU = [('explorar', 'Explorar'), ('cambios', 'Qué cambió'), ('obras', 'Obras y contratos'), ('personal', 'Personal'), ('datos', 'Datos'), ('como-funciona', 'Cómo funciona'), ('aportar', 'Aportar')]
 MONEDA = '<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#b98a3c"/><circle cx="16" cy="16" r="10" fill="#eef4f4"/></svg>'
 
+# Al cambiar compartir.png, sube el número de ?v= para que las redes no muestren la imagen anterior.
 def meta(p):
     t, d = map(html.escape, PAGINAS[p]); url = f"{SITIO}/{'' if p == 'index' else p}"
     return f'''
@@ -40,10 +41,10 @@ def meta(p):
 <meta property="og:title" content="{t}">
 <meta property="og:description" content="{d}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITIO}/assets/compartir.png">
+<meta property="og:image" content="{SITIO}/assets/compartir.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="De cada 100 pesos del presupuesto de Tijuana, 56 son para su personal">
+<meta property="og:image:alt" content="El presupuesto de Tijuana, en números fáciles de leer: $12,699.9 millones en 2026. De cada 100 pesos, 56 pagan al personal.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/estilo.css">
