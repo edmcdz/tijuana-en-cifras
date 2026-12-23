@@ -1,5 +1,9 @@
 # Cómo aportar
 
+## Enviar un mensaje
+
+Si no programas, sigue la [guía paso a paso](https://presupuesto-tijuana.pages.dev/aportar#mensaje).
+
 ## Reportar un error
 
 Abre un issue con el dato que ves, el correcto y el documento oficial con su página.

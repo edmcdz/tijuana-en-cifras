@@ -38,10 +38,21 @@
 <!--/cabecera-->
 <main id="contenido" tabindex="-1">
 <section class="banda titular"><div class="intro"><h1>Cualquier persona puede aportar</h1><p>El sitio, los datos y el programa que los genera están a la vista en <a href="https://github.com/edmcdz/tijuana-en-cifras">GitHub</a>. Cada cambio queda registrado con su autor y su motivo.</p></div>
-<ul class="preguntas"><li><a href="https://github.com/edmcdz/tijuana-en-cifras/issues/new?template=dato-incorrecto.yml">Reportar un dato incorrecto</a><p>Di qué está mal, cuál es el dato correcto y en qué documento y página aparece.</p></li>
+<ul class="preguntas"><li><a href="https://github.com/edmcdz/tijuana-en-cifras/issues/new?template=mensaje.yml">Enviar un mensaje o pregunta</a><p>Una duda o un comentario, con tus propias palabras.</p></li>
+<li><a href="https://github.com/edmcdz/tijuana-en-cifras/issues/new?template=dato-incorrecto.yml">Reportar un dato incorrecto</a><p>Di qué está mal, cuál es el dato correcto y en qué documento y página aparece.</p></li>
 <li><a href="https://github.com/edmcdz/tijuana-en-cifras/issues/new?template=idea.yml">Proponer una idea</a><p>Una explicación más clara, otra función u otro año de datos.</p></li></ul>
-<p class="nota fuente">Necesitas una cuenta gratuita de GitHub. Tu usuario y lo que escribas serán públicos: no incluyas datos personales.</p></section>
-<section class="banda"><div class="texto"><h2>Con un cambio propio</h2><ol><li>Haz un fork del repositorio y edita los archivos. Los textos están en <code>public/*.html</code> (el menú y el pie, en <code>scripts/plantilla.py</code>); obras y contratos, en <code>public/datos/*.csv</code>.</li><li>Si tocas datos, ejecuta el extractor para volver a verificar las sumas:</li></ol>
+<p class="nota fuente">Necesitas una cuenta gratuita de GitHub. <a href="#mensaje">Te explicamos cómo hacerlo</a>, sin tecnicismos.</p></section>
+<section class="banda suave" id="mensaje"><div class="texto"><h2>Cómo enviar un mensaje, paso a paso</h2>
+<p>Los mensajes se reciben en GitHub, una página donde vive este proyecto. Ahí a cada mensaje se le llama “issue”. Funciona como un foro: tú escribes, cualquiera puede leer y la respuesta queda a la vista de todos.</p>
+<ol><li><strong>Crea tu cuenta.</strong> Entra a <a href="https://github.com/signup">github.com/signup</a> y regístrate gratis con tu correo. Si ya tienes cuenta, inicia sesión.</li>
+<li><strong>Confirma tu correo.</strong> GitHub te envía un código. Escríbelo para terminar.</li>
+<li><strong>Abre el formulario.</strong> Vuelve a esta página y toca <a href="https://github.com/edmcdz/tijuana-en-cifras/issues/new?template=mensaje.yml">Enviar un mensaje o pregunta</a>.</li>
+<li><strong>Escribe.</strong> Pon un título corto y tu mensaje. Si hablas de una cifra, di en qué página la viste.</li>
+<li><strong>Envíalo.</strong> Toca el botón verde, que puede decir “Create” o “Submit new issue”.</li></ol>
+<p>La página de GitHub está en inglés, pero puedes escribir en español. Para ver si ya te respondieron, revisa <a href="https://github.com/edmcdz/tijuana-en-cifras/issues">la lista de mensajes</a>; GitHub también puede avisarte por correo.</p>
+<p><strong>Todo lo que escribas será público,</strong> junto con tu nombre de usuario. No incluyas teléfonos, direcciones ni otros datos personales.</p></div></section>
+
+<section class="banda"><div class="texto"><h2>Si sabes programar, envía un cambio</h2><ol><li>Haz un fork del repositorio y edita los archivos. Los textos están en <code>public/*.html</code> (el menú y el pie, en <code>scripts/plantilla.py</code>); obras y contratos, en <code>public/datos/*.csv</code>.</li><li>Si tocas datos, ejecuta el extractor para volver a verificar las sumas:</li></ol>
 <pre><code>python3 scripts/extraer.py
 python3 -m http.server 8000 -d public</code></pre>
 <ol start="3"><li>Revisa el resultado en <code>localhost:8000</code> y envía un pull request con el enlace a la fuente oficial.</li></ol>

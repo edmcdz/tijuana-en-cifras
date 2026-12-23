@@ -112,8 +112,8 @@ Correcciones, mejoras de texto, diseño y nuevos años son bienvenidos. Lee [CON
 ## Pendientes
 
 - [ ] Presupuesto 2027
-- [ ] Ley de Ingresos: de dónde viene el dinero
-- [ ] Gasto ejercido según la Cuenta Pública
+- [ ] Ley de Ingresos: de dónde viene el dinero ([PDF 2026](https://www.tijuana.gob.mx/dependencias/tesoreria/cp/2026/LI-TJBC_E-2026.pdf))
+- [ ] Gasto ejercido según la Cuenta Pública ([cierre 2025](https://www.tijuana.gob.mx/dependencias/tesoreria/cp/2025_I.aspx), PDF escaneados)
 - [ ] Serie histórica ajustada por inflación
 
 ## Créditos
