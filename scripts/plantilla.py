@@ -12,7 +12,7 @@ OFICIAL = 'https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/
 
 # archivo: (título, descripción)
 PAGINAS = {
- 'index': ('Presupuesto Tijuana: el dinero de la ciudad en números fáciles de leer', 'Una iniciativa personal y abierta para entender en qué planea gastar Tijuana $12,699.9 millones en 2026, con cifras claras y fuentes oficiales.'),
+ 'index': ('Presupuesto Tijuana: el dinero de la ciudad en números fáciles de leer', '¿En qué se gastará el dinero de nuestra ciudad? Mira cuánto va a sueldos, seguridad, obras y servicios en 2026, con fuentes oficiales.'),
  'explorar': ('Explorar el presupuesto 2026 | Presupuesto Tijuana', 'Busca y recorre los 5,154 renglones del presupuesto 2026 de Tijuana por dependencia, tipo de gasto o propósito.'),
  'cambios': ('Qué cambió en el presupuesto | Presupuesto Tijuana', 'Cómo ha cambiado el presupuesto de Tijuana de 2020 a 2026 y qué partidas suben o bajan frente a 2025.'),
  'obras': ('Obras y contratos 2026 | Presupuesto Tijuana', 'Las 37 obras y estudios del programa anual 2026 de Tijuana, por tipo y delegación, y los contratos de varios años.'),
