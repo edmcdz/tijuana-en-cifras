@@ -1,0 +1,23 @@
+# Cómo aportar
+
+## Reportar un error
+
+Abre un issue con el dato que ves, el correcto y el documento oficial con su página.
+
+## Proponer un cambio
+
+1. Haz un fork y crea una rama.
+2. Edita. Los textos están en los `.html`; obras y contratos, en `datos/*.csv`. Los demás datos se generan.
+3. Si tocaste datos, `fuentes/` o el extractor, ejecuta `python3 scripts/extraer.py`. Debe terminar en `OK`.
+4. Revisa el sitio con `python3 -m http.server 8000`, también en ancho de teléfono.
+5. Envía el pull request con el enlace a la fuente.
+
+## Agregar un año
+
+Descarga los PDF de la Tesorería, conviértelos con `pdftotext -layout documento.pdf` y guarda el texto en `fuentes/` con el año al inicio. Después adapta los nombres y las reglas en `scripts/extraer.py`: el formato cambia un poco cada año.
+
+## Neutralidad
+
+- Toda cifra lleva fuente oficial y se puede volver a calcular.
+- Sin nombres de funcionarios, logotipos, lemas ni colores de partidos o administraciones.
+- Se describe lo que dicen los documentos, sin calificar el gasto.

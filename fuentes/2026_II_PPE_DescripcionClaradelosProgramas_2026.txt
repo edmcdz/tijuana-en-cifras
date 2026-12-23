@@ -1,0 +1,59 @@
+              H. AYUNTAMIENTO DE TIJUANA
+              PROYECTO DE PRESUPUESTO DE EGRESOS
+              EJERCICIO FISCAL 2026
+              Descripción Clara de los Programas
+
+Programa                                                               Clasif.Progamatica   Funcional         Aprobado
+
+1          PRESIDENCIA MUNICIPAL                                               2E               1.3.1     360,206,629.97
+2          SEMOVIS                                                             2E               2.2.1      94,038,597.83
+3          SOCIEDAD DE TIJUANA MAS HUMANISTA                                   2E               2.6.8      13,675,712.00
+4          TODOS POR LA CULTURA                                                3F               2.4.2       4,700,186.06
+5          PROGRAMA INTEGRAL DE IGUALDAD Y DERECHOS DE LAS MUJERES             2E               2.7.1       4,061,186.06
+7          DIRECCIÓN DE TECNOLOGÍAS DE LA INFORMACIÓN                          2E               1.8.5      84,043,413.60
+8          EFICIENCIA DE LA ADMINISTRACIÓN PÚBLICA                             4R               1.3.4     187,190,664.04
+9          AGENCIA DIGITAL                                                     2E               1.8.5       4,700,186.06
+10         SINDICATURA PROCURADORA                                             4O               1.3.4     189,421,456.80
+14         SISTEMA JURÍDICO MUNICIPAL                                          2E               1.3.5      85,892,090.41
+17         INSPECCIÓN Y VERIFICACIÓN MUNICIPAL                                 3G               3.9.1      95,994,819.87
+19         PROTECCIÓN CIVIL                                                    2E               1.7.2      23,968,439.27
+21         CONDUCCIÓN DE LAS POLÍTICAS PÚBLICAS                                2E               1.8.1     294,671,932.56
+24         ADMINISTRACIÓN Y FINANZAS MUNICIPALES                               4M               1.5.2       4,698,777.39
+25         TESORERÍA DE LA SECRETARÍA DE FINANZAS                              4M               1.5.2     774,811,656.72
+26         ADMINISTRACIÓN EFICIENTE Y TRANSPARENTE                             4M               1.5.2   2,573,014,415.85
+28         FORTAMUN                                                            2E               1.7.1   1,383,070,897.05
+29         SEGURIDAD                                                           2E               1.7.1     803,579,425.22
+31         BOMBEROS                                                            3N               1.7.2     490,106,081.75
+33         ESTANCIA MUNICIPAL DE INFRACTORES                                   2E               1.7.3      26,276,806.59
+35         SERVICIOS DE PROTECCIÓN COMERCIAL Y DE VIGILANCIA AUXILIAR          2E               1.7.1     227,246,750.04
+37         DESARROLLO TERRITORIAL Y URBANO                                     2E               2.2.1     202,888,453.33
+38         ADMINISTRACIÓN URBANA                                               2E               2.2.1      83,435,234.46
+39         CATASTRO MUNICIPAL                                                  2E               2.2.1      92,549,377.49
+41         FONDO DE APORTACIONES PARA LA INFRAESTRUCTURA SOCIAL RAMO 33        5I               2.2.1     349,657,881.00
+42         OBRAS E INFRAESTRUCTURA URBANA MUNICIPAL                            2E               2.2.1     942,478,128.12
+43         PROTECCIÓN AL AMBIENTE                                              3G               2.1.6      12,432,261.06
+44         SERVICIOS PÚBLICOS MUNICIPALES                                      2E               2.2.1   2,230,014,889.36
+48         COORDINACIÓN POLÍTICA SOCIAL                                        2E               2.6.9     138,714,120.10
+50         SALUD PÚBLICA                                                       2E               2.3.1     109,539,251.95
+55         PROMOCIÓN DE LA INVERSIÓN Y FOMENTO AL EMPLEO                       3F               3.1.1      30,832,628.92
+56         FIDEICOMISO FONDOS TIJUANA                                          3F               3.1.1      97,000,000.00
+57         EDUCACIÓN                                                           2E               2.5.6     336,671,312.37
+59         DELEGACIÓN MUNICIPAL LA PRESA ABELARDO L. RODRÍGUEZ                 2E               2.2.2      40,250,528.58
+60         CONDUCCIÓN DE LAS POLÍTICAS PÚBLICAS DELEGACIÓN MUNICIPAL CENTRO    2E               2.2.6      24,342,237.26
+61         CERRO COLORADO                                                      2E               2.2.2      36,801,659.36
+62         DELEGACIÓN SAN ANTONIO DE LOS BUENOS                                2E               2.2.2      55,607,249.23
+64         DELEGACIÓN LA MESA                                                  2E               2.2.2      51,313,252.99
+65         DELEGACIÓN MUNICIPAL SÁNCHEZ TABOADA                                2E               2.2.2      24,484,338.42
+66         DELEGACIÓN PLAYAS DE TIJUANA                                        2E               2.2.2      50,559,723.38
+67         FOMENTOS DE PROGRAMAS SOCIALES                                      2E               2.2.2      43,581,370.96
+68         TRIBUNAL UNITARIO CONTENCIOSO ADMINISTRATIVO MUNICIPAL              3G               1.2.1       3,217,966.24
+69         PROGRAMA DE PRESERVACIÓN Y LIMPIEZA ZOFEMAT                         5C               2.1.4         270,000.00
+100        DELEGACIÓN MUNICIPAL LA PRESA ESTE                                  2E               2.2.2      17,897,325.28
+
+      TOTAL PROGRAMAS                                                                                   12,699,909,315.00
+
+
+
+
+                                                                                                          Página:      1
+

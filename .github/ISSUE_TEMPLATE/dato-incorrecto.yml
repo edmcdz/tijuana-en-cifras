@@ -1,0 +1,16 @@
+name: Dato incorrecto
+description: Una cifra o un nombre no coincide con el documento oficial
+title: "Dato: "
+body:
+  - type: input
+    id: donde
+    attributes: {label: "¿Dónde aparece?", placeholder: "Explorar, Seguridad, partida 26101"}
+    validations: {required: true}
+  - type: textarea
+    id: dato
+    attributes: {label: "¿Qué dice y qué debería decir?"}
+    validations: {required: true}
+  - type: input
+    id: fuente
+    attributes: {label: "Documento oficial y página", placeholder: "Enlace al PDF, página 12"}
+    validations: {required: true}

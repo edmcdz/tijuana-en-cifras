@@ -1,2 +1,98 @@
-# tijuanapresupuesto_web
-Sitio web para mostrar presupuesto de Tijuana.
+# Presupuesto Tijuana
+
+**¿En qué se gasta el dinero de Tijuana?** Un sitio ciudadano, independiente y sin partido que convierte los PDF del presupuesto de egresos municipal en un explorador claro y en datos abiertos.
+
+> En 2026 el municipio planea gastar **$12,699,909,315**. De cada 100 pesos, 56 pagan al personal, 20 son servicios y rentas, y 7 son obra pública.
+
+## Qué puedes hacer
+
+- Ver cómo se reparte cada 100 pesos.
+- Bajar de dependencia a unidad y partida, o entrar por tipo de gasto o por propósito.
+- Buscar por palabra entre 319 unidades, 227 partidas y 44 programas.
+- Comparar 2026 con 2025 y ver la serie desde 2020.
+- Consultar obras, contratos plurianuales y plazas.
+- Descargar todo en CSV o JSON.
+
+## Verlo en tu computadora
+
+No requiere instalación ni compilación, solo un servidor local:
+
+```bash
+python3 -m http.server 8000
+```
+
+Abre <http://localhost:8000>.
+
+## Datos
+
+| Archivo | Contenido |
+|---|---|
+| `datos/presupuesto-tijuana-2026.csv` | 5,154 renglones: dependencia, unidad, programa, función, partida y monto |
+| `datos/partidas-2025-2026.csv` | Monto de cada partida en ambos años y su definición oficial |
+| `datos/historico-por-capitulo.csv` | Total por capítulo, 2020 a 2026 |
+| `datos/obras-2026.csv` | Programa anual de obra pública, **editable a mano** |
+| `datos/contratos-plurianuales.csv` | Contratos de varios años, **editable a mano** |
+| `datos/presupuesto.json` | Lo que usa el sitio |
+
+Salvo los dos marcados, los archivos los genera `scripts/extraer.py`. No los edites directamente.
+
+<details>
+<summary>Columnas de <code>presupuesto-tijuana-2026.csv</code></summary>
+
+| Columna | Significado |
+|---|---|
+| `ramo`, `dependencia` | Clave y nombre de la dependencia o fondo |
+| `unidad`, `unidad_nombre_oficial` | Unidad ejecutora, tal como aparece en el PDF |
+| `programa`, `programa_nombre` | Programa presupuestario |
+| `funcion` | Clave funcional (finalidad.función.subfunción) |
+| `capitulo`, `partida`, `partida_nombre` | Clasificación por objeto del gasto |
+| `monto_2026` | Pesos corrientes |
+
+</details>
+
+## Cómo se verifican las cifras
+
+`scripts/extraer.py` usa solo la biblioteca estándar de Python y lee los textos de `fuentes/`, obtenidos de los PDF con `pdftotext -layout`.
+
+```bash
+python3 scripts/extraer.py
+```
+
+Para 2026 compara al centavo cada unidad, dependencia, partida, programa y función, además del total. Las obras se comparan con el presupuesto de su unidad. Si algo no cuadra, se detiene sin generar datos. En años anteriores tolera centavos de redondeo que ya vienen en los originales.
+
+## Fuentes
+
+[Presupuesto de Egresos, Tesorería Municipal de Tijuana](https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/presupuestoEgresos.aspx), consultado el 23 de diciembre de 2026. La lista por documento está en [`como-funciona.html`](como-funciona.html).
+
+## Límites
+
+- Es el **proyecto** de presupuesto: lo planeado, no lo gastado.
+- Los pesos son corrientes, sin ajuste por inflación.
+- No incluye ingresos ni el gasto interno de los organismos paramunicipales.
+- 2027 se agregará cuando la Tesorería publique los documentos.
+
+## Estructura
+
+```text
+index.html            Sitio principal
+como-funciona.html    Método, fuentes y cómo aportar
+assets/               Estilos, código y tipografía
+datos/                Datos abiertos
+fuentes/              Texto extraído de los PDF oficiales
+scripts/extraer.py    Extracción y verificación
+```
+
+## Aportar
+
+Correcciones, mejoras de texto, diseño y nuevos años son bienvenidos. Lee [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Pendientes
+
+- [ ] Presupuesto 2027
+- [ ] Ley de Ingresos: de dónde viene el dinero
+- [ ] Gasto ejercido según la Cuenta Pública
+- [ ] Serie histórica ajustada por inflación
+
+## Créditos
+
+Tipografía [Archivo](https://github.com/Omnibus-Type/Archivo), de Omnibus-Type, con licencia SIL OFL 1.1. Este proyecto no pertenece al Ayuntamiento de Tijuana ni a ningún partido.
