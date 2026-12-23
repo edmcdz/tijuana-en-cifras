@@ -20,6 +20,10 @@ Abre un issue con el dato que ves, el correcto y el documento oficial con su pá
 
 Descarga los PDF de la Tesorería, conviértelos con `pdftotext -layout documento.pdf` y guarda el texto en `fuentes/` con el año al inicio. Después adapta los nombres y las reglas en `scripts/extraer.py`: el formato cambia un poco cada año.
 
+## Licencia
+
+Al enviar un cambio aceptas que se publique con las licencias del proyecto: [MIT](LICENSE) para el código y [CC BY 4.0](LICENCIA-DATOS.md) para textos y datos.
+
 ## Neutralidad
 
 - Toda cifra lleva fuente oficial y se puede volver a calcular. No se aceptan notas de prensa como fuente.
