@@ -109,7 +109,7 @@ La meta es WCAG 2.2 AA: navegación con teclado, contraste, texto que crece sin 
 
 ## Publicación
 
-El sitio se publica con Cloudflare Pages desde la rama `main`, sin compilación. El directorio de salida es `public`. Si cambia el dominio, cambia `SITIO` en `scripts/plantilla.py`, ejecútalo y reemplaza la dirección en `public/index.html`, `public/datos.html`, `public/robots.txt` y `public/sitemap.xml`.
+El sitio se publica con Cloudflare Pages desde la rama `main`, sin compilación. El directorio de salida es `public`. Si cambia el dominio, cambia `SITIO` en `scripts/plantilla.py`, ejecútalo y reemplaza la dirección en `public/index.html`, `public/datos.html`, `public/robots.txt`, `public/sitemap.xml`, `scripts/imagenes.js`, `CONTRIBUTING.md`, `LICENCIA-DATOS.md` y este README. Después rehaz las imágenes, porque llevan la dirección escrita.
 
 ## Aportar
 
