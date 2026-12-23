@@ -21,6 +21,7 @@ PAGINAS = {
  'como-funciona': ('Cómo funciona y fuentes | Presupuesto Tijuana', 'De dónde salen las cifras del presupuesto de Tijuana, cómo se verifican contra los PDF oficiales y qué límites tienen.'),
  'glosario': ('Glosario | Presupuesto Tijuana', 'Qué significan partida, ramo, unidad ejecutora, FORTAMUN y otras palabras del presupuesto, en lenguaje sencillo.'),
  'aportar': ('Cómo aportar | Presupuesto Tijuana', 'Reporta un error, propón una idea o envía un cambio. Presupuesto Tijuana está abierto a cualquier persona.'),
+ '404': ('Página no encontrada | Presupuesto Tijuana', 'Esta página no existe.'),
  'privacidad': ('Privacidad y cookies | Presupuesto Tijuana', 'Qué datos se tratan en Presupuesto Tijuana y qué cookies puede haber: sin registro, publicidad ni rastreadores propios.'),
 }
 MENU = [('explorar', 'Explorar'), ('cambios', 'Qué cambió'), ('obras', 'Obras y contratos'), ('personal', 'Personal'), ('datos', 'Datos'), ('como-funciona', 'Cómo funciona'), ('aportar', 'Aportar')]
@@ -62,9 +63,10 @@ def cabecera(p):
 </section>
 <header class="barra"><div>
 <a class="marca" href="index.html"{' aria-current="page"' if p == 'index' else ''}>{MONEDA}Presupuesto Tijuana</a>
-<button class="boton" id="menu-boton" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+<button class="boton" id="menu-boton" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menú</button>
 <nav id="menu" aria-label="Principal">{''.join(liga(k, t, p) for k, t in MENU)}</nav>
 </div></header>
+<div class="telon"></div>
 '''
 
 def pie(p):
@@ -78,6 +80,11 @@ def pie(p):
 </div></footer>
 '''
 
+# La página 404 aparece en cualquier dirección: sus enlaces parten de la raíz y no se indexa.
+def absoluta(h):
+    h = re.sub(r'<(link rel="canonical"|meta property="og:url")[^>]*>\n', '', h)
+    return re.sub(r'(href|src)="(?!https?:|#|/)', r'\1="/', h).replace('<title>', '<meta name="robots" content="noindex">\n<title>')
+
 def pone(s, marca, h):
     if f'<!--{marca}-->' not in s: sys.exit('ERROR: falta la marca ' + marca)
     return re.sub(f'<!--{marca}-->.*?<!--/{marca}-->', lambda _: f'<!--{marca}-->{h}<!--/{marca}-->', s, flags=re.S)
@@ -86,7 +93,7 @@ if __name__ == '__main__':
     viejas = []
     for p in PAGINAS:
         f = PUB/f'{p}.html'; s = n = f.read_text(encoding='utf-8')
-        for m, h in (('meta', meta(p)), ('cabecera', cabecera(p)), ('pie', pie(p))): n = pone(n, m, h)
+        for m, h in (('meta', meta(p)), ('cabecera', cabecera(p)), ('pie', pie(p))): n = pone(n, m, absoluta(h) if p == '404' else h)
         if n != s: viejas.append(p)
         if '--revisa' not in sys.argv: f.write_text(n, encoding='utf-8')
     if '--revisa' in sys.argv and viejas: sys.exit('ERROR: ejecuta scripts/plantilla.py; no están al día: ' + ', '.join(viejas))

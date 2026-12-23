@@ -62,10 +62,12 @@ const iniciar = D => {
   // Cada nivel es una entrada del historial: el botón Atrás sube de nivel y la dirección se puede compartir.
   const hash = () => '#' + [vista, ...ruta.map(k => k.replaceAll('.', '_'))].join('-');
   const guarda = () => { if (location.hash !== hash()) history.pushState(null, '', hash()); document.title = `${$('titulo').textContent} | Presupuesto Tijuana 2026`; };
-  const ve = (v, r) => { vista = v; ruta = r; todas = false; abierta = null; $('copiado').textContent = ''; $('q').value = ''; resultados(); pinta(); guarda(); };
+  const ve = (v, r) => { vista = v; ruta = r; todas = false; abierta = null; $('copiado').textContent = ''; $('q').value = ''; resultados(); $('filas').classList.add('crece'); pinta(); guarda(); };
   const desdeHash = h => { const [v, ...r] = h.split('-'); if (!VISTAS[v]) return false; const k = r.map(x => x.replaceAll('_', '.'));
     let l = filas; const L = VISTAS[v].L; if (k.length >= L.length) return false;
     for (const [i, x] of k.entries()) { l = l.filter(f => L[i].k(f) === x); if (!l.length) return false; } ve(v, k); return true; };
+  // Al abrir una definición o la lista completa, los renglones que ya se ven no repiten su entrada.
+  const quieta = () => $('filas').classList.remove('crece');
   const foco = () => { $('arbol').scrollIntoView(); $('titulo').focus({preventScroll: true}); };
 
   const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -91,12 +93,13 @@ const iniciar = D => {
   $('filas').onclick = e => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.k) { ve(vista, [...ruta, b.dataset.k]); foco(); }
     else if (b.dataset.u) { ve('quien', [b.dataset.u.slice(0, 2), b.dataset.u]); foco(); }
-    else { abierta = abierta === b.dataset.d ? null : b.dataset.d; const d = b.dataset.d; pinta(); $('filas').querySelector(`[data-d="${d}"]`).focus({preventScroll: true}); } };
-  $('mas').onclick = () => { todas = true; pinta(); $('filas').children[15].querySelector('button').focus(); };
+    else { abierta = abierta === b.dataset.d ? null : b.dataset.d; const d = b.dataset.d; quieta(); pinta(); $('filas').querySelector(`[data-d="${d}"]`).focus({preventScroll: true}); } };
+  $('mas').onclick = () => { todas = true; quieta(); pinta(); $('filas').children[15].querySelector('button').focus(); };
   if (navigator.clipboard) { $('copia').hidden = false; $('copia').onclick = () => navigator.clipboard.writeText(location.origin + location.pathname + hash()).then(() => 'Enlace copiado.', () => 'No se pudo copiar. Copia la dirección del navegador.').then(t => { $('copiado').textContent = t; }); }
   $('q').oninput = resultados;
   $('halla').onclick = e => { const b = e.target.closest('button'); if (b) { ve(...hallados[+b.dataset.h].ir); foco(); } };
   addEventListener('popstate', () => { const h = location.hash.slice(1); if (h ? desdeHash(h) : (vista = 'quien', ruta = [], todas = false, abierta = null, pinta(), true)) foco(); });
+  if (!$('filas').getAnimations?.({subtree: true}).some(a => a.playState === 'running')) quieta();
   pinta(); $('buscador').classList.add('listo');
   const h = location.hash.slice(1); if (h && h !== 'contenido' && desdeHash(h)) foco();
 
