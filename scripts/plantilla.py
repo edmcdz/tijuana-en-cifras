@@ -6,7 +6,7 @@ import html, re, sys
 from pathlib import Path
 
 PUB = Path(__file__).resolve().parent.parent/'public'
-SITIO = 'https://presupuesto-tijuana.emachuca.me'
+SITIO = 'https://presupuesto-tijuana.pages.dev'
 REPO = 'https://github.com/edmcdz/tijuana-en-cifras'
 OFICIAL = 'https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/presupuestoEgresos.aspx'
 

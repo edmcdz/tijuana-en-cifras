@@ -1,6 +1,6 @@
 # Presupuesto Tijuana
 
-**Sitio:** <https://presupuesto-tijuana.emachuca.me>
+**Sitio:** <https://presupuesto-tijuana.pages.dev>
 
 **¿En qué se gasta el dinero de Tijuana?** Un sitio ciudadano, independiente y sin partido que convierte los PDF del presupuesto de egresos municipal en un explorador claro y en datos abiertos.
 
