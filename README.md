@@ -66,7 +66,7 @@ Para 2026 compara al centavo cada unidad, dependencia, partida, programa y funci
 
 ## Límites
 
-- Es el **proyecto** de presupuesto: lo planeado, no lo gastado.
+- Es lo planeado, no lo gastado. Cabildo aprobó el proyecto por unanimidad y por el mismo total el 13 de noviembre de 2025 ([Acta 32](https://www.tijuana.gob.mx/dependencias/cabildo/documentos/ACTA_32_XXV_13%20de%20Noviembre%20de%202025.pdf), página 31).
 - Los pesos son corrientes, sin ajuste por inflación.
 - No incluye ingresos ni el gasto interno de los organismos paramunicipales.
 - 2027 se agregará cuando la Tesorería publique los documentos.

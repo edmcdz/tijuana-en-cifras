@@ -18,6 +18,6 @@ Descarga los PDF de la Tesorería, conviértelos con `pdftotext -layout document
 
 ## Neutralidad
 
-- Toda cifra lleva fuente oficial y se puede volver a calcular.
+- Toda cifra lleva fuente oficial y se puede volver a calcular. No se aceptan notas de prensa como fuente.
 - Sin nombres de funcionarios, logotipos, lemas ni colores de partidos o administraciones.
 - Se describe lo que dicen los documentos, sin calificar el gasto.
