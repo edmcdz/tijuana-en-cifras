@@ -1,35 +1,48 @@
 <!DOCTYPE html>
 <html lang="es-MX">
 <head>
+<!--meta-->
 <meta charset="utf-8">
-<title>Cómo funciona y fuentes | Presupuesto Tijuana</title>
-<meta name="claude:search" content="Página que explica de dónde salen las cifras del explorador del presupuesto de Tijuana, cómo se verifican, qué límites tienen, qué datos se pueden descargar y cómo proponer cambios en Git. Metodología y fuentes, en texto y tablas.">
-<meta name="description" content="De dónde salen las cifras del presupuesto de Tijuana, cómo se verifican contra los PDF oficiales, qué límites tienen, cómo descargarlas y cómo proponer cambios en Git.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="canonical" href="https://presupuesto-tijuana.emachuca.me/como-funciona">
+<title>Cómo funciona y fuentes | Presupuesto Tijuana</title>
+<meta name="description" content="De dónde salen las cifras del presupuesto de Tijuana, cómo se verifican contra los PDF oficiales y qué límites tienen.">
+<link rel="canonical" href="https://presupuesto-tijuana.pages.dev/como-funciona">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta property="og:site_name" content="Presupuesto Tijuana">
 <meta property="og:title" content="Cómo funciona y fuentes | Presupuesto Tijuana">
-<meta property="og:description" content="De dónde salen las cifras del presupuesto de Tijuana, cómo se verifican contra los PDF oficiales, qué límites tienen, cómo descargarlas y cómo proponer cambios en Git.">
-<meta property="og:url" content="https://presupuesto-tijuana.emachuca.me/como-funciona">
-<meta property="og:image" content="https://presupuesto-tijuana.emachuca.me/assets/compartir.png">
+<meta property="og:description" content="De dónde salen las cifras del presupuesto de Tijuana, cómo se verifican contra los PDF oficiales y qué límites tienen.">
+<meta property="og:url" content="https://presupuesto-tijuana.pages.dev/como-funciona">
+<meta property="og:image" content="https://presupuesto-tijuana.pages.dev/assets/compartir.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="De cada 100 pesos del presupuesto de Tijuana, 56 son para su personal">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b4753'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23e9f4f4'/%3E%3C/svg%3E">
+<link rel="icon" href="assets/icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/estilo.css">
+<script src="assets/base.js"></script>
+<!--/meta-->
 </head>
 <body>
-<header class="barra"><div><a class="marca" href="index.html">Presupuesto Tijuana</a><nav aria-label="Secciones"><a href="index.html#cien-pesos">De cada $100</a><a href="index.html#explorar">Explorar</a><a href="index.html#cambios">Qué cambió</a><a href="index.html#obras-y-contratos">Obra y contratos</a><a href="como-funciona.html" aria-current=page>Cómo funciona</a></nav></div></header>
-<main>
-<section class="banda"><div class="intro"><h1>Cómo funciona este sitio</h1><p>Tomamos los PDF del presupuesto que publica la Tesorería de Tijuana, los convertimos en datos abiertos y comprobamos que las sumas coincidan con el total oficial. Cualquiera puede revisar el proceso, descargar los datos y proponer correcciones.</p></div>
+<!--cabecera-->
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<section class="aviso" id="aviso" aria-label="Aviso de cookies">
+<p><strong>Aquí no hay cookies de publicidad ni de rastreo.</strong> Cloudflare, que aloja el sitio, puede poner cookies de seguridad estrictamente necesarias. <a href="privacidad.html#cookies">Ver detalle de cookies</a></p>
+<button class="boton" id="aviso-ok" type="button">Entendido</button>
+</section>
+<header class="barra"><div>
+<a class="marca" href="index.html"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#b98a3c"/><circle cx="16" cy="16" r="10" fill="#eef4f4"/></svg>Presupuesto Tijuana</a>
+<button class="boton" id="menu-boton" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+<nav id="menu" aria-label="Principal"><a href="explorar.html">Explorar</a><a href="cambios.html">Qué cambió</a><a href="obras.html">Obras y contratos</a><a href="personal.html">Personal</a><a href="datos.html">Datos</a><a href="como-funciona.html" aria-current="page">Cómo funciona</a><a href="aportar.html">Aportar</a></nav>
+</div></header>
+<!--/cabecera-->
+<main id="contenido" tabindex="-1">
+<section class="banda titular"><div class="intro"><h1>Cómo funciona este sitio</h1><p>Tomamos los PDF del presupuesto que publica la Tesorería de Tijuana, los convertimos en datos abiertos y comprobamos que las sumas coincidan con el total oficial. Cualquiera puede revisar el proceso, descargar los datos y proponer correcciones.</p></div>
 <div class="texto"><h2>Del PDF a la pantalla</h2>
 <ol><li>Se descargan los documentos de la <a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/presupuestoEgresos.aspx">página de egresos de la Tesorería</a> y se convierten a texto.</li>
 <li>Un programa lee los 5,154 renglones del desglose por unidad y partida.</li>
 <li>El programa suma por unidad, dependencia, partida, programa y función, y compara cada suma con la impresa en los PDF. Si en 2026 algo difiere por un centavo, se detiene y no genera datos.</li>
-<li>El sitio dibuja todo desde el archivo resultante. No hay base de datos, cuentas ni rastreadores propios. Cloudflare, que aloja el sitio, puede usar cookies técnicas: lo explica la <a href="privacidad.html">política de privacidad</a>.</li></ol></div></section>
+<li>El sitio dibuja todo desde el archivo resultante. No hay base de datos ni cuentas.</li></ol></div></section>
 
 <section class="banda" id="limites"><div class="texto"><h2>Lo que debes saber de las cifras</h2>
 <ul><li>Son el presupuesto planeado. No muestran lo que se gastó ni si se gastó bien.</li>
@@ -39,35 +52,26 @@
 <li>“Personal”, “Servicios y rentas” y otros títulos cortos son nuestros. El nombre oficial del capítulo aparece al lado en el explorador.</li></ul>
 <h3>Detalles que encontramos en los documentos</h3>
 <ul><li>La partida 21103 aparece sin nombre, y en partidas globales también sin código ($1,109,000). La identificamos con el desglose por unidad y el nombre que lleva en 2025: “Otros equipos menores diversos”.</li>
-<li>El programa de obra trae dos listas alternativas para el Departamento de Control de Obra, ambas por $297.0 mdp más estudios. Usamos la que coincide con el presupuesto por partida. La otra repartía ese dinero en más vialidades y no incluía los centros de transferencia.</li>
+<li>El programa de obra trae dos listas alternativas para el Departamento de Control de Obra, ambas por $297.0 millones más estudios. Usamos la que coincide con el presupuesto por partida. La otra repartía ese dinero en más vialidades y no incluía los centros de transferencia.</li>
 <li>Seis partidas no tienen una definición legible en el clasificador y así se indica.</li>
 <li>En los documentos de 2020, 2023 y 2025 hay diferencias de uno o dos centavos por redondeo.</li></ul></div></section>
 
-<section class="banda" id="fuentes"><div class="texto"><h2>Fuentes</h2><div class="scroll"><table><thead><tr><th>Documento oficial</th><th>Para qué se usa</th></tr></thead><tbody><tr><td><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/2026/LDPEGP/PPE_PorUnidadEjecutorayPartida.pdf">Unidad ejecutora y partida 2026</a></td><td>Base de todo el explorador (330 páginas)</td></tr><tr><td><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/2026/LDPEGP/PPE_ClasificacionAdministrativa.pdf">Clasificación administrativa 2026</a></td><td>Verificación por dependencia</td></tr><tr><td><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/2026/LDPEGP/PPE_PorPartidasGlobales.pdf">Partidas globales 2026</a></td><td>Verificación por partida</td></tr><tr><td><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/2026/LDPEGP/PPE_PorObjetodelGasto_CapituloyConcepto.pdf">Objeto del gasto 2026</a></td><td>Capítulos y conceptos</td></tr><tr><td><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/2026/LDPEGP/PPE_ClasificacionFuncional_FinalidadyFuncion.pdf">Clasificación funcional 2026</a></td><td>Finalidad y función</td></tr><tr><td><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/2026/II/PPE_DescripcionClaradelosProgramas_2026.pdf">Descripción clara de los programas 2026</a></td><td>Programas y su función</td></tr><tr><td><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/2026/XV/ClasificadorporObjetodelGastodeTJBC_2026.pdf">Clasificador por objeto del gasto 2026</a></td><td>Definición de cada partida</td></tr><tr><td><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/2026/VIII-IX/ComparativoPresupuesto_2025-2026.pdf">Comparativo 2025-2026</a></td><td>Presupuesto 2025 modificado</td></tr><tr><td><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/2026/XIII/ProgramaAnualdeObraPublica_2026.pdf">Programa anual de obra pública 2026</a></td><td>Lista de obras (escaneado, transcrito a mano)</td></tr><tr><td><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/2026/XIV/C-PLURIANUALES2026.pdf">Contratos plurianuales 2026</a></td><td>Contratos, montos y vigencia</td></tr><tr><td><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/2026/XII/ComparativodePlazas_2025-2026.pdf">Comparativo de plazas 2025-2026</a></td><td>Plazas por tipo</td></tr><tr><td><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/2025/LDPEGP/PPE_PorPartidasGlobales.pdf">Partidas globales 2025</a></td><td>Comparación de partidas</td></tr><tr><td><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/presupuestoEgresos.aspx">Objeto del gasto 2020 a 2025</a></td><td>Serie histórica; un documento por año en la página de la Tesorería</td></tr><tr><td><a href="https://www.tijuana.gob.mx/dependencias/cabildo/documentos/ACTA_32_XXV_13%20de%20Noviembre%20de%202025.pdf">Acta 32 de Cabildo, 13 de noviembre de 2025</a></td><td>Aprobación del presupuesto 2026: total, 44 programas y 9,974 plazas (Dictamen XXV-HDA-022/2025)</td></tr><tr><td><a href="https://www.tijuana.gob.mx/dependencias/cabildo/documentos/ACTA_54_XXV_14%20de%20Noviembre%20de%202026.pdf">Acta 54 de Cabildo, 14 de noviembre de 2026</a></td><td>Estado del presupuesto 2027</td></tr><tr><td><a href="https://www.tijuana.gob.mx/dependencias/Cabildo/actas_de_cabildo.aspx">Listado de actas de Cabildo</a></td><td>Consulta de las actas publicadas</td></tr></tbody></table></div>
+<section class="banda" id="fuentes"><div class="texto"><h2>Fuentes</h2><div class="scroll" tabindex="0" role="region" aria-label="Documentos oficiales"><table><thead><tr><th>Documento oficial</th><th>Para qué se usa</th></tr></thead><tbody><tr><td><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/2026/LDPEGP/PPE_PorUnidadEjecutorayPartida.pdf">Unidad ejecutora y partida 2026</a></td><td>Base de todo el explorador (330 páginas)</td></tr><tr><td><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/2026/LDPEGP/PPE_ClasificacionAdministrativa.pdf">Clasificación administrativa 2026</a></td><td>Verificación por dependencia</td></tr><tr><td><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/2026/LDPEGP/PPE_PorPartidasGlobales.pdf">Partidas globales 2026</a></td><td>Verificación por partida</td></tr><tr><td><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/2026/LDPEGP/PPE_PorObjetodelGasto_CapituloyConcepto.pdf">Objeto del gasto 2026</a></td><td>Capítulos y conceptos</td></tr><tr><td><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/2026/LDPEGP/PPE_ClasificacionFuncional_FinalidadyFuncion.pdf">Clasificación funcional 2026</a></td><td>Finalidad y función</td></tr><tr><td><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/2026/II/PPE_DescripcionClaradelosProgramas_2026.pdf">Descripción clara de los programas 2026</a></td><td>Programas y su función</td></tr><tr><td><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/2026/XV/ClasificadorporObjetodelGastodeTJBC_2026.pdf">Clasificador por objeto del gasto 2026</a></td><td>Definición de cada partida</td></tr><tr><td><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/2026/VIII-IX/ComparativoPresupuesto_2025-2026.pdf">Comparativo 2025-2026</a></td><td>Presupuesto 2025 modificado</td></tr><tr><td><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/2026/XIII/ProgramaAnualdeObraPublica_2026.pdf">Programa anual de obra pública 2026</a></td><td>Lista de obras (escaneado, transcrito a mano)</td></tr><tr><td><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/2026/XIV/C-PLURIANUALES2026.pdf">Contratos plurianuales 2026</a></td><td>Contratos, montos y vigencia</td></tr><tr><td><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/2026/XII/ComparativodePlazas_2025-2026.pdf">Comparativo de plazas 2025-2026</a></td><td>Plazas por tipo</td></tr><tr><td><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/2025/LDPEGP/PPE_PorPartidasGlobales.pdf">Partidas globales 2025</a></td><td>Comparación de partidas</td></tr><tr><td><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/presupuestoEgresos.aspx">Objeto del gasto 2020 a 2025</a></td><td>Serie histórica; un documento por año en la página de la Tesorería</td></tr><tr><td><a href="https://www.tijuana.gob.mx/dependencias/cabildo/documentos/ACTA_32_XXV_13%20de%20Noviembre%20de%202025.pdf">Acta 32 de Cabildo, 13 de noviembre de 2025</a></td><td>Aprobación del presupuesto 2026: total, 44 programas y 9,974 plazas (Dictamen XXV-HDA-022/2025)</td></tr><tr><td><a href="https://www.tijuana.gob.mx/dependencias/cabildo/documentos/ACTA_54_XXV_14%20de%20Noviembre%20de%202026.pdf">Acta 54 de Cabildo, 14 de noviembre de 2026</a></td><td>Estado del presupuesto 2027</td></tr><tr><td><a href="https://www.tijuana.gob.mx/dependencias/Cabildo/actas_de_cabildo.aspx">Listado de actas de Cabildo</a></td><td>Consulta de las actas publicadas</td></tr></tbody></table></div>
 <p class="nota">Consultados el 23 de diciembre de 2026. El único dato ajeno al Ayuntamiento es la población del Censo 2020 del INEGI, para el cálculo por habitante. No usamos notas de prensa.</p></div></section>
 
-<section class="banda" id="datos"><div class="texto"><h2>Descarga los datos</h2><p>Los CSV abren en Excel, Numbers o Google Sheets.</p>
-<div class="scroll"><table><thead><tr><th>Archivo</th><th>Contenido</th></tr></thead><tbody>
-<tr><td><a href="datos/presupuesto-tijuana-2026.csv">presupuesto-tijuana-2026.csv</a></td><td>Los 5,154 renglones: dependencia, unidad, programa, función, partida y monto</td></tr>
-<tr><td><a href="datos/partidas-2025-2026.csv">partidas-2025-2026.csv</a></td><td>Cada partida con su monto en ambos años y su definición oficial</td></tr>
-<tr><td><a href="datos/historico-por-capitulo.csv">historico-por-capitulo.csv</a></td><td>Total por capítulo de 2020 a 2026</td></tr>
-<tr><td><a href="datos/obras-2026.csv">obras-2026.csv</a></td><td>Programa anual de obra pública</td></tr>
-<tr><td><a href="datos/contratos-plurianuales.csv">contratos-plurianuales.csv</a></td><td>Contratos de varios años</td></tr>
-<tr><td><a href="datos/presupuesto.json">presupuesto.json</a></td><td>Todo lo anterior en un archivo para programadores</td></tr></tbody></table></div></div></section>
 
-<section class="banda" id="aportar"><div class="texto"><h2>Propón cambios directamente en Git</h2>
-<p>El sitio, los datos y el programa que los genera viven en <a href="https://github.com/edmcdz/tijuana-en-cifras">un repositorio de GitHub</a>. Puedes corregir una cifra, mejorar una explicación, sumar otro año o arreglar el diseño. Cada cambio queda registrado con su autor y su motivo.</p>
-<h3>Sin programar</h3><ol><li>Abre un <a href="https://github.com/edmcdz/tijuana-en-cifras/issues/new/choose">reporte en GitHub</a>.</li><li>Di qué dato está mal, cuál es el correcto y en qué documento y página aparece.</li></ol>
-<h3>Con un cambio propio</h3><ol><li>Haz un fork del repositorio y edita los archivos. Los textos están en <code>public/*.html</code>; obras y contratos, en <code>public/datos/*.csv</code>.</li><li>Si tocas datos, ejecuta el extractor para volver a verificar las sumas:</li></ol>
-<pre><code>python3 scripts/extraer.py
-python3 -m http.server 8000 -d public</code></pre>
-<ol start="3"><li>Revisa el resultado en <code>localhost:8000</code> y envía un pull request con el enlace a la fuente oficial.</li></ol>
-<h3>Reglas para mantenerlo neutral</h3><ul><li>Toda cifra lleva fuente oficial y se puede volver a calcular. No se aceptan notas de prensa como fuente.</li><li>No usamos nombres de funcionarios, logotipos, lemas ni colores de partidos o administraciones.</li><li>Describimos lo que dicen los documentos. No calificamos si un gasto es bueno o malo.</li></ul></div></section>
+
+
+<section class="banda"><div class="texto"><h2>Compruébalo por tu cuenta</h2><ul><li id="datos"><a href="datos.html">Descarga los datos</a> en CSV o JSON.</li><li id="aportar"><a href="aportar.html">Reporta un error o propón un cambio</a>.</li></ul></div></section>
 </main>
+<!--pie-->
 <footer class="banda pie"><div>
-<h3>Presupuesto Tijuana es un sitio ciudadano e independiente</h3>
-<p>Es un proyecto personal sin fines de lucro. No pertenece al Ayuntamiento ni a ningún partido. Las cifras salen de los documentos que publica la Tesorería Municipal. Si algo no coincide, manda el documento oficial.</p>
-<p><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/presupuestoEgresos.aspx">Documentos oficiales</a>, <a href="como-funciona.html">cómo funciona</a>, <a href="privacidad.html">privacidad</a>, <a href="https://github.com/edmcdz/tijuana-en-cifras">código y datos en GitHub</a>.</p>
+<div><h2>Un sitio ciudadano e independiente</h2>
+<p>Es una iniciativa personal, sin fines de lucro. No pertenece al Ayuntamiento ni a ningún partido. Las cifras salen de los documentos de la Tesorería Municipal; si algo no coincide, manda el documento oficial.</p></div>
+<nav aria-label="Datos del presupuesto"><h3>Consulta</h3><a href="explorar.html">Explorar</a><a href="cambios.html">Qué cambió</a><a href="obras.html">Obras y contratos</a><a href="personal.html">Personal</a><a href="datos.html">Datos</a></nav>
+<nav aria-label="Sobre el sitio"><h3>El proyecto</h3><a href="como-funciona.html" aria-current="page">Cómo funciona</a><a href="aportar.html">Aportar</a><a href="glosario.html">Glosario</a><a href="privacidad.html">Privacidad y cookies</a></nav>
+<nav aria-label="Enlaces externos"><h3>Verifica</h3><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/presupuestoEgresos.aspx">Documentos oficiales</a><a href="https://github.com/edmcdz/tijuana-en-cifras">Código en GitHub</a><a href="https://github.com/edmcdz/tijuana-en-cifras/issues/new/choose">Reportar un error</a></nav>
 </div></footer>
+<!--/pie-->
 </body>
 </html>

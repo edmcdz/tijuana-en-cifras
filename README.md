@@ -1,6 +1,6 @@
 # Presupuesto Tijuana
 
-**Sitio:** <https://presupuesto-tijuana.emachuca.me>
+**Sitio:** <https://presupuesto-tijuana.pages.dev>
 
 **¿En qué se gasta el dinero de Tijuana?** Un sitio ciudadano, independiente y sin partido que convierte los PDF del presupuesto de egresos municipal en un explorador claro y en datos abiertos.
 
@@ -13,6 +13,7 @@
 - Buscar por palabra entre 319 unidades, 227 partidas y 44 programas.
 - Comparar 2026 con 2025 y ver la serie desde 2020.
 - Consultar obras, contratos plurianuales y plazas.
+- Compartir el enlace a cualquier nivel del explorador.
 - Descargar todo en CSV o JSON.
 
 ## Verlo en tu computadora
@@ -34,7 +35,7 @@ Abre <http://localhost:8000>.
 | `public/datos/historico-por-capitulo.csv` | Total por capítulo, 2020 a 2026 |
 | `public/datos/obras-2026.csv` | Programa anual de obra pública, **editable a mano** |
 | `public/datos/contratos-plurianuales.csv` | Contratos de varios años, **editable a mano** |
-| `public/datos/presupuesto.json` | Lo que usa el sitio |
+| `public/datos/presupuesto.json` | Lo que usa el explorador |
 
 Salvo los dos marcados, los archivos los genera `scripts/extraer.py`. No los edites directamente.
 
@@ -60,7 +61,7 @@ Salvo los dos marcados, los archivos los genera `scripts/extraer.py`. No los edi
 python3 scripts/extraer.py
 ```
 
-Para 2026 compara al centavo cada unidad, dependencia, partida, programa y función, además del total. Las obras se comparan con el presupuesto de su unidad. Si algo no cuadra, se detiene sin generar datos. En años anteriores tolera centavos de redondeo que ya vienen en los originales.
+Para 2026 compara al centavo cada unidad, dependencia, partida, programa y función, además del total. Las obras se comparan con el presupuesto de su unidad. Si algo no cuadra, se detiene sin generar datos. También escribe las cifras en el HTML, entre marcas como `<!--obras-->`: no las edites a mano. En años anteriores tolera centavos de redondeo que ya vienen en los originales.
 
 ## Fuentes
 
@@ -77,18 +78,32 @@ Para 2026 compara al centavo cada unidad, dependencia, partida, programa y funci
 
 ```text
 public/                  Lo que se publica
-  index.html             Sitio principal
-  como-funciona.html     Método, fuentes y cómo aportar
-  privacidad.html        Política de privacidad y cookies
+  index.html             Presentación del proyecto y datos clave
+  explorar.html          Buscador y desglose completo
+  cambios.html           2020 a 2026 y comparación con 2025
+  obras.html             Obras y contratos plurianuales
+  personal.html          Plazas y gasto de personal
+  datos.html             Descargas
+  como-funciona.html     Método, límites y fuentes
+  glosario.html          Palabras del presupuesto
+  aportar.html           Cómo participar
+  privacidad.html        Privacidad y cookies
   assets/                Estilos, código y tipografía
   datos/                 Datos abiertos
 fuentes/                 Texto extraído de los PDF oficiales
 scripts/extraer.py       Extracción y verificación
+scripts/plantilla.py     Menú, pie, aviso de cookies y metadatos de todas las páginas
 ```
+
+Para cambiar el menú, el pie o el título de una página, edita `scripts/plantilla.py` y ejecuta `python3 scripts/plantilla.py`.
+
+## Accesibilidad y cookies
+
+La meta es WCAG 2.2 AA: navegación con teclado, contraste, texto que crece sin romperse, modo oscuro y contenido legible sin JavaScript. El sitio no pone cookies propias; solo recuerda en `localStorage` que cerraste el aviso. Si agregas algo que guarde datos o cargue recursos de terceros, actualiza `privacidad.html` y el aviso.
 
 ## Publicación
 
-El sitio se publica con Cloudflare Pages desde la rama `main`, sin compilación. El directorio de salida es `public`. Si cambia el dominio, reemplaza `https://presupuesto-tijuana.emachuca.me` en `public/*.html`, `public/robots.txt` y `public/sitemap.xml`.
+El sitio se publica con Cloudflare Pages desde la rama `main`, sin compilación. El directorio de salida es `public`. Si cambia el dominio, cambia `SITIO` en `scripts/plantilla.py`, ejecútalo y reemplaza la dirección en `public/index.html`, `public/datos.html`, `public/robots.txt` y `public/sitemap.xml`.
 
 ## Aportar
 
@@ -97,8 +112,8 @@ Correcciones, mejoras de texto, diseño y nuevos años son bienvenidos. Lee [CON
 ## Pendientes
 
 - [ ] Presupuesto 2027
-- [ ] Ley de Ingresos: de dónde viene el dinero
-- [ ] Gasto ejercido según la Cuenta Pública
+- [ ] Ley de Ingresos: de dónde viene el dinero ([PDF 2026](https://www.tijuana.gob.mx/dependencias/tesoreria/cp/2026/LI-TJBC_E-2026.pdf))
+- [ ] Gasto ejercido según la Cuenta Pública ([cierre 2025](https://www.tijuana.gob.mx/dependencias/tesoreria/cp/2025_I.aspx), PDF escaneados)
 - [ ] Serie histórica ajustada por inflación
 
 ## Créditos

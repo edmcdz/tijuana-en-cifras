@@ -1,0 +1,10 @@
+name: Mensaje o pregunta
+description: Una duda o un comentario, con tus propias palabras. No necesitas saber de programación
+title: "Mensaje: "
+body:
+  - type: markdown
+    attributes: {value: "Tu mensaje será público. No escribas teléfonos, direcciones ni otros datos personales."}
+  - type: textarea
+    id: mensaje
+    attributes: {label: "¿Qué nos quieres decir o preguntar?", description: "Si hablas de una página del sitio, pega su enlace."}
+    validations: {required: true}

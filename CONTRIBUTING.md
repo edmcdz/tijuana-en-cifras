@@ -1,5 +1,9 @@
 # Cómo aportar
 
+## Enviar un mensaje
+
+Si no programas, sigue la [guía paso a paso](https://presupuesto-tijuana.pages.dev/aportar#mensaje).
+
 ## Reportar un error
 
 Abre un issue con el dato que ves, el correcto y el documento oficial con su página.
@@ -7,9 +11,9 @@ Abre un issue con el dato que ves, el correcto y el documento oficial con su pá
 ## Proponer un cambio
 
 1. Haz un fork y crea una rama.
-2. Edita. Los textos están en `public/*.html`; obras y contratos, en `public/datos/*.csv`. Los demás datos se generan.
+2. Edita. Los textos están en `public/*.html`; obras y contratos, en `public/datos/*.csv`. Los demás datos se generan. El menú, el pie y los títulos se editan en `scripts/plantilla.py`; ejecútalo después.
 3. Si tocaste datos, `fuentes/` o el extractor, ejecuta `python3 scripts/extraer.py`. Debe terminar en `OK`.
-4. Revisa el sitio con `python3 -m http.server 8000 -d public`, también en ancho de teléfono.
+4. Revisa el sitio con `python3 -m http.server 8000 -d public`, también en ancho de teléfono, con el teclado y en modo oscuro.
 5. Envía el pull request con el enlace a la fuente.
 
 ## Agregar un año
