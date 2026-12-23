@@ -116,6 +116,10 @@ Correcciones, mejoras de texto, diseño y nuevos años son bienvenidos. Lee [CON
 - [ ] Gasto ejercido según la Cuenta Pública ([cierre 2025](https://www.tijuana.gob.mx/dependencias/tesoreria/cp/2025_I.aspx), PDF escaneados)
 - [ ] Serie histórica ajustada por inflación
 
+## Licencia
+
+El código usa [MIT](LICENSE). Los textos y los datos preparados usan [CC BY 4.0](LICENCIA-DATOS.md): puedes reutilizarlos dando crédito a Presupuesto Tijuana. Los documentos oficiales de `fuentes/` no son nuestros y quedan fuera.
+
 ## Créditos
 
 Tipografía [Archivo](https://github.com/Omnibus-Type/Archivo), de Omnibus-Type, con licencia SIL OFL 1.1. Este proyecto no pertenece al Ayuntamiento de Tijuana ni a ningún partido.
