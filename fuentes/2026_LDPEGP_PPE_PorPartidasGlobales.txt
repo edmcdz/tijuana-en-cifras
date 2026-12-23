@@ -1,0 +1,284 @@
+               H. AYUNTAMIENTO DE TIJUANA
+               PROYECTO DE PRESUPUESTO DE EGRESOS
+               EJERCICIO FISCAL 2026
+               Partidas Globales
+
+Partida                                                                                                 Aprobado
+
+10000     SERVICIOS PERSONALES
+11101     Dietas y retribuciones                                                                      21,898,541.37
+11301     Sueldo tabular personal permanente                                                       1,769,266,228.05
+12101     Honorarios asimilables a salarios                                                          179,284,671.11
+12201     Sueldo tabular personal eventual                                                           237,004,744.92
+12301     Servicio social a estudiantes y profesionistas                                                 350,000.00
+13101     Primas por años de servicios efectivos prestados                                            11,541,511.78
+13102     Prima de antigüedad                                                                         51,700,000.00
+13201     Prima dominical                                                                             10,190,130.42
+13202     Prima vacacional                                                                           115,145,101.32
+13203     Gratificación de fin de año                                                                475,770,191.98
+13301     Tiempo extraordinario                                                                       74,663,223.81
+13302     Días festivos                                                                               51,071,212.99
+13401     Compensaciones                                                                             219,337,307.30
+14101     Aportaciones patronales de servicio médico                                                 465,730,287.29
+14102     Aportaciones patronales de fondo de pensiones                                              338,648,166.46
+14103     Aportaciones patronales de accidente de trabajo                                             27,633,019.14
+14201     Aportaciones patronales INFONAVIT y FOVISSSTE                                               32,200,000.00
+14401     Seguro de vida                                                                              10,000,000.00
+15201     Indemnizaciones                                                                              1,145,000.00
+15302     Pensiones y jubilaciones por convenio otros                                                100,000,000.00
+15401     Canasta básica                                                                              99,749,013.95
+15402     Bono de transporte                                                                          66,792,883.00
+15403     Previsión social múltiple                                                                  726,908,519.72
+15405     Bono por buena disposición                                                                  34,631,728.00
+15406     Fomento educativo                                                                           66,792,883.00
+15409     Compensación por adquisición de material didáctico                                           1,787,579.44
+15410     Servicios curriculares                                                                       6,296,093.76
+15411     Asignación docente                                                                           2,157,053.36
+15412     Otras prestaciones contractuales                                                           102,828,284.55
+15501     Inscripción en cursos para el personal                                                         100,000.00
+15901     Otras prestaciones                                                                       1,788,748,543.62
+17101     Estimulo por productividad                                                                  35,067,000.00
+17102     Carrera magisterial                                                                          6,064,224.04
+17103     Estímulos al personal                                                                       30,142,248.63
+                                                                                                   7,160,645,393.01
+20000     MATERIALES Y SUMINISTROS
+                                                                                                      1,109,000.00
+21101     Materiales y útiles de oficina                                                             25,439,526.85
+21102     Equipos menores de oficina                                                                  5,991,322.88
+21201     Materiales y útiles de impresión y reproducción                                             1,374,097.89
+21301     Material estadístico y geográfico                                                           1,535,000.00
+21401     Materiales, útiles y equipos menores de tecnologías de la información y comunicaciones     16,361,620.30
+21501     Material impreso y de apoyo informativo                                                     1,291,600.42
+21601     Material de limpieza                                                                       19,278,350.92
+21701     Material didáctico                                                                            594,063.00
+21801     Material para credencialización                                                               455,000.00
+22102     Alimentación de personas en centros de readaptación social                                  2,300,000.00
+22104     Alimentación de personal                                                                   23,043,599.90
+22105     Agua y hielo para consumo humano                                                            2,124,851.67
+22106     Artículos de cafetería                                                                      3,709,260.86
+22108     Alimentos para eventos                                                                      1,738,593.29
+22201     Alimentación de animales                                                                    1,759,000.00
+22301     Utensilios para el servicio de alimentación                                                   395,095.75
+23501     Productos químicos, farmacéuticos y de laboratorio adquiridos como materia prima                5,000.00
+23601     Productos metálicos y a base de minerales no metálicos adquiridos como materia prima            1,000.00
+23701     Productos de cuero, piel, plástico y hule adquiridos como materia prima                         1,000.00
+24101     Productos minerales no metálicos                                                            7,136,723.84
+24201     Cemento y productos de concreto                                                             5,495,356.34
+24301     Cal, yeso y productos de yeso                                                               2,399,514.05
+24401     Madera y productos de madera                                                                4,351,732.76
+24501     Vidrio y productos de vidrio                                                                1,786,174.30
+24601     Material eléctrico                                                                         38,295,368.56
+                                                                                                    Página:      1
+               H. AYUNTAMIENTO DE TIJUANA
+               PROYECTO DE PRESUPUESTO DE EGRESOS
+               EJERCICIO FISCAL 2026
+               Partidas Globales
+
+Partida                                                                                                                  Aprobado
+
+20000     MATERIALES Y SUMINISTROS
+24701     Artículos metálicos para la construcción                                                                    16,018,937.09
+24801     Materiales complementarios                                                                                   2,136,804.00
+24901     Otros materiales y artículos de construcción y reparación                                                   41,816,515.92
+24902     Material Asfáltico                                                                                          75,210,255.37
+25101     Productos químicos básicos                                                                                      27,000.00
+25201     Fertilizantes, pesticidas y otros agroquímicos                                                               2,650,450.00
+25301     Medicinas y productos farmacéuticos                                                                         33,379,417.12
+25401     Materiales, accesorios y suministros médicos                                                                10,014,510.00
+25402     Instrumental médico y de laboratorio                                                                            33,750.00
+25501     Materiales, accesorios y suministros de laboratorio                                                             65,000.00
+25601     Fibras sintéticas, hules, plásticos y derivados                                                              4,033,438.08
+25901     Otros productos químicos                                                                                         6,060.00
+26101     Combustibles                                                                                               325,276,667.31
+26102     Lubricantes y aditivos                                                                                      18,088,565.55
+27101     Vestuario y uniformes                                                                                       36,024,815.75
+27201     Ropa de protección personal                                                                                 18,313,292.80
+27301     Artículos deportivos                                                                                            88,450.00
+27401     Productos textiles                                                                                              52,500.00
+27501     Blancos y otros productos textiles, excepto prendas de vestir                                                  145,000.00
+28201     Materiales para armamento de seguridad pública                                                                 240,000.00
+28301     Prendas de protección para seguridad pública y nacional                                                      8,241,679.12
+29101     Herramientas menores                                                                                        10,276,628.67
+29201     Refacciones y accesorios menores de edificios                                                                1,991,661.50
+29301     Refacciones y accesorios menores de mobiliario y equipo de administración                                      297,474.05
+29302     Refacciones y accesorios menores de mobiliario y equipo educacional y recreativo                                95,268.60
+29401     Refacciones y accesorios menores de equipo de cómputo y tecnologías de la información                        2,178,788.96
+29501     Refacciones y accesorios menores de equipo e instrumental médico y de laboratorio                                4,000.00
+29601     Refacciones y accesorios menores de equipo de transporte                                                    41,578,188.63
+29602     Refacciones y accesorios para equipo de transporte de seguridad pública                                     72,847,158.52
+29803     Refacciones y accesorios menores de maquinaria y equipo de construcción                                      5,183,070.71
+29804     Refacciones y accesorios menores de sistemas de aire acondicionado, calefacción y refrigeración              3,280,472.52
+29805     Refacciones y accesorios menores de equipo de comunicación y telecomunicación                                  165,200.00
+29806     Refacciones y accesorios de equipos de generación eléctrica y aparatos electrónicos                            962,240.00
+29807     Refacciones y accesorios de herramientas y máquinas-herramientas                                             2,381,312.00
+29808     Refacciones y accesorios menores de otros equipos                                                           30,280,980.00
+                                                                                                                     931,357,405.85
+30000     SERVICIOS GENERALES
+31101     Servicio de energía eléctrica                                                                              168,583,434.50
+31201     Gas butano y propano                                                                                           215,150.00
+31301     Servicio de agua potable                                                                                    72,012,500.00
+31401     Servicio telefónico tradicional                                                                              6,535,000.00
+31501     Servicios de telefonía celular                                                                                 360,000.00
+31601     Servicios de telecomunicaciones y satélites                                                                  1,082,994.58
+31701     Servicio de acceso a internet, redes y procesamiento de información                                         14,162,000.00
+31801     servicio postal, telégrafo y mensajería                                                                        385,354.00
+32101     Arrendamiento de terrenos                                                                                    1,048,790.00
+32201     Arrendamientos de edificios y locales                                                                       21,150,155.83
+32301     Arrendamiento de mobiliario y equipo de administración, educacional, recreativo y de bienes informáticos       941,505.60
+32401     Arrendamiento de equipo e instrumental médico y de laboratorio                                               1,805,000.00
+32501     Arrendamiento de Equipo de Transporte                                                                      316,310,583.24
+32601     Arrendamiento de maquinaria y herramientas                                                                 661,317,658.36
+32901     Otros arrendamientos                                                                                       153,987,652.50
+33101     Servicios legales y asesorías en materia jurídica, económica y contable                                     96,951,959.38
+33102     Honorarios por servicios de auditorías                                                                      15,100,000.00
+33103     Gastos por documentación de servicios legales                                                                   67,000.00
+33201     Servicios y asesorías en materia de ingeniería, arquitectura y diseño                                       21,177,754.44
+33301     Servicios de consultoría administrativa y procesos                                                          54,075,000.00
+33302     Servicios de consultoría en tecnologías de la información                                                   45,958,792.93
+33303     Servicios de consultoría científica y técnica                                                                3,405,000.00
+33401     Servicios de capacitación                                                                                   16,249,099.00
+33601     Servicios de apoyo administrativo y fotocopiado                                                             18,218,368.20
+33602     Servicios de impresión                                                                                      22,817,054.69
+                                                                                                                     Página:     2
+               H. AYUNTAMIENTO DE TIJUANA
+               PROYECTO DE PRESUPUESTO DE EGRESOS
+               EJERCICIO FISCAL 2026
+               Partidas Globales
+
+Partida                                                                                                                   Aprobado
+
+30000     SERVICIOS GENERALES
+33603     Servicios de impresión del informe de labores                                                                 1,381,924.00
+33604     Otros servicios de apoyo administrativo                                                                         584,724.75
+33801     Servicio de vigilancia y monitoreo                                                                           90,700,060.00
+33901     Estudios de mercado                                                                                           1,909,620.00
+33903     Subrogaciones                                                                                                55,691,536.41
+33905     Otros servicios profesionales, científicos y técnicos                                                         1,050,000.00
+34101     Intereses, comisiones y servicios bancarios                                                                  12,000,000.00
+34102     Avalúos no relacionados con la ejecución de obras                                                                10,000.00
+34201     Servicios de cobranza, investigación crediticia y similar                                                    46,455,500.00
+34302     Servicio de traslado y custodia de valores                                                                    5,000,000.00
+34401     Seguros de responsabilidad patrimonial y fianzas                                                                 80,000.00
+34501     Seguros de bienes patrimoniales                                                                              22,105,000.00
+34701     Fletes y maniobras                                                                                              153,500.00
+35101     Conservación y mantenimiento menor de edificios y locales                                                    17,783,448.50
+35201     Instalación, reparación y mantenimiento de mobiliario y equipo de administración                                338,832.00
+35202     Instalación, reparación y mantenimiento de mobiliario y equipo educacional y recreativo                          50,000.00
+35301     Instalación, reparación y mantenimiento de equipo de cómputo y tecnologías de la información                  8,514,564.80
+35401     Instalación, reparación y mantenimiento de equipo e instrumental médico y de laboratorio                          2,000.00
+35501     Reparación y mantenimiento de equipo de transporte                                                          115,356,537.52
+35702     Instalación, reparación y mantenimiento de maquinaria y equipo                                                  231,650.00
+35703     Instalación, reparación y mantenimiento de maquinaria y equipo de construcción                                6,528,627.27
+35704     Instalación, reparación y mantenimiento de sistemas de aire acondicionado, calefacción y de refrigeración     4,850,358.30
+35705     Instalación, reparación y mantenimiento de equipo de comunicación y telecomunicación                          1,366,000.00
+35706     Instalación, reparación y mantenimiento de equipos de generación eléctrica y aparatos electrónicos            1,067,800.00
+35707     Instalación, reparación y mantenimiento de herramientas y máquinas herramientas                                 276,568.65
+35708     Instalación, reparación y mantenimiento de otros equipos                                                        630,580.00
+35801     Servicios de limpieza                                                                                           777,000.00
+35802     Servicio de lavandería                                                                                            5,000.00
+35804     Servicios de recolección y manejo de desechos                                                               103,248,280.00
+35901     Servicios de jardinería                                                                                       1,236,030.00
+35902     Servicios de fumigación                                                                                       1,988,619.48
+36101     Servicios de difusión institucional                                                                          88,053,000.00
+36301     Servicios de creatividad, preproducción y producción de publicidad                                            7,360,720.36
+36401     Servicios de revelado de fotografías                                                                             25,000.00
+36601     Servicio de creación y difusión de contenido exclusivamente a través de Internet                             10,498,536.44
+36901     Otros servicios de información                                                                                2,445,431.64
+37101     Pasajes aéreos                                                                                                4,262,150.00
+37201     Pasajes terrestres                                                                                              278,591.95
+37501     Viáticos en el país                                                                                           2,331,950.00
+37502     Hospedaje en el país                                                                                          2,457,775.00
+37503     Renta de vehículos por comisiones en el país                                                                     25,750.00
+37601     Viáticos en el extranjero                                                                                     1,394,577.17
+37602     Hospedaje en el extranjero                                                                                    1,561,575.00
+37603     Renta de vehículos por comisiones en el extranjero                                                               41,200.00
+37801     Servicios integrales de traslado y viáticos                                                                     220,000.00
+37901     Otros servicios por comisiones en el país y en el extranjero                                                    510,163.60
+37902     Peajes                                                                                                          783,648.42
+37903     Hospedajes y pasajes de invitados                                                                               926,000.00
+38101     Gastos ceremoniales                                                                                           4,551,579.00
+38201     Gastos de orden social y cultural                                                                             7,477,869.65
+38301     Congresos y convenciones                                                                                        335,000.00
+38401     Exposiciones                                                                                                     50,000.00
+38501     Reuniones de trabajo                                                                                            735,249.53
+38502     Gastos de gobierno                                                                                              500,000.00
+38503     Gastos de representación                                                                                        431,660.12
+39201     Impuestos y derechos                                                                                            160,023.00
+39301     Impuestos y derechos de importación                                                                              50,000.00
+39401     Sentencias y resoluciones por autoridad competente                                                           28,015,503.43
+39501     Penas, multas, accesorios y actualizaciones                                                                     100,000.00
+39601     Otros gastos por responsabilidades                                                                              604,207.10
+39801     Impuesto sobre remuneraciones al trabajo personal                                                           151,446,588.00
+39904     Otros servicios generales                                                                                     4,736,698.55
+                                                                                                                      Página:     3
+               H. AYUNTAMIENTO DE TIJUANA
+               PROYECTO DE PRESUPUESTO DE EGRESOS
+               EJERCICIO FISCAL 2026
+               Partidas Globales
+
+Partida                                                                                                                                            Aprobado
+
+30000     SERVICIOS GENERALES
+                                                                                                                                             2,537,662,016.89
+40000     TRANSFERENCIAS, ASIGNACIONES, SUBSIDIOS Y OTRAS AYUDAS
+41501     Transferencias a entidades paraestatales no empresariales y no financieras                                                           287,132,173.28
+44101     Ayudas sociales a personas                                                                                                           127,229,176.46
+44102     Ayuda para traslado de personas                                                                                                          559,135.00
+44103     Otras ayudas                                                                                                                          41,643,395.91
+44201     Becas a estudiantes                                                                                                                      371,315.00
+44501     Organizaciones no gubernamentales                                                                                                     67,453,500.00
+44502     cuotas a organismos nacionales                                                                                                            40,000.00
+44509     otras organizaciones gubernamentales                                                                                                   3,000,000.00
+44801     Ayudas por desastres naturales y otros siniestros                                                                                         12,544.35
+47101     Transferencias por obligación de ley                                                                                                 503,911,581.56
+48101     Donativos a instituciones sin fines de lucro                                                                                             630,000.00
+49201     Cuotas a organismos internacionales                                                                                                      200,000.00
+                                                                                                                                             1,032,182,821.56
+50000     BIENES MUEBLES, INMUEBLES E INTANGIBLES
+51101     Muebles de oficina y estantería                                                                                                        6,437,393.15
+51201     Muebles, excepto de oficina y estantería                                                                                                 135,000.00
+51501     Equipo de cómputo y de tecnologías de la información                                                                                  30,603,163.41
+51901     Otros mobiliarios y equipos de administración                                                                                          2,427,184.00
+52101     Equipos y aparatos audiovisuales                                                                                                       1,077,860.00
+52301     Cámaras fotográficas y de video                                                                                                        1,551,091.24
+52901     Otro mobiliario y equipo educacional y recreativo                                                                                         50,000.00
+53101     Equipo médico y de laboratorio                                                                                                           953,090.00
+54101     Vehículos y equipo terrestre                                                                                                          44,144,405.73
+54201     Carrocerías y remolques                                                                                                                   20,000.00
+54501     Embarcaciones                                                                                                                            330,000.00
+54901     Otros equipos de transporte                                                                                                              400,000.00
+56201     Maquinaria y equipo industrial                                                                                                           250,000.00
+56301     Maquinaria y equipo de construcción                                                                                                    3,059,827.50
+56401     Maquinaria y equipo de aire acondicionado                                                                                              2,151,500.00
+56501     Equipo de comunicación y telecomunicación                                                                                                935,000.00
+56601     Equipos de generación eléctrica, aparatos y accesorios eléctricos                                                                      1,770,000.00
+56701     Herramientas y máquinas-herramienta                                                                                                    4,480,025.00
+56901     Otros equipos                                                                                                                          1,050,450.38
+59101     Software                                                                                                                               8,993,400.00
+59701     Licencias informáticas e intelectuales                                                                                                 5,300,340.00
+                                                                                                                                               116,119,730.41
+60000     INVERSION PÚBLICA
+61201     Edificaciones no habitacionales en bienes de dominio público                                                                          2,450,000.00
+61401     División de terrenos y construcción de obras de urbanización en bienes de dominio público                                               610,800.00
+61501     Construcción de vías de comunicación en bienes de dominio público                                                                   586,430,151.65
+61701     Instalaciones y equipamiento en bienes de dominio público                                                                                   500.00
+62201     Edificaciones no habitacionales en bienes propíos                                                                                   230,306,091.55
+62401     División de terrenos y construcción de obras de urbanización en bienes propios                                                       26,756,004.08
+62501     Construcción de vías de comunicación en bienes propios                                                                                4,600,000.00
+62701     Instalaciones y equipamiento en construcciones en bienes propios                                                                         60,000.00
+                                                                                                                                              851,213,547.28
+70000     INVERSIONES FINANCIERAS Y OTRAS PROVISIONES
+71101     Créditos otorgados por entidades federativas y municipios al sector social y privado para el fomento de actividades productivas      48,000,000.00
+79901     Erogaciones imprevistas                                                                                                              20,000,000.00
+                                                                                                                                               68,000,000.00
+80000     PARTICIPACIONES Y APORTACIONES
+85301     Otros convenios                                                                                                                        1,800,000.00
+                                                                                                                                                 1,800,000.00
+90000     DEUDA PÚBLICA
+94101     Gastos de la deuda                                                                                                                      928,400.00
+                                                                                                                                                  928,400.00
+
+        TOTAL PARTIDAS                                                                                                                      12,699,909,315.00
+
+                                                                                                                                              Página:      4
+

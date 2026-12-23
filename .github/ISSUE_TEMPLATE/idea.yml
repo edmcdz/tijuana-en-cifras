@@ -1,0 +1,8 @@
+name: Idea o mejora
+description: Una explicación más clara, una función nueva u otro año de datos
+title: "Idea: "
+body:
+  - type: textarea
+    id: idea
+    attributes: {label: "¿Qué cambiarías y a quién le ayudaría?"}
+    validations: {required: true}

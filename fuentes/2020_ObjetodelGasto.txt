@@ -1,0 +1,66 @@
+             H. AYUNTAMIENTO DE TIJUANA
+             PROYECTO DE PRESUPUESTO DE EGRESOS
+             EJERCICIO FISCAL 2020
+             Clasificación por Objeto del Gasto (Capitulo y Concepto)
+
+Concepto                                                                             Aprobado
+
+  10000 SERVICIOS PERSONALES
+  11000 REMUNERACIONES AL PERSONAL DE CARACTER PERMANENTE                             967,070,744.07
+  12000 REMUNERACIONES AL PERSONAL DE CARÁCTER TRANSITORIO                            183,638,185.90
+  13000 REMUNERACIONES ADICIONALES Y ESPECIALES                                       550,663,601.46
+  14000 SEGURIDAD SOCIAL                                                              451,710,536.28
+  15000 OTRAS PRESTACIONES SOCIALES Y ECONOMICAS                                    2,252,361,015.47
+  17000 PAGO DE ESTIMULOS A SERVIDORES PUBLICOS                                        25,360,903.12
+  20000 MATERIALES Y SUMINISTROS
+  21000 MATERIALES DE ADMINISTRACION, EMISION DE DOCUMENTOS Y ARTICULOS OFICIALES     36,057,909.33
+  22000 ALIMENTOS Y UTENSILIOS                                                         7,302,404.61
+  23000 MATERIAS PRIMAS Y MATERIALES DE PRODUCCION Y COMERCIALIZACION                      4,000.00
+  24000 MATERIALES Y ARTICULOS DE CONSTRUCCION Y DE REPARACION                       177,506,677.71
+  25000 PRODUCTOS QUIMICOS, FARMACEUTICOS Y DE LABORATORIO                            52,997,884.08
+  26000 COMBUSTIBLES, LUBRICANTES Y ADITIVOS                                         351,915,539.99
+  27000 VESTUARIO, BLANCOS, PRENDAS DE PROTECCION Y ARTICULOS DEPORTIVOS              55,675,808.46
+  28000 MATERIALES Y SUMINISTROS PARA SEGURIDAD                                       15,161,878.56
+  29000 HERRAMIENTAS, REFACCIONES Y ACCESORIOS MENORES                               155,689,062.21
+  30000 SERVICIOS GENERALES
+  31000 SERVICIOS BASICOS                                                            216,072,866.26
+  32000 SERVICIOS DE ARRENDAMIENTO                                                    77,245,254.59
+  33000 SERVICIOS PROFESIONALES, CIENTIFICOS, TECNICOS Y OTROS SERVICIOS             232,429,978.85
+  34000 SERVICIOS FINANCIEROS, BANCARIOS Y COMERCIALES                                94,125,586.23
+  35000 SERVICIOS DE INSTALACION, REPARACION, MANTENIMIENTO Y CONSERVACION           231,327,333.45
+  36000 SERVICIOS DE COMUNICACION SOCIAL Y PUBLICIDAD                                 61,550,917.84
+  37000 SERVICIOS DE TRASLADO Y VIATICOS                                              11,960,684.42
+  38000 SERVICIOS OFICIALES                                                            9,022,794.98
+  39000 OTROS SERVICIOS GENERALES                                                    166,040,885.79
+  40000 TRANSFERENCIAS, ASIGNACIONES, SUBSIDIOS Y OTRAS AYUDAS
+  41000 TRANSFERENCIAS INTERNAS Y ASIGNACIONES AL SECTOR PÚBLICO                     277,977,253.32
+  44000 AYUDAS SOCIALES                                                              129,890,381.89
+  48000 DONATIVOS                                                                      1,820,000.00
+  49000 TRANSFERENCIAS AL EXTERIOR                                                       650,000.00
+  50000 BIENES MUEBLES, INMUEBLES E INTANGIBLES
+  51000 MOBILIARIO Y EQUIPO DE ADMINISTRACION                                         16,911,770.87
+  52000 MOBILIARIO Y EQUIPO EDUCACIONAL Y RECREATIVO                                   2,621,801.94
+  53000 EQUIPO E INSTRUMENTAL MEDICO Y DE LABORATORIO                                    800,000.00
+  54000 VEHICULOS Y EQUIPO DE TRANSPORTE                                              91,233,593.46
+  56000 MAQUINARIA, OTROS EQUIPOS Y HERRAMIENTAS                                      11,819,577.54
+  57000 ACTIVOS BIOLOGICOS                                                                     0.00
+  59000 ACTIVOS INTANGIBLES                                                            4,715,000.00
+  60000 INVERSION PÚBLICA
+  61000 OBRA PÚBLICA EN BIENES DE DOMINIO PÚBLICO                                    615,906,712.82
+  62000 OBRA PÚBLICA EN BIENES PROPIOS APORTACIONS                                    99,549,759.93
+  70000 INVERSIONES FINANCIERAS Y OTRAS PROVISIONES
+  71000 INVERSIONES PARA EL FOMENTO DE ACTIVIDADES PRODUCTIVAS                        15,850,000.00
+  80000 PARTICIPACIONES Y APORTACIONES
+  85000 CONVENIOS                                                                               0.00
+  90000 DEUDA PÚBLICA
+  91000 AMORTIZACION DE LA DEUDA PÚBLICA                                              34,673,643.50
+  92000 INTERESES DE LA DEUDA PÚBLICA                                                253,921,182.64
+  94000 GASTOS DE LA DEUDA PÚBLICA                                                    19,162,144.20
+
+     TOTAL                                                                          7,960,395,275.78
+
+
+
+
+                                                                                     Página:      1
+
