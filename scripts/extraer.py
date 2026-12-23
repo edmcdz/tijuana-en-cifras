@@ -162,13 +162,67 @@ tabla('historico-por-capitulo.csv', ['anio', 'capitulo', 'nombre', 'monto'], [[a
 tabla('partidas-2025-2026.csv', ['partida', 'nombre', 'monto_2025', 'monto_2026', 'definicion'], [[c, out['partidas'][c]['n'], g25[c][1] if c in g25 else 0, g26[c][1] if c in g26 else 0, defs.get(c, '')] for c in used])
 print(f"OK: {n} renglones, {sum(len(r['u']) for r in ramos.values())} unidades, {len(g26)} partidas, total {gran}; sin definición: {[c for c in g26 if c not in defs]}")
 
-# Texto inicial del HTML: así las cifras se leen sin JavaScript y las encuentran los buscadores
-def pone(s, marca, h):
-    exige(f'<!--{marca}-->' in s, 'marca ' + marca); return re.sub(f'<!--{marca}-->.*?<!--/{marca}-->', lambda _: f'<!--{marca}-->{h}<!--/{marca}-->', s, flags=re.S)
-CIEN = [('1', 'Personal'), ('3', 'Servicios y rentas'), ('4', 'Subsidios y apoyos'), ('2', 'Materiales y combustible'), ('6', 'Obra pública'), ('5', 'Equipo y mobiliario'), ('789', 'Lo demás')]
-fila = lambda n, v: f'<li><span class="fila"><span>{html.escape(n)}</span><span></span><span class="num">${v / 1000000:,.1f} mdp</span><span class="num pct">{v / gran * 100:.1f}%</span></span></li>'
-pag = R/'public/index.html'; s = pag.read_text(encoding='utf-8')
-s = pone(s, 'cien', ''.join(f'<p>{n}: ${sum(x[4] for x in todo if x[2][0] in k) / 1000000:,.1f} mdp</p>' for k, n in CIEN))
+# Las cifras se escriben en el HTML: así se leen sin JavaScript, cargan rápido y las encuentran los buscadores
+from plantilla import pone
+e = html.escape; M = 1000000
+mdp = lambda v: f'${v / M:,.1f} mdp' if abs(v) >= M else f'${v:,.0f}'
+signo = lambda v: ('+' if v > 0 else '−' if v < 0 else '') + mdp(abs(v))
+def pagina(p, **marcas):
+    f = R/'public'/(p + '.html'); s = f.read_text(encoding='utf-8')
+    for k, h in marcas.items(): s = pone(s, k, h)
+    f.write_text(s, encoding='utf-8')
+CORTO = {'1': 'Personal', '2': 'Materiales y combustible', '3': 'Servicios y rentas', '4': 'Subsidios y apoyos', '5': 'Equipo y mobiliario', '6': 'Obra pública', '7': 'Créditos y reservas', '8': 'Convenios', '9': 'Deuda'}
+
+# Inicio: 100 pesos repartidos por el método de restos mayores
+CIEN = [('1', 'Personal', 'Sueldos, aguinaldos, prestaciones y seguridad social de quienes trabajan en el municipio'),
+ ('3', 'Servicios y rentas', 'Renta de vehículos y maquinaria, luz, mantenimiento, asesorías y difusión'),
+ ('4', 'Subsidios y apoyos', 'Dinero que se transfiere a organismos, a la seguridad social y a personas'),
+ ('2', 'Materiales y combustible', 'Gasolina, refacciones, asfalto, uniformes y papelería'),
+ ('6', 'Obra pública', 'Calles, drenaje pluvial, edificios y espacios públicos'),
+ ('5', 'Equipo y mobiliario', 'Compra de vehículos, cómputo, maquinaria y licencias'),
+ ('789', 'Lo demás', 'Créditos y reservas, convenios y gastos de deuda')]
+montos = [sum(x[4] for x in todo if x[2][0] in k) for k, _, _ in CIEN]
+pesos = [int(m * 100 / gran) for m in montos]
+for i in sorted(range(len(CIEN)), key=lambda i: pesos[i] - montos[i] * 100 / gran)[:100 - sum(pesos)]: pesos[i] += 1
+exige(sum(pesos) == 100, 'reparto de 100 pesos')
+cien = ''.join(f'<li><a href="explorar.html#enque{"-" + k if len(k) == 1 else ""}"><b class="num">${n}</b><span>{t}<small>{d}.</small></span><span class="pista" aria-hidden="true"><i style="width:{n / pesos[0] * 100:.1f}%"></i></span><span class="num">${m / M:,.1f} millones</span></a></li>' for (k, t, d), m, n in zip(CIEN, montos, pesos))
+moneda = lambda i, on: f'<use href="#{"si" if on else "no"}" x="{i % 10 * 10}" y="{i // 10 * 10}"/>'
+monedas = (f'<svg viewBox="0 0 100 100" role="img" aria-label="Cien monedas de un peso: {pesos[0]} resaltadas, las que pagan al personal del municipio"><defs><g id="si"><circle cx="5" cy="5" r="4.3" fill="#c9994a"/><circle cx="5" cy="5" r="2.9" fill="#f3f6f6"/></g>'
+ '<g id="no"><circle cx="5" cy="5" r="4" fill="none" stroke="#8fbac1" stroke-width=".5"/><circle cx="5" cy="5" r="2.7" fill="none" stroke="#8fbac1" stroke-width=".3"/></g></defs>'
+ + ''.join(moneda(i, i < pesos[0]) for i in range(100)) + f'</svg><figcaption>De cada 100 pesos, <strong>{pesos[0]} pagan al personal</strong> del municipio.</figcaption>')
+pagina('index', cien=cien, monedas=monedas)
+
+# Explorador: dependencias, por si no hay JavaScript
+def fila(n, v, base, mayor, sub=''): return f'<span>{e(n)}{sub}</span><span class="pista" aria-hidden="true"><i style="width:{v / mayor * 100:.1f}%"></i></span><span class="num">{mdp(v)}</span><span class="num pct">{v / base * 100:.1f}%</span>'
 por_ramo = sorted(((r['n'], sum(x[4] for x in todo if x[0] is r)) for r in ramos.values()), key=lambda t: -t[1])
-s = pone(s, 'filas', ''.join(fila(*t) for t in por_ramo))
-pag.write_text(s, encoding='utf-8')
+pagina('explorar', filas=''.join(f'<li><span class="fila">{fila(n, v, gran, por_ramo[0][1])}</span></li>' for n, v in por_ramo))
+
+# Cambios
+SERIES = ['1', '3', '4', '2', '6', '5', '9']
+th = lambda t, c='': f'<th scope="col"{c}>{t}</th>'
+celda = lambda v: f'<td class="num" data-v="{v:.0f}">{v / M:,.1f}</td>'
+historia = '<caption>Millones de pesos corrientes</caption><thead><tr>' + th('Año') + th('Total') + ''.join(th(CORTO[k]) for k in SERIES) + '</tr></thead><tbody>' + ''.join(f'<tr><th scope="row">{a}</th>{celda(h["t"])}' + ''.join(celda(h['c'].get(k, 0)) for k in SERIES) + '</tr>' for a, h in hist.items()) + '</tbody>'
+comp = [(CORTO[k], hist[2025]['c'].get(k, 0), hist[2026]['c'].get(k, 0)) for k in CORTO]; mayor = max(abs(b - a) for _, a, b in comp)
+comparacion = '<thead><tr>' + th('Tipo de gasto') + th('2025') + th('2026') + th('Diferencia') + '</tr></thead><tbody>' + ''.join(
+ f'<tr><th scope="row">{n}</th><td class="num" data-l="2025">{mdp(a)}</td><td class="num" data-l="2026">{mdp(b)}</td><td class="num" data-l="Diferencia">{signo(b - a)}<span class="eje" aria-hidden="true"><i class="{"b" if b < a else "a"}" style="width:{abs(b - a) / mayor * 50:.1f}%"></i></span></td></tr>' for n, a, b in comp) + '</tbody>'
+dif = sorted(((g26.get(c) or g25[c])[0], g25[c][1] if c in g25 else D(0), g26[c][1] if c in g26 else D(0), c) for c in used); dif.sort(key=lambda t: t[1] - t[2])
+li = lambda t: f'<li><span><a href="explorar.html#enque-{t[3][0]}-{t[3][:2]}-{t[3]}">{e(re.sub(chr(92) + "s+", " ", t[0]))}</a><small class="num">{mdp(t[1])} a {mdp(t[2])}</small></span><span class="num">{signo(t[2] - t[1])}</span></li>' if t[2] else f'<li><span>{e(t[0])}<small class="num">{mdp(t[1])} a $0</small></span><span class="num">{signo(-t[1])}</span></li>'
+# En el teléfono la tabla se apila con CSS; los roles conservan su significado para lectores de pantalla
+for a, b in (('<thead', '<thead role="rowgroup"'), ('<tbody', '<tbody role="rowgroup"'), ('<tr', '<tr role="row"'), ('<td', '<td role="cell"'), ('<th scope="col"', '<th role="columnheader" scope="col"'), ('<th scope="row"', '<th role="rowheader" scope="row"')): comparacion = comparacion.replace(a, b)
+pagina('cambios', historia=historia, comparacion=comparacion, suben=''.join(map(li, dif[:6])), bajan=''.join(map(li, dif[:-7:-1])))
+
+# Obras y contratos
+def lugar(o): return {'Todas': 'Todas las delegaciones', '': 'Sin delegación indicada'}.get(o['delegacion'], o['delegacion'])
+orden = sorted(obras, key=lambda o: -D(o['monto']))
+pagina('obras', obrasn=f"{len(obras)} obras y estudios, {mdp(sum(D(o['monto']) for o in obras))}.",
+ obras=''.join(f'<li data-t="{e(o["tipo"])}" data-d="{e(lugar(o))}" data-m="{o["monto"]}"><span>{e(o["obra"])}<small>{e(o["tipo"])}. {e(lugar(o))}</small></span><span class="num">{mdp(D(o["monto"]))}</span></li>' for o in orden),
+ contratos=''.join(f'<li><span>{e(c["concepto"])}<small>{e(c["proveedor"])}</small></span><span class="num">{mdp(D(c["monto_iva_incluido"]))}</span></li>' for c in contratos))
+
+# Personal
+filas_plazas = ''.join(f'<tr{" class=total" if n == "Total" else ""}><th scope="row">{n}</th><td class="num">{a:,}</td><td class="num">{b:,}</td><td class="num">{"+" if b > a else "−" if b < a else ""}{abs(b - a):,}</td></tr>' for n, a, b in plazas)
+con = {}
+for x in todo:
+    if x[2][0] == '1': con[x[2][:2]] = con.get(x[2][:2], 0) + x[4]
+con = sorted(con.items(), key=lambda t: -t[1])
+pagina('personal', plazas='<thead><tr>' + th('Tipo de plaza') + th('2025') + th('2026') + th('Cambio') + f'</tr></thead><tbody>{filas_plazas}</tbody>',
+ gasto=''.join(f'<li><a class="fila" href="explorar.html#enque-1-{k}">{fila(conceptos[k], v, montos[0], con[0][1])}<span class="ir" aria-hidden="true">›</span></a></li>' for k, v in con))

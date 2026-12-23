@@ -1,92 +1,94 @@
 <!DOCTYPE html>
 <html lang="es-MX">
 <head>
+<!--meta-->
 <meta charset="utf-8">
-<title>Presupuesto de Tijuana 2026: en qué se gasta cada peso</title>
-<meta name="claude:search" content="Explorador ciudadano del presupuesto de egresos 2026 de Tijuana. Muestra cómo se reparte cada 100 pesos y permite bajar de dependencia a unidad y partida, buscar por palabra, comparar años y ver obras, contratos y plazas. Tablero de transparencia, fondo blanco y verde petróleo.">
-<meta name="description" content="Consulta el presupuesto de egresos 2026 de Tijuana: $12,699.9 millones por dependencia, programa y partida. Incluye obras, contratos, comparación con 2025 y datos abiertos.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Presupuesto Tijuana: el dinero de la ciudad en números fáciles de leer</title>
+<meta name="description" content="Una iniciativa personal y abierta para entender en qué planea gastar Tijuana $12,699.9 millones en 2026, con cifras claras y fuentes oficiales.">
 <link rel="canonical" href="https://presupuesto-tijuana.emachuca.me/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta property="og:site_name" content="Presupuesto Tijuana">
-<meta property="og:title" content="Presupuesto de Tijuana 2026: en qué se gasta cada peso">
-<meta property="og:description" content="Consulta el presupuesto de egresos 2026 de Tijuana: $12,699.9 millones por dependencia, programa y partida. Incluye obras, contratos, comparación con 2025 y datos abiertos.">
+<meta property="og:title" content="Presupuesto Tijuana: el dinero de la ciudad en números fáciles de leer">
+<meta property="og:description" content="Una iniciativa personal y abierta para entender en qué planea gastar Tijuana $12,699.9 millones en 2026, con cifras claras y fuentes oficiales.">
 <meta property="og:url" content="https://presupuesto-tijuana.emachuca.me/">
 <meta property="og:image" content="https://presupuesto-tijuana.emachuca.me/assets/compartir.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="De cada 100 pesos del presupuesto de Tijuana, 56 son para su personal">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Presupuesto Tijuana", "url": "https://presupuesto-tijuana.emachuca.me/", "inLanguage": "es-MX"}, {"@type": "Dataset", "name": "Presupuesto de Egresos de Tijuana 2026 por unidad y partida", "description": "Los 5,154 renglones del Presupuesto de Egresos 2026 del municipio de Tijuana, Baja California, con dependencia, unidad ejecutora, programa, función, partida y monto. Extraídos de los documentos de la Tesorería Municipal y verificados contra sus totales.", "url": "https://presupuesto-tijuana.emachuca.me/", "inLanguage": "es-MX", "temporalCoverage": "2026", "spatialCoverage": "Tijuana, Baja California, México", "keywords": ["presupuesto de Tijuana", "presupuesto de egresos 2026", "gasto público municipal", "datos abiertos"], "isAccessibleForFree": true, "creator": {"@type": "Organization", "name": "Presupuesto Tijuana", "url": "https://presupuesto-tijuana.emachuca.me/"}, "isBasedOn": "https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/presupuestoEgresos.aspx", "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://presupuesto-tijuana.emachuca.me/datos/presupuesto-tijuana-2026.csv"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://presupuesto-tijuana.emachuca.me/datos/presupuesto.json"}]}]}</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b4753'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23e9f4f4'/%3E%3C/svg%3E">
+<link rel="icon" href="assets/icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/estilo.css">
+<script src="assets/base.js"></script>
+<!--/meta-->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Presupuesto Tijuana", "url": "https://presupuesto-tijuana.emachuca.me/", "inLanguage": "es-MX"}</script>
 </head>
 <body>
-<header class="barra"><div><a class="marca" href="index.html">Presupuesto Tijuana</a><nav aria-label="Secciones"><a href="#cien-pesos">De cada $100</a><a href="#explorar">Explorar</a><a href="#cambios">Qué cambió</a><a href="#obras-y-contratos">Obra y contratos</a><a href="como-funciona.html">Cómo funciona</a></nav></div></header>
-<main>
-<section class="banda portada" id="cien-pesos">
-<div class="cab"><h1>De cada 100 pesos del presupuesto de Tijuana, 56 son para su personal</h1>
-<p>El presupuesto municipal de 2026 suma <strong class="num">$12,699.9 millones</strong>, unos <strong class="num">$6,606</strong> por habitante. Así se reparte. Toca un renglón para ver el detalle.</p></div>
-<div class="cien" id="cien" data-carga><!--cien--><p>Personal: $7,160.6 mdp</p><p>Servicios y rentas: $2,537.7 mdp</p><p>Subsidios y apoyos: $1,032.2 mdp</p><p>Materiales y combustible: $931.4 mdp</p><p>Obra pública: $851.2 mdp</p><p>Equipo y mobiliario: $116.1 mdp</p><p>Lo demás: $70.7 mdp</p><!--/cien--></div>
-<p class="nota">Cada círculo es un peso de cada cien, redondeado. “mdp” significa millones de pesos. Por habitante: población del Censo 2020 del INEGI (1,922,523).</p>
+<!--cabecera-->
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<section class="aviso" id="aviso" aria-label="Aviso de cookies">
+<p><strong>Aquí no hay cookies de publicidad ni de rastreo.</strong> Cloudflare, que aloja el sitio, puede poner cookies de seguridad estrictamente necesarias. <a href="privacidad.html#cookies">Ver detalle de cookies</a></p>
+<button class="boton" id="aviso-ok" type="button">Entendido</button>
+</section>
+<header class="barra"><div>
+<a class="marca" href="index.html" aria-current="page"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#b98a3c"/><circle cx="16" cy="16" r="10" fill="#eef4f4"/></svg>Presupuesto Tijuana</a>
+<button class="boton" id="menu-boton" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+<nav id="menu" aria-label="Principal"><a href="explorar.html">Explorar</a><a href="cambios.html">Qué cambió</a><a href="obras.html">Obras y contratos</a><a href="personal.html">Personal</a><a href="datos.html">Datos</a><a href="como-funciona.html">Cómo funciona</a><a href="aportar.html">Aportar</a></nav>
+</div></header>
+<!--/cabecera-->
+<main id="contenido" tabindex="-1">
+<section class="banda portada"><div>
+<div class="cab"><h1>El presupuesto de Tijuana, en números fáciles de leer</h1>
+<p>Es una iniciativa personal para mostrar datos claros y comprender mejor nuestra ciudad. Está abierta: cualquier persona puede revisar, preguntar y aportar.</p>
+<p>En 2026, el municipio planea gastar <strong class="num">$12,699.9 millones</strong>, unos <strong class="num">$6,606</strong> por habitante.</p>
+<div class="acciones"><a class="boton lleno" href="explorar.html">Explorar el presupuesto</a><a class="boton" href="aportar.html">Quiero aportar</a></div></div>
+<figure><!--monedas--><svg viewBox="0 0 100 100" role="img" aria-label="Cien monedas de un peso: 56 resaltadas, las que pagan al personal del municipio"><defs><g id="si"><circle cx="5" cy="5" r="4.3" fill="#c9994a"/><circle cx="5" cy="5" r="2.9" fill="#f3f6f6"/></g><g id="no"><circle cx="5" cy="5" r="4" fill="none" stroke="#8fbac1" stroke-width=".5"/><circle cx="5" cy="5" r="2.7" fill="none" stroke="#8fbac1" stroke-width=".3"/></g></defs><use href="#si" x="0" y="0"/><use href="#si" x="10" y="0"/><use href="#si" x="20" y="0"/><use href="#si" x="30" y="0"/><use href="#si" x="40" y="0"/><use href="#si" x="50" y="0"/><use href="#si" x="60" y="0"/><use href="#si" x="70" y="0"/><use href="#si" x="80" y="0"/><use href="#si" x="90" y="0"/><use href="#si" x="0" y="10"/><use href="#si" x="10" y="10"/><use href="#si" x="20" y="10"/><use href="#si" x="30" y="10"/><use href="#si" x="40" y="10"/><use href="#si" x="50" y="10"/><use href="#si" x="60" y="10"/><use href="#si" x="70" y="10"/><use href="#si" x="80" y="10"/><use href="#si" x="90" y="10"/><use href="#si" x="0" y="20"/><use href="#si" x="10" y="20"/><use href="#si" x="20" y="20"/><use href="#si" x="30" y="20"/><use href="#si" x="40" y="20"/><use href="#si" x="50" y="20"/><use href="#si" x="60" y="20"/><use href="#si" x="70" y="20"/><use href="#si" x="80" y="20"/><use href="#si" x="90" y="20"/><use href="#si" x="0" y="30"/><use href="#si" x="10" y="30"/><use href="#si" x="20" y="30"/><use href="#si" x="30" y="30"/><use href="#si" x="40" y="30"/><use href="#si" x="50" y="30"/><use href="#si" x="60" y="30"/><use href="#si" x="70" y="30"/><use href="#si" x="80" y="30"/><use href="#si" x="90" y="30"/><use href="#si" x="0" y="40"/><use href="#si" x="10" y="40"/><use href="#si" x="20" y="40"/><use href="#si" x="30" y="40"/><use href="#si" x="40" y="40"/><use href="#si" x="50" y="40"/><use href="#si" x="60" y="40"/><use href="#si" x="70" y="40"/><use href="#si" x="80" y="40"/><use href="#si" x="90" y="40"/><use href="#si" x="0" y="50"/><use href="#si" x="10" y="50"/><use href="#si" x="20" y="50"/><use href="#si" x="30" y="50"/><use href="#si" x="40" y="50"/><use href="#si" x="50" y="50"/><use href="#no" x="60" y="50"/><use href="#no" x="70" y="50"/><use href="#no" x="80" y="50"/><use href="#no" x="90" y="50"/><use href="#no" x="0" y="60"/><use href="#no" x="10" y="60"/><use href="#no" x="20" y="60"/><use href="#no" x="30" y="60"/><use href="#no" x="40" y="60"/><use href="#no" x="50" y="60"/><use href="#no" x="60" y="60"/><use href="#no" x="70" y="60"/><use href="#no" x="80" y="60"/><use href="#no" x="90" y="60"/><use href="#no" x="0" y="70"/><use href="#no" x="10" y="70"/><use href="#no" x="20" y="70"/><use href="#no" x="30" y="70"/><use href="#no" x="40" y="70"/><use href="#no" x="50" y="70"/><use href="#no" x="60" y="70"/><use href="#no" x="70" y="70"/><use href="#no" x="80" y="70"/><use href="#no" x="90" y="70"/><use href="#no" x="0" y="80"/><use href="#no" x="10" y="80"/><use href="#no" x="20" y="80"/><use href="#no" x="30" y="80"/><use href="#no" x="40" y="80"/><use href="#no" x="50" y="80"/><use href="#no" x="60" y="80"/><use href="#no" x="70" y="80"/><use href="#no" x="80" y="80"/><use href="#no" x="90" y="80"/><use href="#no" x="0" y="90"/><use href="#no" x="10" y="90"/><use href="#no" x="20" y="90"/><use href="#no" x="30" y="90"/><use href="#no" x="40" y="90"/><use href="#no" x="50" y="90"/><use href="#no" x="60" y="90"/><use href="#no" x="70" y="90"/><use href="#no" x="80" y="90"/><use href="#no" x="90" y="90"/></svg><figcaption>De cada 100 pesos, <strong>56 pagan al personal</strong> del municipio.</figcaption><!--/monedas--></figure>
+</div></section>
+
+<section class="banda" id="cien-pesos">
+<div class="intro"><h2>Así se reparten 100 pesos</h2><p>Toca un renglón para ver a dónde va ese dinero.</p></div>
+<ul class="cien"><!--cien--><li><a href="explorar.html#enque-1"><b class="num">$56</b><span>Personal<small>Sueldos, aguinaldos, prestaciones y seguridad social de quienes trabajan en el municipio.</small></span><span class="pista" aria-hidden="true"><i style="width:100.0%"></i></span><span class="num">$7,160.6 millones</span></a></li><li><a href="explorar.html#enque-3"><b class="num">$20</b><span>Servicios y rentas<small>Renta de vehículos y maquinaria, luz, mantenimiento, asesorías y difusión.</small></span><span class="pista" aria-hidden="true"><i style="width:35.7%"></i></span><span class="num">$2,537.7 millones</span></a></li><li><a href="explorar.html#enque-4"><b class="num">$8</b><span>Subsidios y apoyos<small>Dinero que se transfiere a organismos, a la seguridad social y a personas.</small></span><span class="pista" aria-hidden="true"><i style="width:14.3%"></i></span><span class="num">$1,032.2 millones</span></a></li><li><a href="explorar.html#enque-2"><b class="num">$7</b><span>Materiales y combustible<small>Gasolina, refacciones, asfalto, uniformes y papelería.</small></span><span class="pista" aria-hidden="true"><i style="width:12.5%"></i></span><span class="num">$931.4 millones</span></a></li><li><a href="explorar.html#enque-6"><b class="num">$7</b><span>Obra pública<small>Calles, drenaje pluvial, edificios y espacios públicos.</small></span><span class="pista" aria-hidden="true"><i style="width:12.5%"></i></span><span class="num">$851.2 millones</span></a></li><li><a href="explorar.html#enque-5"><b class="num">$1</b><span>Equipo y mobiliario<small>Compra de vehículos, cómputo, maquinaria y licencias.</small></span><span class="pista" aria-hidden="true"><i style="width:1.8%"></i></span><span class="num">$116.1 millones</span></a></li><li><a href="explorar.html#enque"><b class="num">$1</b><span>Lo demás<small>Créditos y reservas, convenios y gastos de deuda.</small></span><span class="pista" aria-hidden="true"><i style="width:1.8%"></i></span><span class="num">$70.7 millones</span></a></li><!--/cien--></ul>
+<p class="nota fuente">Pesos de cada cien, redondeados. El cálculo por habitante usa la población del Censo 2020 del INEGI (1,922,523).</p>
 </section>
 
-<section class="banda" aria-label="Cómo leer estas cifras"><div class="lee">
-<div><h3>Es un plan, no lo ya gastado</h3><p>Cabildo aprobó el Proyecto de Presupuesto de Egresos 2026 por unanimidad el 13 de noviembre de 2025, por $12,699,909,315. Consta en el <a href="https://www.tijuana.gob.mx/dependencias/cabildo/documentos/ACTA_32_XXV_13%20de%20Noviembre%20de%202025.pdf">Acta 32</a>, página 31.</p></div>
-<div><h3>Puede cambiar durante el año</h3><p>El de 2025 empezó en $12,489.1 mdp y la propia Tesorería lo reporta modificado a $13,993.5 mdp. Lo realmente gastado se consulta en la <a href="https://www.tijuana.gob.mx/dependencias/tesoreria/CuentaPublica.aspx">Cuenta Pública</a>.</p></div>
-<div><h3>El de 2027 aún no está aquí</h3><p>Al 23 de diciembre de 2026, la Tesorería no publica sus documentos ni Cabildo un acta que lo apruebe. En la más reciente, el <a href="https://www.tijuana.gob.mx/dependencias/cabildo/documentos/ACTA_54_XXV_14%20de%20Noviembre%20de%202026.pdf">Acta 54</a>, el punto se retiró del orden del día.</p></div>
-</div></section>
-
-<section class="banda" id="explorar">
-<div class="intro"><h2>Sigue el dinero hasta la última partida</h2><p>Son 5,154 renglones de 319 unidades. Entra por quién gasta, en qué o para qué, y baja de nivel con cada toque.</p></div>
-<div data-carga>
-<div class="busca"><label for="q">Busca una palabra: combustible, bomberos, publicidad, Playas…</label><input id="q" type="search" autocomplete="off"></div>
-<div id="hallazgos" hidden><p class="nota" id="cuenta" aria-live="polite"></p><ul class="filas" id="halla"></ul></div>
-<div id="arbol"><div class="tabs" id="tabs" role="group" aria-label="Forma de desglosar"></div>
-<div class="ruta" id="ruta"></div>
-<div class="nivel"><h3 id="titulo" tabindex="-1"></h3><span class="num" id="monto"></span></div><p class="nota" id="detalle"></p>
-<ul class="filas" id="filas"><!--filas--><li><span class="fila"><span>Secretaría de Desarrollo Territorial y Urbano</span><span></span><span class="num">$3,551.4 mdp</span><span class="num pct">28.0%</span></span></li><li><span class="fila"><span>Secretaría de Finanzas</span><span></span><span class="num">$3,065.4 mdp</span><span class="num pct">24.1%</span></span></li><li><span class="fila"><span>Secretaría de Seguridad y Protección Ciudadana</span><span></span><span class="num">$1,547.2 mdp</span><span class="num pct">12.2%</span></span></li><li><span class="fila"><span>FORTAMUN: fondo federal para seguridad</span><span></span><span class="num">$1,383.1 mdp</span><span class="num pct">10.9%</span></span></li><li><span class="fila"><span>Secretaría de Gobierno Municipal</span><span></span><span class="num">$524.2 mdp</span><span class="num pct">4.1%</span></span></li><li><span class="fila"><span>Presidencia Municipal</span><span></span><span class="num">$444.3 mdp</span><span class="num pct">3.5%</span></span></li><li><span class="fila"><span>FISM: fondo federal para infraestructura social</span><span></span><span class="num">$349.7 mdp</span><span class="num pct">2.8%</span></span></li><li><span class="fila"><span>Delegaciones municipales</span><span></span><span class="num">$344.8 mdp</span><span class="num pct">2.7%</span></span></li><li><span class="fila"><span>Secretaría de Educación Pública Municipal</span><span></span><span class="num">$336.7 mdp</span><span class="num pct">2.7%</span></span></li><li><span class="fila"><span>Paramunicipales (subsidios a organismos)</span><span></span><span class="num">$287.1 mdp</span><span class="num pct">2.3%</span></span></li><li><span class="fila"><span>Sindicatura Procuradora</span><span></span><span class="num">$189.4 mdp</span><span class="num pct">1.5%</span></span></li><li><span class="fila"><span>Regidores</span><span></span><span class="num">$187.2 mdp</span><span class="num pct">1.5%</span></span></li><li><span class="fila"><span>Secretaría de Bienestar</span><span></span><span class="num">$138.7 mdp</span><span class="num pct">1.1%</span></span></li><li><span class="fila"><span>Secretaría de Desarrollo Económico</span><span></span><span class="num">$127.8 mdp</span><span class="num pct">1.0%</span></span></li><li><span class="fila"><span>Secretaría de Movilidad Urbana Sustentable</span><span></span><span class="num">$94.0 mdp</span><span class="num pct">0.7%</span></span></li><li><span class="fila"><span>Consejería Jurídica Municipal</span><span></span><span class="num">$85.9 mdp</span><span class="num pct">0.7%</span></span></li><li><span class="fila"><span>Secretaría de Desarrollo Humanista</span><span></span><span class="num">$13.7 mdp</span><span class="num pct">0.1%</span></span></li><li><span class="fila"><span>Secretaría de Protección al Ambiente</span><span></span><span class="num">$12.4 mdp</span><span class="num pct">0.1%</span></span></li><li><span class="fila"><span>Secretaría de Cultura</span><span></span><span class="num">$4.7 mdp</span><span class="num pct">0.0%</span></span></li><li><span class="fila"><span>Agencia Digital</span><span></span><span class="num">$4.7 mdp</span><span class="num pct">0.0%</span></span></li><li><span class="fila"><span>Secretaría de las Mujeres</span><span></span><span class="num">$4.1 mdp</span><span class="num pct">0.0%</span></span></li><li><span class="fila"><span>Tribunal Unitario Contencioso Administrativo</span><span></span><span class="num">$3.2 mdp</span><span class="num pct">0.0%</span></span></li><li><span class="fila"><span>Zona Federal Marítima Terrestre (ZOFEMAT)</span><span></span><span class="num">$0.3 mdp</span><span class="num pct">0.0%</span></span></li><!--/filas--></ul><button class="boton mas" id="mas" hidden></button></div>
-</div></section>
-
-<section class="banda" id="claves"><div class="intro"><h2>Seis datos para entender el conjunto</h2></div>
+<section class="banda suave" id="claves"><div class="intro"><h2>Seis datos para empezar</h2></div>
 <div class="datos">
-<div><strong class="num">$2,930.3 mdp</strong><p>Seguridad: la suma de la Secretaría de Seguridad y Protección Ciudadana y el fondo federal FORTAMUN, que en 2026 se destina a ella.</p><p>Es el 23.1% del total e incluye a Bomberos.</p></div>
-<div><strong class="num">$1,732.7 mdp</strong><p>Dinero federal etiquetado: FORTAMUN y FISM, los dos fondos del Ramo 33.</p><p>El municipio solo puede usarlo para los fines que marca la ley.</p></div>
-<div><strong class="num">$1,156.6 mdp</strong><p>Rentas de vehículos, maquinaria, inmuebles y equipo. En el proyecto de 2025 eran $557.7 mdp.</p><p>En parte, son los contratos plurianuales que aparecen más abajo.</p></div>
-<div><strong class="num">$1,788.7 mdp</strong><p>“Otras prestaciones” al personal, la partida más grande de todo el presupuesto.</p><p>El documento no detalla qué prestaciones agrupa.</p></div>
-<div><strong class="num">$287.1 mdp</strong><p>Subsidios a 13 organismos paramunicipales, como DIF, IMAC e IMDET.</p><p>Aquí solo se ve lo que reciben. Su gasto interno no viene en estos documentos.</p></div>
-<div><strong class="num">$0.9 mdp</strong><p>Deuda pública. En el proyecto de 2024 eran $437.7 mdp.</p><p>Son solo gastos asociados: no hay pagos de capital ni de intereses previstos para 2026.</p></div>
+<div><strong class="num">$2,930.3 millones</strong><p>Seguridad: la suma de la Secretaría de Seguridad y Protección Ciudadana y el fondo federal FORTAMUN, que en 2026 se destina a ella.</p><p>Es el 23.1% del total e incluye a Bomberos.</p></div>
+<div><strong class="num">$1,732.7 millones</strong><p>Dinero federal etiquetado: FORTAMUN y FISM, los dos fondos del Ramo 33.</p><p>El municipio solo puede usarlo para los fines que marca la ley.</p></div>
+<div><strong class="num">$1,156.6 millones</strong><p>Rentas de vehículos, maquinaria, inmuebles y equipo. En el proyecto de 2025 eran $557.7 millones.</p><p>En parte, son los <a href="obras.html#contratos">contratos de varios años</a>.</p></div>
+<div><strong class="num">$1,788.7 millones</strong><p>“Otras prestaciones” al personal, la partida más grande de todo el presupuesto.</p><p>El documento no detalla qué prestaciones agrupa.</p></div>
+<div><strong class="num">$287.1 millones</strong><p>Subsidios a 13 organismos paramunicipales, como DIF, IMAC e IMDET.</p><p>Aquí solo se ve lo que reciben. Su gasto interno no viene en estos documentos.</p></div>
+<div><strong class="num">$0.9 millones</strong><p>Deuda pública. En el proyecto de 2024 eran $437.7 millones.</p><p>Son solo gastos asociados: no hay pagos de capital ni de intereses previstos para 2026.</p></div>
 </div></section>
 
-<section class="banda" id="cambios"><div class="intro"><h2>El presupuesto pasó de 7,960 a 12,700 millones en seis años</h2><p>Proyecto de cada año, en millones de pesos corrientes. No descuenta la inflación, así que parte del aumento es alza de precios.</p></div>
-<div data-carga><div class="tabs" id="series" role="group" aria-label="Rubro"></div><div class="columnas" id="columnas"></div><div class="anios"><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div></div>
-<div class="bloque"><h3>De 2025 a 2026, por tipo de gasto</h3><p class="nota">Compara los dos proyectos originales, antes de modificaciones.</p>
-<div data-carga style="margin-top:14px"><div class="cambio h"><span>Tipo de gasto</span><span>2025</span><span>2026</span><span></span><span>Diferencia</span></div><div id="cambios-filas"></div></div></div>
-<div class="dos"><div><h3>Partidas que más suben</h3><ul class="lista" id="suben"></ul></div><div><h3>Partidas que más bajan</h3><ul class="lista" id="bajan"></ul></div></div>
-</section>
+<section class="banda" id="paginas"><div class="intro"><h2>¿Qué quieres saber?</h2></div>
+<ul class="preguntas">
+<li><a href="explorar.html#quien">¿Quién gasta el dinero?</a><p>Dependencias, sus unidades y cada partida.</p></li>
+<li><a href="explorar.html#para">¿Para qué se gasta?</a><p>Seguridad, servicios, cultura y otros propósitos.</p></li>
+<li><a href="cambios.html">¿Qué cambió con los años?</a><p>De 2020 a 2026, y qué sube o baja frente a 2025.</p></li>
+<li><a href="obras.html">¿Qué obras y contratos hay?</a><p>37 obras y estudios, y 6 contratos de varios años.</p></li>
+<li><a href="personal.html">¿Cuántas plazas hay?</a><p>9,974 plazas en 2026, por tipo.</p></li>
+<li><a href="glosario.html">¿Qué significa esa palabra?</a><p>Partida, ramo, FORTAMUN y más, en palabras sencillas.</p></li>
+</ul></section>
 
-<section class="banda" id="obras-y-contratos"><div class="intro"><h2>Obras, contratos y plazas</h2><p>El programa de obra lista proyectos concretos. No incluye en qué obras se usarán los $349.7 mdp del fondo federal FISM: el documento solo da el total.</p></div>
-<div data-carga><div class="tabs" id="tipos" role="group" aria-label="Tipo de obra"></div><p class="nota" id="obrasn" aria-live="polite"></p><ul class="lista" id="obras"></ul><button class="boton mas" id="obrasmas"></button></div>
-<div class="dos"><div><h3>Contratos plurianuales</h3><p class="nota">Suman $2,828.8 mdp con IVA, de septiembre de 2025 a septiembre de 2027. Es el valor total del contrato, no el gasto de 2026.</p><ul class="lista" id="contratos"></ul></div>
-<div><h3>Plazas de personal en 2026</h3><p class="nota">Por tipo de plaza, según el comparativo oficial. No incluye a los organismos paramunicipales.</p><ul class="lista" id="plazas"></ul></div></div>
-</section>
+<section class="banda" id="transparencia"><div class="intro"><h2>La clave es la transparencia</h2><p>Cada cifra viene de un documento oficial y se puede volver a calcular. Las sumas de 2026 coinciden al centavo con los totales de la Tesorería. <a href="como-funciona.html">Revisa el método y las fuentes</a> o <a href="datos.html">descarga los datos</a>.</p></div>
+<div class="lee">
+<div><h3>Es un plan, no lo ya gastado</h3><p>Cabildo aprobó el Proyecto de Presupuesto de Egresos 2026 por unanimidad el 13 de noviembre de 2025, por $12,699,909,315. Consta en el <a href="https://www.tijuana.gob.mx/dependencias/cabildo/documentos/ACTA_32_XXV_13%20de%20Noviembre%20de%202025.pdf">Acta 32</a>, página 31.</p></div>
+<div><h3>Puede cambiar durante el año</h3><p>El de 2025 empezó en $12,489.1 millones y la propia Tesorería lo reporta modificado a $13,993.5 millones. Lo realmente gastado se consulta en la <a href="https://www.tijuana.gob.mx/dependencias/tesoreria/CuentaPublica.aspx">Cuenta Pública</a>.</p></div>
+<div><h3>El de 2027 aún no está aquí</h3><p>Al 23 de diciembre de 2026, la Tesorería no publica sus documentos ni Cabildo un acta que lo apruebe. En la más reciente, el <a href="https://www.tijuana.gob.mx/dependencias/cabildo/documentos/ACTA_54_XXV_14%20de%20Noviembre%20de%202026.pdf">Acta 54</a>, el punto se retiró del orden del día.</p></div></div></section>
 
-<section class="banda" id="glosario"><div class="intro"><h2>Palabras que conviene conocer</h2></div>
-<dl><div><dt>Presupuesto de egresos</dt><dd>El plan anual de gasto. Su contraparte es la Ley de Ingresos, que dice de dónde vendrá el dinero.</dd></div>
-<div><dt>Ramo o dependencia</dt><dd>La secretaría u oficina a la que se asigna el dinero. También hay ramos que son fondos federales.</dd></div>
-<div><dt>Unidad ejecutora</dt><dd>El área, dentro de la dependencia, que ejerce el gasto: una dirección, un departamento.</dd></div>
-<div><dt>Capítulo, concepto y partida</dt><dd>Tres niveles para decir en qué se gasta. Por ejemplo: 20000 materiales, 26000 combustibles y lubricantes, 26101 combustibles.</dd></div>
-<div><dt>Programa y función</dt><dd>Para qué se gasta: el programa es el trabajo concreto y la función, el propósito público al que sirve.</dd></div>
-<div><dt>FORTAMUN y FISM</dt><dd>Fondos federales del Ramo 33. El primero fortalece a los municipios, con énfasis en seguridad; el segundo paga infraestructura social.</dd></div>
-<div><dt>Modificado, devengado y pagado</dt><dd>El presupuesto tras los cambios del año, lo que ya se debe por bienes o servicios recibidos y lo que ya salió de la caja.</dd></div>
-<div><dt>Contrato plurianual</dt><dd>Un compromiso de pago que abarca más de un año y requiere autorización especial.</dd></div></dl></section>
+<section class="banda suave" id="abierto"><div class="intro sola"><h2>Este proyecto también es tuyo</h2><p>Puedes señalar un error, proponer una idea o mejorar una explicación. No necesitas saber programar.</p><p><a class="boton lleno" href="aportar.html">Ver cómo aportar</a></p></div></section>
 </main>
+<!--pie-->
 <footer class="banda pie"><div>
-<h3>Presupuesto Tijuana es un sitio ciudadano e independiente</h3>
-<p>Es un proyecto personal sin fines de lucro. No pertenece al Ayuntamiento ni a ningún partido. Las cifras salen de los documentos que publica la Tesorería Municipal. Si algo no coincide, manda el documento oficial.</p>
-<p><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/presupuestoEgresos.aspx">Documentos oficiales</a>, <a href="como-funciona.html">cómo funciona</a>, <a href="privacidad.html">privacidad</a>, <a href="https://github.com/edmcdz/tijuana-en-cifras">código y datos en GitHub</a>.</p>
+<div><h2>Un sitio ciudadano e independiente</h2>
+<p>Es una iniciativa personal, sin fines de lucro. No pertenece al Ayuntamiento ni a ningún partido. Las cifras salen de los documentos de la Tesorería Municipal; si algo no coincide, manda el documento oficial.</p></div>
+<nav aria-label="Datos del presupuesto"><h3>Consulta</h3><a href="explorar.html">Explorar</a><a href="cambios.html">Qué cambió</a><a href="obras.html">Obras y contratos</a><a href="personal.html">Personal</a><a href="datos.html">Datos</a></nav>
+<nav aria-label="Sobre el sitio"><h3>El proyecto</h3><a href="como-funciona.html">Cómo funciona</a><a href="aportar.html">Aportar</a><a href="glosario.html">Glosario</a><a href="privacidad.html">Privacidad y cookies</a></nav>
+<nav aria-label="Enlaces externos"><h3>Verifica</h3><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/presupuestoEgresos.aspx">Documentos oficiales</a><a href="https://github.com/edmcdz/tijuana-en-cifras">Código en GitHub</a><a href="https://github.com/edmcdz/tijuana-en-cifras/issues/new/choose">Reportar un error</a></nav>
 </div></footer>
-<script src="assets/app.js"></script>
+<!--/pie-->
+<script src="assets/inicio.js"></script>
 </body>
 </html>
