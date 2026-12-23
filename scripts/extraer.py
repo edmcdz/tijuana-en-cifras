@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Convierte los PDF oficiales (ya pasados por `pdftotext -layout`, carpeta fuentes/) en datos/.
+"""Convierte los PDF oficiales (ya pasados por `pdftotext -layout`, carpeta fuentes/) en public/datos/.
 Se detiene si alguna suma no coincide al centavo con los totales impresos en los documentos."""
-import csv, glob, json, re, sys
+import csv, html, json, re, sys
 from decimal import Decimal as D
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent; F = R/'fuentes'
@@ -136,10 +136,10 @@ for c in cat:  # 2025, 2026 y diferencia ("-" es cero y "- 42" es negativo)
 exige(sum(p[2] for p in plazas[:-1]) == plazas[-1][2] and sum(p[1] for p in plazas[:-1]) == plazas[-1][1], 'suma de plazas')
 
 # 9. Obras (transcritas a mano de un PDF escaneado) contra el presupuesto de su unidad
-obras = list(csv.DictReader(open(R/'datos/obras-2026.csv', encoding='utf-8')))
+obras = list(csv.DictReader(open(R/'public/datos/obras-2026.csv', encoding='utf-8')))
 for k in {(o['unidad'], o['partida']) for o in obras}:
     exige(sum(D(o['monto']) for o in obras if (o['unidad'], o['partida']) == k) == sum(x[4] for x in todo if x[0]['id'] == '06' and x[1]['id'] == k[0] and x[2] == k[1]), f'obras {k}')
-contratos = list(csv.DictReader(open(R/'datos/contratos-plurianuales.csv', encoding='utf-8')))
+contratos = list(csv.DictReader(open(R/'public/datos/contratos-plurianuales.csv', encoding='utf-8')))
 conceptos = {}
 for f in ('2025', '2026'):
     for l in leer(f+'_LDPEGP_PPE_PorObjetodelGasto_CapituloyConcepto.txt'):
@@ -150,14 +150,25 @@ out = {'total': float(gran),
  'ramos': [{'id': r['id'], 'n': r['n'], 'u': [{'id': u['id'], 'n': u['n'], 'o': u['o'], 'p': [[c, p, float(v)] for c, p, v in u['p']]} for u in r['u'].values()]} for r in ramos.values()],
  'partidas': {c: {'n': re.sub(r'\s+', ' ', (g26.get(c) or g25[c])[0]), 'd': defs.get(c, ''), 'a': float(g25[c][1]) if c in g25 else 0} for c in used},
  'programas': prog, 'historia': hist, 'conceptos': conceptos, 'plazas': plazas, 'obras': [{**o, 'monto': float(o['monto'])} for o in obras], 'contratos': contratos}
-(R/'datos').mkdir(exist_ok=True)
-(R/'datos/presupuesto.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-with open(R/'datos/presupuesto-tijuana-2026.csv', 'w', newline='', encoding='utf-8-sig') as h:
+(R/'public/datos').mkdir(exist_ok=True)
+(R/'public/datos/presupuesto.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+with open(R/'public/datos/presupuesto-tijuana-2026.csv', 'w', newline='', encoding='utf-8-sig') as h:
     w = csv.writer(h); w.writerow('ramo dependencia unidad unidad_nombre_oficial programa programa_nombre funcion capitulo partida partida_nombre monto_2026'.split())
     for r, u, c, p, v in todo: w.writerow([r['id'], r['n'], u['id'], u['o'], p, prog[p]['n'], prog[p]['f'], c[0]+'0000', c, g26[c][0], v])
 def tabla(f, cab, filas):
-    with open(R/'datos'/f, 'w', newline='', encoding='utf-8-sig') as h: w = csv.writer(h); w.writerow(cab); w.writerows(filas)
+    with open(R/'public/datos'/f, 'w', newline='', encoding='utf-8-sig') as h: w = csv.writer(h); w.writerow(cab); w.writerows(filas)
 CAPS = ['Servicios personales','Materiales y suministros','Servicios generales','Transferencias, subsidios y ayudas','Bienes muebles, inmuebles e intangibles','Inversión pública','Inversiones financieras y provisiones','Participaciones y aportaciones','Deuda pública']
 tabla('historico-por-capitulo.csv', ['anio', 'capitulo', 'nombre', 'monto'], [[a, f'{c}0000', CAPS[c-1], f"{h['c'].get(str(c), 0):.2f}"] for a, h in hist.items() for c in range(1, 10)])
 tabla('partidas-2025-2026.csv', ['partida', 'nombre', 'monto_2025', 'monto_2026', 'definicion'], [[c, out['partidas'][c]['n'], g25[c][1] if c in g25 else 0, g26[c][1] if c in g26 else 0, defs.get(c, '')] for c in used])
 print(f"OK: {n} renglones, {sum(len(r['u']) for r in ramos.values())} unidades, {len(g26)} partidas, total {gran}; sin definición: {[c for c in g26 if c not in defs]}")
+
+# Texto inicial del HTML: así las cifras se leen sin JavaScript y las encuentran los buscadores
+def pone(s, marca, h):
+    exige(f'<!--{marca}-->' in s, 'marca ' + marca); return re.sub(f'<!--{marca}-->.*?<!--/{marca}-->', lambda _: f'<!--{marca}-->{h}<!--/{marca}-->', s, flags=re.S)
+CIEN = [('1', 'Personal'), ('3', 'Servicios y rentas'), ('4', 'Subsidios y apoyos'), ('2', 'Materiales y combustible'), ('6', 'Obra pública'), ('5', 'Equipo y mobiliario'), ('789', 'Lo demás')]
+fila = lambda n, v: f'<li><span class="fila"><span>{html.escape(n)}</span><span></span><span class="num">${v / 1000000:,.1f} mdp</span><span class="num pct">{v / gran * 100:.1f}%</span></span></li>'
+pag = R/'public/index.html'; s = pag.read_text(encoding='utf-8')
+s = pone(s, 'cien', ''.join(f'<p>{n}: ${sum(x[4] for x in todo if x[2][0] in k) / 1000000:,.1f} mdp</p>' for k, n in CIEN))
+por_ramo = sorted(((r['n'], sum(x[4] for x in todo if x[0] is r)) for r in ramos.values()), key=lambda t: -t[1])
+s = pone(s, 'filas', ''.join(fila(*t) for t in por_ramo))
+pag.write_text(s, encoding='utf-8')

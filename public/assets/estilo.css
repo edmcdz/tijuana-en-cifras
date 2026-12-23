@@ -96,3 +96,4 @@ pre{background:var(--suave);padding:16px;border-radius:6px;overflow-x:auto;margi
  .columnas{height:230px}.columnas div,.anios{font-size:13px}
  .barra>div{gap:18px}
 }
+td code{white-space:nowrap}

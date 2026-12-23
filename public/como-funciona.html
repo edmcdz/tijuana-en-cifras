@@ -2,10 +2,22 @@
 <html lang="es-MX">
 <head>
 <meta charset="utf-8">
-<title>Cómo funciona Presupuesto Tijuana</title>
+<title>Cómo funciona y fuentes | Presupuesto Tijuana</title>
 <meta name="claude:search" content="Página que explica de dónde salen las cifras del explorador del presupuesto de Tijuana, cómo se verifican, qué límites tienen, qué datos se pueden descargar y cómo proponer cambios en Git. Metodología y fuentes, en texto y tablas.">
-<meta name="description" content="Página que explica de dónde salen las cifras del explorador del presupuesto de Tijuana, cómo se verifican, qué límites tienen, qué datos se pueden descargar y cómo proponer cambios en Git. Metodología y fuentes, en texto y tablas.">
+<meta name="description" content="De dónde salen las cifras del presupuesto de Tijuana, cómo se verifican contra los PDF oficiales, qué límites tienen, cómo descargarlas y cómo proponer cambios en Git.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://presupuesto-tijuana.emachuca.me/como-funciona">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Presupuesto Tijuana">
+<meta property="og:title" content="Cómo funciona y fuentes | Presupuesto Tijuana">
+<meta property="og:description" content="De dónde salen las cifras del presupuesto de Tijuana, cómo se verifican contra los PDF oficiales, qué límites tienen, cómo descargarlas y cómo proponer cambios en Git.">
+<meta property="og:url" content="https://presupuesto-tijuana.emachuca.me/como-funciona">
+<meta property="og:image" content="https://presupuesto-tijuana.emachuca.me/assets/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="De cada 100 pesos del presupuesto de Tijuana, 56 son para su personal">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b4753'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23e9f4f4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/estilo.css">
 </head>
@@ -17,7 +29,7 @@
 <ol><li>Se descargan los documentos de la <a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/presupuestoEgresos.aspx">página de egresos de la Tesorería</a> y se convierten a texto.</li>
 <li>Un programa lee los 5,154 renglones del desglose por unidad y partida.</li>
 <li>El programa suma por unidad, dependencia, partida, programa y función, y compara cada suma con la impresa en los PDF. Si en 2026 algo difiere por un centavo, se detiene y no genera datos.</li>
-<li>El sitio dibuja todo desde el archivo resultante. No hay base de datos, cuentas, cookies ni rastreadores.</li></ol></div></section>
+<li>El sitio dibuja todo desde el archivo resultante. No hay base de datos, cuentas ni rastreadores propios. Cloudflare, que aloja el sitio, puede usar cookies técnicas: lo explica la <a href="privacidad.html">política de privacidad</a>.</li></ol></div></section>
 
 <section class="banda" id="limites"><div class="texto"><h2>Lo que debes saber de las cifras</h2>
 <ul><li>Son el presupuesto planeado. No muestran lo que se gastó ni si se gastó bien.</li>
@@ -44,18 +56,18 @@
 <tr><td><a href="datos/presupuesto.json">presupuesto.json</a></td><td>Todo lo anterior en un archivo para programadores</td></tr></tbody></table></div></div></section>
 
 <section class="banda" id="aportar"><div class="texto"><h2>Propón cambios directamente en Git</h2>
-<p>El sitio, los datos y el programa que los genera viven en <a href="https://github.com/edmcdz/tijuanapresupuesto_web">un repositorio de GitHub</a>. Puedes corregir una cifra, mejorar una explicación, sumar otro año o arreglar el diseño. Cada cambio queda registrado con su autor y su motivo.</p>
-<h3>Sin programar</h3><ol><li>Abre un <a href="https://github.com/edmcdz/tijuanapresupuesto_web/issues/new/choose">reporte en GitHub</a>.</li><li>Di qué dato está mal, cuál es el correcto y en qué documento y página aparece.</li></ol>
-<h3>Con un cambio propio</h3><ol><li>Haz un fork del repositorio y edita los archivos. Los textos están en los <code>.html</code>; obras y contratos, en <code>datos/*.csv</code>.</li><li>Si tocas datos, ejecuta el extractor para volver a verificar las sumas:</li></ol>
+<p>El sitio, los datos y el programa que los genera viven en <a href="https://github.com/edmcdz/tijuana-en-cifras">un repositorio de GitHub</a>. Puedes corregir una cifra, mejorar una explicación, sumar otro año o arreglar el diseño. Cada cambio queda registrado con su autor y su motivo.</p>
+<h3>Sin programar</h3><ol><li>Abre un <a href="https://github.com/edmcdz/tijuana-en-cifras/issues/new/choose">reporte en GitHub</a>.</li><li>Di qué dato está mal, cuál es el correcto y en qué documento y página aparece.</li></ol>
+<h3>Con un cambio propio</h3><ol><li>Haz un fork del repositorio y edita los archivos. Los textos están en <code>public/*.html</code>; obras y contratos, en <code>public/datos/*.csv</code>.</li><li>Si tocas datos, ejecuta el extractor para volver a verificar las sumas:</li></ol>
 <pre><code>python3 scripts/extraer.py
-python3 -m http.server 8000</code></pre>
+python3 -m http.server 8000 -d public</code></pre>
 <ol start="3"><li>Revisa el resultado en <code>localhost:8000</code> y envía un pull request con el enlace a la fuente oficial.</li></ol>
 <h3>Reglas para mantenerlo neutral</h3><ul><li>Toda cifra lleva fuente oficial y se puede volver a calcular. No se aceptan notas de prensa como fuente.</li><li>No usamos nombres de funcionarios, logotipos, lemas ni colores de partidos o administraciones.</li><li>Describimos lo que dicen los documentos. No calificamos si un gasto es bueno o malo.</li></ul></div></section>
 </main>
 <footer class="banda pie"><div>
 <h3>Presupuesto Tijuana es un sitio ciudadano e independiente</h3>
-<p>No pertenece al Ayuntamiento ni a ningún partido. Las cifras salen de los documentos que publica la Tesorería Municipal. Si algo no coincide, manda el documento oficial.</p>
-<p><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/presupuestoEgresos.aspx">Documentos oficiales</a>, <a href="como-funciona.html">cómo funciona</a>, <a href="https://github.com/edmcdz/tijuanapresupuesto_web">código y datos en GitHub</a>.</p>
+<p>Es un proyecto personal sin fines de lucro. No pertenece al Ayuntamiento ni a ningún partido. Las cifras salen de los documentos que publica la Tesorería Municipal. Si algo no coincide, manda el documento oficial.</p>
+<p><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/presupuestoEgresos.aspx">Documentos oficiales</a>, <a href="como-funciona.html">cómo funciona</a>, <a href="privacidad.html">privacidad</a>, <a href="https://github.com/edmcdz/tijuana-en-cifras">código y datos en GitHub</a>.</p>
 </div></footer>
 </body>
 </html>

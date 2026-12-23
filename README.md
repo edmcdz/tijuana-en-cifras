@@ -1,5 +1,7 @@
 # Presupuesto Tijuana
 
+**Sitio:** <https://presupuesto-tijuana.emachuca.me>
+
 **¿En qué se gasta el dinero de Tijuana?** Un sitio ciudadano, independiente y sin partido que convierte los PDF del presupuesto de egresos municipal en un explorador claro y en datos abiertos.
 
 > En 2026 el municipio planea gastar **$12,699,909,315**. De cada 100 pesos, 56 pagan al personal, 20 son servicios y rentas, y 7 son obra pública.
@@ -18,7 +20,7 @@
 No requiere instalación ni compilación, solo un servidor local:
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8000 -d public
 ```
 
 Abre <http://localhost:8000>.
@@ -27,12 +29,12 @@ Abre <http://localhost:8000>.
 
 | Archivo | Contenido |
 |---|---|
-| `datos/presupuesto-tijuana-2026.csv` | 5,154 renglones: dependencia, unidad, programa, función, partida y monto |
-| `datos/partidas-2025-2026.csv` | Monto de cada partida en ambos años y su definición oficial |
-| `datos/historico-por-capitulo.csv` | Total por capítulo, 2020 a 2026 |
-| `datos/obras-2026.csv` | Programa anual de obra pública, **editable a mano** |
-| `datos/contratos-plurianuales.csv` | Contratos de varios años, **editable a mano** |
-| `datos/presupuesto.json` | Lo que usa el sitio |
+| `public/datos/presupuesto-tijuana-2026.csv` | 5,154 renglones: dependencia, unidad, programa, función, partida y monto |
+| `public/datos/partidas-2025-2026.csv` | Monto de cada partida en ambos años y su definición oficial |
+| `public/datos/historico-por-capitulo.csv` | Total por capítulo, 2020 a 2026 |
+| `public/datos/obras-2026.csv` | Programa anual de obra pública, **editable a mano** |
+| `public/datos/contratos-plurianuales.csv` | Contratos de varios años, **editable a mano** |
+| `public/datos/presupuesto.json` | Lo que usa el sitio |
 
 Salvo los dos marcados, los archivos los genera `scripts/extraer.py`. No los edites directamente.
 
@@ -62,7 +64,7 @@ Para 2026 compara al centavo cada unidad, dependencia, partida, programa y funci
 
 ## Fuentes
 
-[Presupuesto de Egresos, Tesorería Municipal de Tijuana](https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/presupuestoEgresos.aspx), consultado el 23 de diciembre de 2026. La lista por documento está en [`como-funciona.html`](como-funciona.html).
+[Presupuesto de Egresos, Tesorería Municipal de Tijuana](https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/presupuestoEgresos.aspx), consultado el 23 de diciembre de 2026. La lista por documento está en [`como-funciona.html`](public/como-funciona.html).
 
 ## Límites
 
@@ -74,13 +76,19 @@ Para 2026 compara al centavo cada unidad, dependencia, partida, programa y funci
 ## Estructura
 
 ```text
-index.html            Sitio principal
-como-funciona.html    Método, fuentes y cómo aportar
-assets/               Estilos, código y tipografía
-datos/                Datos abiertos
-fuentes/              Texto extraído de los PDF oficiales
-scripts/extraer.py    Extracción y verificación
+public/                  Lo que se publica
+  index.html             Sitio principal
+  como-funciona.html     Método, fuentes y cómo aportar
+  privacidad.html        Política de privacidad y cookies
+  assets/                Estilos, código y tipografía
+  datos/                 Datos abiertos
+fuentes/                 Texto extraído de los PDF oficiales
+scripts/extraer.py       Extracción y verificación
 ```
+
+## Publicación
+
+El sitio se publica con Cloudflare Pages desde la rama `main`, sin compilación. El directorio de salida es `public`. Si cambia el dominio, reemplaza `https://presupuesto-tijuana.emachuca.me` en `public/*.html`, `public/robots.txt` y `public/sitemap.xml`.
 
 ## Aportar
 
