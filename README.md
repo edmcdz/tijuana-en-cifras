@@ -62,7 +62,7 @@ Salvo los dos marcados, los archivos los genera `scripts/extraer.py`. No los edi
 python3 scripts/extraer.py
 ```
 
-Para 2026 compara al centavo cada unidad, dependencia, partida, programa y función, además del total. Las obras se comparan con el presupuesto de su unidad. Si algo no cuadra, se detiene sin generar datos. También escribe las cifras en el HTML, entre marcas como `<!--obras-->`: no las edites a mano. En años anteriores tolera centavos de redondeo que ya vienen en los originales.
+Para 2026 compara al centavo cada unidad, dependencia, partida, programa y función, además del total. Las obras se comparan con el presupuesto de su unidad; los contratos, con el monto, proveedor y vigencia del PDF; el total y las plazas, con el Acta 32 de Cabildo. También revisa las cifras principales escritas a mano en las páginas (`a_mano`, al final del script). Si algo no cuadra, se detiene. También escribe las cifras en el HTML, entre marcas como `<!--obras-->`: no las edites a mano. En años anteriores tolera centavos de redondeo que ya vienen en los originales.
 
 ## Fuentes
 
@@ -91,7 +91,7 @@ public/                  Lo que se publica
   privacidad.html        Privacidad y cookies
   assets/                Estilos, código y tipografía
   datos/                 Datos abiertos
-fuentes/                 Texto extraído de los PDF oficiales
+fuentes/                 Texto extraído de los PDF oficiales e INPC del INEGI
 scripts/extraer.py       Extracción y verificación
 scripts/plantilla.py     Menú, pie, aviso de cookies y metadatos de todas las páginas
 scripts/imagenes.js      Imágenes para compartir el sitio y el repositorio

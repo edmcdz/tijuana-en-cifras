@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Convierte los PDF oficiales (ya pasados por `pdftotext -layout`, carpeta fuentes/) en public/datos/.
 Se detiene si alguna suma no coincide al centavo con los totales impresos en los documentos."""
-import csv, html, json, re, sys
+import csv, html, json, re, sys, unicodedata
 from decimal import Decimal as D
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent; F = R/'fuentes'
@@ -147,6 +147,23 @@ obras = list(csv.DictReader(open(R/'public/datos/obras-2026.csv', encoding='utf-
 for k in {(o['unidad'], o['partida']) for o in obras}:
     exige(sum(D(o['monto']) for o in obras if (o['unidad'], o['partida']) == k) == sum(x[4] for x in todo if x[0]['id'] == '06' and x[1]['id'] == k[0] and x[2] == k[1]), f'obras {k}')
 contratos = list(csv.DictReader(open(R/'public/datos/contratos-plurianuales.csv', encoding='utf-8')))
+
+# 10. Contratos (transcritos aparte) contra el PDF: cada bloque del documento debe tener el mismo monto, proveedor y vigencia
+plano = lambda t: ''.join(x for x in unicodedata.normalize('NFD', t.upper()) if not unicodedata.combining(x))
+palabras = lambda t: set(re.findall(r'[A-Z]{4,}', plano(t)))
+bloques = {num(m[1]): b for b in re.split(r'\n\s*\n\s*\n', '\n'.join(leer('2026_XIV_C-PLURIANUALES2026.txt'))) if (m := re.search(r'\$ +'+AMT, b))}
+exige(len(contratos) == len(bloques) and {D(c['monto_iva_incluido']) for c in contratos} == set(bloques), 'montos de contratos')
+for c in contratos:
+    b = bloques[D(c['monto_iva_incluido'])]; faltan = palabras(c['proveedor']) - palabras(b)
+    exige(not faltan, f"proveedor {c['proveedor']}: {faltan}")
+    fechas = [f'{f[8:]}/SEPT/{f[:4]}' for f in (c['inicio'], c['fin'])]  # Los seis van de septiembre a septiembre
+    exige(all(f[5:7] == '09' for f in (c['inicio'], c['fin'])) and all(f in b.replace('/ ', '/') for f in fechas), f"vigencia {c['proveedor']}")
+
+# 11. Lo que aprobó Cabildo (Acta 32) y el presupuesto 2025 modificado, según la Tesorería
+acta = ' '.join(' '.join(leer('2026_Acta32_Cabildo_pagina31.txt')).split())
+exige(f'${gran:,.2f}' in acta and f'los {len({x[3] for x in todo})} Programas' in acta and f'total de {plazas[-1][2]:,} empleados' in acta and 'UNANIMIDAD' in acta, 'Acta 32')
+comparativo = re.search(r'Total General: +'+AMT+' +'+AMT+' +'+AMT+' +'+AMT, '\n'.join(leer('2026_VIII-IX_ComparativoPresupuesto_ultima_pagina.txt')))
+exige(comparativo and num(comparativo[4]) == gran, 'comparativo 2025-2026'); mod25 = num(comparativo[1])
 conceptos = {}
 for f in ('2025', '2026'):
     for l in leer(f+'_LDPEGP_PPE_PorObjetodelGasto_CapituloyConcepto.txt'):
@@ -244,3 +261,22 @@ for x in todo:
 con = sorted(con.items(), key=lambda t: -t[1])
 pagina('personal', plazas='<thead><tr>' + th('Tipo de plaza') + th('2025') + th('2026') + th('Cambio') + f'</tr></thead><tbody>{filas_plazas}</tbody>',
  gasto=''.join(f'<li><a class="fila" href="explorar.html#enque-1-{k}">{fila(conceptos[k], v, montos[0], con[0][1])}<span class="ir" aria-hidden="true">›</span></a></li>' for k, v in con))
+
+# Cifras redactadas a mano en las páginas: si los datos cambian y el texto no, se detiene
+suma = lambda f: sum(x[4] for x in todo if f(x)); mill = lambda v: f'${float(v) / M:,.1f} millones'
+seg = suma(lambda x: x[0]['id'] in ('05', '32')); mayor_partida = max({x[2] for x in todo}, key=lambda c: g26[c][1])
+exige(g26[mayor_partida][0] == 'Otras prestaciones', 'partida más grande')
+exige({x[2] for x in todo if x[2][0] == '9'} == {'94101'}, 'deuda: solo gastos asociados')
+a_mano = {
+ 'index': [mill(seg), f'{seg / gran * 100:.1f}% del total', mill(suma(lambda x: x[0]['id'] in ('32', '33'))), mill(suma(lambda x: x[2][:2] == '32')), mill(sum(v for c, (_, v) in g25.items() if c[:2] == '32')),
+  mill(g26[mayor_partida][1]), mill(suma(lambda x: x[0]['id'] == '16')), f"{len(ramos['16']['u'])} organismos", mill(suma(lambda x: x[2][0] == '9')), mill(hist[2024]['c']['9']),
+  mill(hist[2025]['t']), mill(mod25), f'${gran:,.0f}', f'{HABITANTES:,}', f'{len(obras)} obras y estudios, y {len(contratos)} contratos', f'{plazas[-1][2]:,} plazas'],
+ 'explorar': [f'{n:,} renglones de {sum(len(r["u"]) for r in ramos.values())} unidades'],
+ 'obras': [f'{len(obras)} obras y estudios', mill(suma(lambda x: x[0]['id'] == '33')), mill(sum(D(c['monto_iva_incluido']) for c in contratos))],
+ 'personal': [f'{plazas[-1][2]:,} plazas para 2026, {plazas[-1][2] - plazas[-1][1]} más que en 2025', mill(montos[0]), f'{pesos[0]} de cada 100'],
+ 'como-funciona': [f'{n:,} renglones', f'{plazas[-1][2]:,} plazas'], 'datos': [f'{n:,} renglones']}
+for p, textos in a_mano.items():
+    # Las marcas generadas se quitan: solo interesa lo que alguien escribió
+    s = re.sub(r'<!--([\w-]+)-->.*?<!--/\1-->', '', (R/'public'/(p + '.html')).read_text(encoding='utf-8'), flags=re.S)
+    for t in textos: exige(t in s, f'{p}.html debería decir “{t}”')
+print(f'OK: {len(contratos)} contratos, Acta 32 y {sum(map(len, a_mano.values()))} cifras escritas a mano')
