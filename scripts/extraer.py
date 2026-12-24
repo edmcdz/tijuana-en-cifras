@@ -165,6 +165,19 @@ exige(f'${gran:,.2f}' in acta and f'los {len({x[3] for x in todo})} Programas' i
 comparativo = re.search(r'Total General: +'+AMT+' +'+AMT+' +'+AMT+' +'+AMT, '\n'.join(leer('2026_VIII-IX_ComparativoPresupuesto_ultima_pagina.txt')))
 exige(comparativo and num(comparativo[4]) == gran, 'comparativo 2025-2026')
 
+# 11b. Cifras sueltas que citan las páginas: deben estar en el texto de su documento
+def cita(archivo, *textos):
+    t = ' '.join(' '.join(leer(archivo + '.txt')).split()).replace('’', ',')
+    for x in textos: exige(x in t, f'{archivo}: {x}')
+    return num(textos[0])
+CITAS = {k: cita(*v) for k, v in {
+ 'camaras': ('2025_Acta13_Cabildo_pagina139', '3,276,451,807.20', '6,366', '180 meses'), 'camaras31': ('2025_Acta31_Cabildo_pagina3', '3,276,451,807.20', '6,366', '180 meses'),
+ 'obra_plurianual': ('2025_Acta13_Cabildo_pagina105', '2,014,468,341.00'), 'credito': ('2026_Acta54_Cabildo_pagina18', '200,000,000.00'), 'ingresos27': ('2026_Acta54_Cabildo_pagina58', '13,458,338,341.00'),
+ 'por_pagar': ('2025_NotasEstadosFinancieros_pagina22', '2,966,792,359.00'), 'proveedores': ('2025_NotasEstadosFinancieros_pagina22', '1,181,536,058.00'),
+ 'guia25': ('2025_LDF_GuiaDeCumplimiento_pagina1', '12,559,643,783.35')}.items()}
+exige(CITAS['camaras'] == CITAS['camaras31'], 'videovigilancia, Actas 13 y 31')
+exige('quinientos, tres' in ' '.join(leer('2026_Acta32_Cabildo_paginas37y38.txt')), 'Acta 32, páginas 37 y 38')
+
 # 12. Gasto real, transcrito de la Cuenta Pública (PDF escaneados). Cada fila y cada columna se comprueba sola:
 # aprobado + cambios = modificado, modificado - devengado = subejercicio, los conceptos suman el capítulo y los capítulos el total
 def tabla_csv(f): return list(csv.DictReader(open(R/'public/datos'/f, encoding='utf-8-sig')))
@@ -369,13 +382,13 @@ exige({x[2] for x in todo if x[2][0] == '9'} == {'94101'}, 'deuda: solo gastos a
 a_mano = {
  'index': [mill(seg), f'{seg / gran * 100:.1f}% del total', mill(suma(lambda x: x[0]['id'] in ('32', '33'))), mill(suma(lambda x: x[2][:2] == '32')), mill(sum(v for c, (_, v) in g25.items() if c[:2] == '32')),
   mill(g26[mayor_partida][1]), mill(suma(lambda x: x[0]['id'] == '16')), f"{len(ramos['16']['u'])} organismos", mill(suma(lambda x: x[2][0] == '9')), mill(hist[2024]['c']['9']),
-  mill(hist[2025]['t']), mill(T25[3]), f'${gran:,.0f}', f'{HABITANTES:,}', f'{len(obras)} obras y estudios, y {len(contratos)} contratos', f'{plazas[-1][2]:,} plazas'],
+  mill(hist[2025]['t']), mill(T25[3]), f'${gran:,.0f}', f'{HABITANTES:,}', f'{len(obras)} obras y estudios, y {len(contratos)} contratos', f'{plazas[-1][2]:,} plazas', mill(CITAS['ingresos27'])],
  'explorar': [f'{n:,} renglones de {sum(len(r["u"]) for r in ramos.values())} unidades'],
- 'obras': [f'{len(obras)} obras y estudios', mill(suma(lambda x: x[0]['id'] == '33')), mill(sum(D(c['monto_iva_incluido']) for c in contratos))],
- 'personal': [f'{plazas[-1][2]:,} plazas para 2026, {plazas[-1][2] - plazas[-1][1]} más que en 2025', mill(montos[0]), f'{pesos[0]} de cada 100'],
- 'gasto-real': [mill(real_dep[2025]['32'][3]), mill(next(u[3] for u in real_uni if 'para seguridad pública' in u[1])), mill(real_dep[2025]['05'][3]), mill(real_dep[2024]['03'][3]), mill(T25[3] - T25[4]), mill(real_anual[2024]['9'][3]), mill(real_anual[2024]['T'][3] - real_anual[2024]['9'][3])],
+ 'obras': [f'{len(obras)} obras y estudios', mill(suma(lambda x: x[0]['id'] == '33')), mill(sum(D(c['monto_iva_incluido']) for c in contratos)), mdp(CITAS['camaras']), mdp(CITAS['obra_plurianual'])],
+ 'personal': [mill(suma(lambda x: x[2] == '47101')), f'{plazas[-1][2]:,} plazas para 2026, {plazas[-1][2] - plazas[-1][1]} más que en 2025', mill(montos[0]), f'{pesos[0]} de cada 100'],
+ 'gasto-real': [mill(CITAS['por_pagar']), mill(CITAS['proveedores']), mill(CITAS['guia25']), mill(real_dep[2025]['32'][3]), mill(next(u[3] for u in real_uni if 'para seguridad pública' in u[1])), mill(real_dep[2025]['05'][3]), mill(real_dep[2024]['03'][3]), mill(T25[3] - T25[4]), mill(real_anual[2024]['9'][3]), mill(real_anual[2024]['T'][3] - real_anual[2024]['9'][3])],
  'ingresos': [mill(monto_ing['82']), mill(suma(lambda x: x[0]['id'] in ('32', '33'))), mill(monto_ing['7'])],
- 'como-funciona': [f'{n:,} renglones', f'{plazas[-1][2]:,} plazas'], 'datos': [f'{n:,} renglones']}
+ 'como-funciona': [mill(CITAS['guia25']), mill(T25[3] - CITAS['guia25']), mill(T25[3]), f'{n:,} renglones', f'{plazas[-1][2]:,} plazas'], 'datos': [f'{n:,} renglones']}
 for p, textos in a_mano.items():
     # Las marcas generadas se quitan: solo interesa lo que alguien escribió
     s = re.sub(r'<!--([\w-]+)-->.*?<!--/\1-->', '', (R/'public'/(p + '.html')).read_text(encoding='utf-8'), flags=re.S)
