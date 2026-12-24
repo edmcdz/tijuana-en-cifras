@@ -7,15 +7,15 @@ raiz.classList.add('js');
 if (guardado(s => s.getItem(CLAVE)) === 'visto') raiz.classList.add('aviso-visto');
 
 // Bloques que entran con animación al llegar a la pantalla. Los grupos animan a sus hijos uno por uno.
-const GRUPOS = '.cien,.filas,.datos,.lee,.preguntas,.dos,dl';
-const BLOQUES = `main :is(.banda:not(.portada)>:not(${GRUPOS}),.banda>:is(${GRUPOS})>*,.cab>*,.portada figure)`;
+const GRUPOS = '.filas,.datos,.lee,.preguntas,.dos,dl';
+const BLOQUES = `main :is(.banda:not(.portada)>:not(${GRUPOS}),.banda>:is(${GRUPOS})>*,.cab>*,.resumen>*)`;
 const mueve = 'IntersectionObserver' in window && matchMedia('(prefers-reduced-motion:no-preference)').matches;
 if (mueve) document.head.insertAdjacentHTML('beforeend', `<style>@media screen{${BLOQUES}:not(.vista){opacity:0}}</style>`);
 
 addEventListener('DOMContentLoaded', () => {
   const $ = id => document.getElementById(id), boton = $('menu-boton'), menu = $('menu'), aviso = $('aviso');
   if (mueve) {
-    document.querySelectorAll('.portada use').forEach((m, n) => m.style.setProperty('--n', n));
+    document.querySelectorAll('#monedas use').forEach((m, n) => m.style.setProperty('--n', n));
     const ojo = new IntersectionObserver(l => l.filter(e => e.isIntersecting).forEach(({target: b}, i) => {
       ojo.unobserve(b); b.style.setProperty('--i', Math.min(i, 8)); b.classList.add('vista');
       (b.id === 'explorador' ? $('filas') : b).classList.add('crece');

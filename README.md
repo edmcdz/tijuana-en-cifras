@@ -10,8 +10,9 @@
 
 - Ver cómo se reparte cada 100 pesos.
 - Bajar de dependencia a unidad y partida, o entrar por tipo de gasto o por propósito.
-- Buscar por palabra entre 319 unidades, 227 partidas y 44 programas.
-- Comparar 2026 con 2025 y ver la serie desde 2020.
+- Ver en un mapa de áreas qué pesa más, en millones, por habitante o de cada $100.
+- Buscar por palabra, desde la portada o el explorador, entre 319 unidades, 227 partidas y 44 programas.
+- Comparar 2026 con 2025 y ver la serie desde 2020, con y sin inflación.
 - Consultar obras, contratos plurianuales y plazas.
 - Compartir el enlace a cualquier nivel del explorador.
 - Descargar todo en CSV o JSON.
@@ -70,7 +71,7 @@ Para 2026 compara al centavo cada unidad, dependencia, partida, programa y funci
 ## Límites
 
 - Es lo planeado, no lo gastado. Cabildo aprobó el proyecto por unanimidad y por el mismo total el 13 de noviembre de 2025 ([Acta 32](https://www.tijuana.gob.mx/dependencias/cabildo/documentos/ACTA_32_XXV_13%20de%20Noviembre%20de%202025.pdf), página 31).
-- Los pesos son corrientes, sin ajuste por inflación.
+- Los pesos son corrientes, salvo donde se indica “descontando la inflación”: ahí se usa el INPC de `fuentes/inpc_diciembre.csv`, a precios de diciembre de 2025. Esos valores se tomaron de publicaciones que citan al INEGI; el script comprueba que cuadren con la inflación anual publicada.
 - No incluye ingresos ni el gasto interno de los organismos paramunicipales.
 - 2027 se agregará cuando la Tesorería publique los documentos.
 
@@ -120,7 +121,6 @@ Correcciones, mejoras de texto, diseño y nuevos años son bienvenidos. Lee [CON
 - [ ] Presupuesto 2027
 - [ ] Ley de Ingresos: de dónde viene el dinero ([PDF 2026](https://www.tijuana.gob.mx/dependencias/tesoreria/cp/2026/LI-TJBC_E-2026.pdf))
 - [ ] Gasto ejercido según la Cuenta Pública ([cierre 2025](https://www.tijuana.gob.mx/dependencias/tesoreria/cp/2025_I.aspx), PDF escaneados)
-- [ ] Serie histórica ajustada por inflación
 
 ## Licencia
 
