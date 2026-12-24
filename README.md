@@ -40,6 +40,8 @@ Abre <http://localhost:8000>.
 | `public/datos/contratos-plurianuales.csv` | Contratos de varios años, **editable a mano** |
 | `public/datos/gasto-real-2020-2025.csv` | Cuenta Pública por capítulo, **transcrito** de PDF escaneados |
 | `public/datos/gasto-real-2025-por-concepto.csv` | Cuenta Pública 2025 por concepto, **transcrito** |
+| `public/datos/gasto-real-por-dependencia.csv` | Cuenta Pública 2023 a 2025 por dependencia, **transcrito** |
+| `public/datos/gasto-real-2025-por-unidad.csv` | Cuenta Pública 2025 por unidad; las obras del FISM van sumadas en un renglón, **transcrito** |
 | `public/datos/ingresos-2026.csv` | Ley de Ingresos 2026, **transcrito** |
 | `public/datos/ingresos-2025.csv` | Ingresos esperados y recibidos en 2025, **transcrito** |
 | `public/datos/presupuesto.json` | Lo que usa el explorador |
@@ -68,7 +70,7 @@ Salvo los marcados, los archivos los genera `scripts/extraer.py`. No los edites 
 python3 scripts/extraer.py
 ```
 
-Para 2026 compara al centavo cada unidad, dependencia, partida, programa y función, además del total. Las obras se comparan con el presupuesto de su unidad; los contratos, con el monto, proveedor y vigencia del PDF; el total y las plazas, con el Acta 32 de Cabildo. El gasto real debe cuadrar por fila y por columna, y lo aprobado, coincidir con el proyecto de cada año; de 2020 a 2024 se coteja además con el reporte de Disciplina Financiera (`fuentes/cotejo_DisciplinaFinanciera_2020-2024.csv`, transcrito); los ingresos de 2026 se buscan en el texto de la ley. También revisa las cifras principales escritas a mano en las páginas (`a_mano`, al final del script). Si algo no cuadra, se detiene. También escribe las cifras en el HTML, entre marcas como `<!--obras-->`: no las edites a mano. En años anteriores tolera centavos de redondeo que ya vienen en los originales.
+Para 2026 compara al centavo cada unidad, dependencia, partida, programa y función, además del total. Las obras se comparan con el presupuesto de su unidad; los contratos, con el monto, proveedor y vigencia del PDF; el total y las plazas, con el Acta 32 de Cabildo. El gasto real debe cuadrar por fila y por columna, y lo aprobado, coincidir con el proyecto de cada año; de 2020 a 2024 se coteja además con el reporte de Disciplina Financiera (`fuentes/cotejo_DisciplinaFinanciera_2020-2024.csv`, transcrito); por dependencia debe sumar el total del año y, en 2025, coincidir con la suma de sus unidades; los ingresos de 2026 se buscan en el texto de la ley. También revisa las cifras principales escritas a mano en las páginas (`a_mano`, al final del script). Si algo no cuadra, se detiene. También escribe las cifras en el HTML, entre marcas como `<!--obras-->`: no las edites a mano. En años anteriores tolera centavos de redondeo que ya vienen en los originales.
 
 ## Fuentes
 
@@ -127,7 +129,7 @@ Correcciones, mejoras de texto, diseño y nuevos años son bienvenidos. Lee [CON
 ## Pendientes
 
 - [ ] Presupuesto 2027
-- [ ] Gasto real por dependencia (Cuenta Pública, PDF escaneados)
+- [ ] Gasto real por dependencia de 2020 a 2022 (Cuenta Pública, PDF escaneados)
 - [ ] Segundo cotejo del gasto 2025 por capítulo, cuando se corrija el enlace del reporte de Disciplina Financiera
 
 ## Licencia

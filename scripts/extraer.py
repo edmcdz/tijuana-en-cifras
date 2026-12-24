@@ -194,6 +194,17 @@ for a in range(2020, 2025):
             otro = sum(D(cotejo[a, c][f'parte_{p}_{k}']) for p in (1, 2)) if (a, c) in cotejo else 0
             exige(abs(otro - v[i]) <= D('0.10'), f'cotejo de Disciplina Financiera {a}, capítulo {c}, {k}')
 
+# Por dependencia, 2023 a 2025: cada fila cuadra y la suma es el total del año, que viene de otro documento
+real_dep = {}
+for x in tabla_csv('gasto-real-por-dependencia.csv'): real_dep.setdefault(int(x['anio']), {})[x['ramo']] = fila_ok(x, x['anio'] + ' ' + x['dependencia'])
+nombre_dep = {x['ramo']: x['dependencia'] for x in tabla_csv('gasto-real-por-dependencia.csv')}
+for a, deps in real_dep.items():
+    for i, k in enumerate(COL): exige(sum(v[i] for v in deps.values()) == real_anual[a]['T'][i], f'dependencias {a}, {k}')
+# 2025, segundo documento: el listado por unidad debe sumar lo aprobado y lo gastado de cada dependencia
+real_uni = [(x['ramo'], x['unidad'], D(x['aprobado']), D(x['devengado'])) for x in tabla_csv('gasto-real-2025-por-unidad.csv')]
+for r, v in real_dep[2025].items():
+    exige(sum(u[2] for u in real_uni if u[0] == r) == v[0] and sum(u[3] for u in real_uni if u[0] == r) == v[3], f'unidades de {nombre_dep[r]}')
+
 # 13. Ingresos. 2026: cada monto debe estar junto a su clave en la Ley de Ingresos. 2025: Cuenta Pública (escaneado), en pesos enteros
 ley = [l for l in leer('2026_LeyDeIngresos_paginas9a13.txt') if l.strip()]; ing = tabla_csv('ingresos-2026.csv')
 for x in ing:
@@ -322,8 +333,14 @@ r25 = real_anual[2025]; tipos25 = sorted(((CORTO[c], v[0], v[3], v[4]) for c, v 
 des = sorted(real_concepto, key=lambda t: t[2][0] - t[2][3]); top = max(abs(v[3] - v[0]) for _, _, v in des)
 li_real = lambda t: f'<li><span>{e(t[1])}<small>{mdp(t[2][0])} aprobados, {mdp(t[2][3])} gastados</small>{barra(t[2][3] - t[2][0], top, " baja" if t[2][3] < t[2][0] else "")}</span><span class="num">{signo(t[2][3] - t[2][0])}</span></li>'
 T25 = r25['T']
+deps25 = sorted(((e(nombre_dep[r]), v[0], v[3], v[4]) for r, v in real_dep[2025].items()), key=lambda t: t[1] - t[2])
+uni = sorted(real_uni, key=lambda u: u[2] - u[3]); tope = max(abs(u[3] - u[2]) for u in uni)
+li_uni = lambda u: f'<li><span>{e(u[1])}<small>{e(nombre_dep[u[0]])}. {mdp(u[2])} aprobados, {mdp(u[3])} gastados</small>{barra(u[3] - u[2], tope, " baja" if u[3] < u[2] else "")}</span><span class="num">{signo(u[3] - u[2])}</span></li>'
+tres = con_roles('<thead><tr>' + ''.join(map(th, ('Dependencia o fondo', '2023', '2024', '2025'))) + '</tr></thead><tbody>' + ''.join(
+    f'<tr><th scope="row">{e(nombre_dep[r])}</th>' + ''.join(f'<td class="num" data-l="{a}">{mdp(real_dep[a][r][3])}</td>' for a in (2023, 2024, 2025)) + '</tr>' for r in sorted(nombre_dep, key=lambda r: -real_dep[2025][r][3])) + '</tbody>')
 pagina('gasto-real', titular=f'En 2025 se gastaron {mill(T25[3])}: {mill(T25[3] - T25[0])} más de lo aprobado',
  resumen=''.join(f'<li><b class="num">{mdp(v).replace(" mdp", "")}</b><span>{t}</span></li>' for v, t in ((T25[0], 'millones aprobados al inicio de 2025'), (T25[2], 'millones autorizados al cierre, después de los cambios del año'), (T25[3], 'millones gastados'), (T25[4], 'millones ya pagados al cierre'))),
+ deps=planeado_gastado(deps25), tres=tres, umas=''.join(map(li_uni, uni[:6])), umenos=''.join(map(li_uni, uni[:-7:-1])),
  anual=planeado_gastado(anual), tipos=planeado_gastado(tipos25), mas=''.join(map(li_real, des[:6])), menos=''.join(map(li_real, des[:-7:-1])))
 pct = lambda v: f'{v:.1f}%' if v >= .05 else 'Menos de 0.1%'
 FUENTES = [('81', 'Participaciones federales y estatales', 'La parte que le toca a Tijuana de los impuestos que cobran la Federación y el Estado'), ('1', 'Impuestos', f'Sobre todo el predial, {mill(monto_ing["1201"])}, y el de compra de inmuebles, {mill(monto_ing["1202"])}'),
@@ -348,7 +365,7 @@ a_mano = {
  'explorar': [f'{n:,} renglones de {sum(len(r["u"]) for r in ramos.values())} unidades'],
  'obras': [f'{len(obras)} obras y estudios', mill(suma(lambda x: x[0]['id'] == '33')), mill(sum(D(c['monto_iva_incluido']) for c in contratos))],
  'personal': [f'{plazas[-1][2]:,} plazas para 2026, {plazas[-1][2] - plazas[-1][1]} más que en 2025', mill(montos[0]), f'{pesos[0]} de cada 100'],
- 'gasto-real': [mill(T25[3] - T25[4]), mill(real_anual[2024]['9'][3]), mill(real_anual[2024]['T'][3] - real_anual[2024]['9'][3])],
+ 'gasto-real': [mill(real_dep[2025]['32'][3]), mill(next(u[3] for u in real_uni if 'para seguridad pública' in u[1])), mill(real_dep[2025]['05'][3]), mill(real_dep[2024]['03'][3]), mill(T25[3] - T25[4]), mill(real_anual[2024]['9'][3]), mill(real_anual[2024]['T'][3] - real_anual[2024]['9'][3])],
  'ingresos': [mill(monto_ing['82']), mill(suma(lambda x: x[0]['id'] in ('32', '33'))), mill(monto_ing['7'])],
  'como-funciona': [f'{n:,} renglones', f'{plazas[-1][2]:,} plazas'], 'datos': [f'{n:,} renglones']}
 for p, textos in a_mano.items():
