@@ -121,6 +121,13 @@ for a in range(2020, 2027):
         elif m := re.search(r'TOTAL +'+AMT, l): t = num(m[1])
     exige(abs(sum(caps.values()) - t) <= (0 if a == 2026 else D('0.05')), f'historia {a}: {sum(caps.values())} vs {t}'); hist[a] = {'t': float(t), 'c': {k: float(v) for k, v in caps.items()}}
 
+# Inflación: cada proyecto se aprueba a fines del año anterior, así que se lleva de los precios de ese diciembre a los del diciembre más reciente
+inpc = {int(x['anio']): x for x in csv.DictReader(open(R/'fuentes/inpc_diciembre.csv', encoding='utf-8'))}
+for a, x in inpc.items():
+    if a - 1 in inpc: exige(round((D(x['inpc_diciembre']) / D(inpc[a-1]['inpc_diciembre']) - 1) * 100, 2) == D(x['inflacion_anual']), f'INPC {a}')
+base_inpc = max(inpc); factor = {a: float(D(inpc[base_inpc]['inpc_diciembre']) / D(inpc[a-1]['inpc_diciembre'])) for a in hist}
+exige(factor[2026] == 1, 'INPC base')
+
 # 8. Plazas
 tp = None
 for l in leer('2026_XII_ComparativodePlazas_2025-2026.txt'):
@@ -173,6 +180,7 @@ def pagina(p, **marcas):
     f.write_text(s, encoding='utf-8')
 CORTO = {'1': 'Personal', '2': 'Materiales y combustible', '3': 'Servicios y rentas', '4': 'Subsidios y apoyos', '5': 'Equipo y mobiliario', '6': 'Obra pública', '7': 'Créditos y reservas', '8': 'Convenios', '9': 'Deuda'}
 
+HABITANTES = 1922523  # Censo 2020, INEGI; también en public/assets/explorar.js
 # Inicio: 100 pesos repartidos por el método de restos mayores
 CIEN = [('1', 'Personal', 'Sueldos, aguinaldos, prestaciones y seguridad social de quienes trabajan en el municipio'),
  ('3', 'Servicios y rentas', 'Renta de vehículos y maquinaria, luz, mantenimiento, asesorías y difusión'),
@@ -185,12 +193,20 @@ montos = [sum(x[4] for x in todo if x[2][0] in k) for k, _, _ in CIEN]
 pesos = [int(m * 100 / gran) for m in montos]
 for i in sorted(range(len(CIEN)), key=lambda i: pesos[i] - montos[i] * 100 / gran)[:100 - sum(pesos)]: pesos[i] += 1
 exige(sum(pesos) == 100, 'reparto de 100 pesos')
-cien = ''.join(f'<li><a href="explorar.html#enque{"-" + k if len(k) == 1 else ""}"><b class="num">${n}</b><span>{t}<small>{d}.</small></span><span class="pista" aria-hidden="true"><i style="width:{n / pesos[0] * 100:.1f}%"></i></span><span class="num">${m / M:,.1f} millones</span></a></li>' for (k, t, d), m, n in zip(CIEN, montos, pesos))
+cien = ''.join(f'<li><details name="cien" data-n="{n}" data-t="{t}"{" open" if i == 0 else ""}><summary><b class="num">${n}</b><span>{t}</span><span class="pista" aria-hidden="true"><i style="width:{n / pesos[0] * 100:.1f}%"></i></span><span class="num">${m / M:,.1f} millones</span></summary><p>{d}. <a href="explorar.html#enque{"-" + k if len(k) == 1 else ""}">Ver a dónde va</a></p></details></li>' for i, ((k, t, d), m, n) in enumerate(zip(CIEN, montos, pesos)))
 moneda = lambda i, on: f'<use href="#{"si" if on else "no"}" x="{i % 10 * 10}" y="{i // 10 * 10}"/>'
-monedas = (f'<svg viewBox="0 0 100 100" role="img" aria-label="Cien monedas de un peso: {pesos[0]} resaltadas, las que pagan al personal del municipio"><defs><g id="si"><circle cx="5" cy="5" r="4.3" fill="#c9994a"/><circle cx="5" cy="5" r="2.9" fill="#f3f6f6"/></g>'
- '<g id="no"><circle cx="5" cy="5" r="4" fill="none" stroke="#8fbac1" stroke-width=".5"/><circle cx="5" cy="5" r="2.7" fill="none" stroke="#8fbac1" stroke-width=".3"/></g></defs>'
- + ''.join(moneda(i, i < pesos[0]) for i in range(100)) + f'</svg><figcaption>De cada 100 pesos, <strong>{pesos[0]} pagan al personal</strong> del municipio.</figcaption>')
-pagina('index', cien=cien, monedas=monedas)
+monedas = (f'<svg viewBox="0 0 100 100" role="img" aria-label="Cien monedas de un peso: {pesos[0]} resaltadas, las que pagan al personal del municipio"><defs><g id="si"><circle cx="5" cy="5" r="4.3" fill="var(--oro)"/><circle cx="5" cy="5" r="2.9" fill="var(--bg)"/></g>'
+ '<g id="no"><circle cx="5" cy="5" r="4" fill="none" stroke="var(--borde)" stroke-width=".5"/><circle cx="5" cy="5" r="2.7" fill="none" stroke="var(--borde)" stroke-width=".3"/></g></defs>'
+ + ''.join(moneda(i, i < pesos[0]) for i in range(100)) + f'</svg><figcaption>De cada 100 pesos, <strong>{pesos[0]}</strong> son para <strong>personal</strong>.</figcaption>')
+reales = {a: h['t'] * factor[a] for a, h in hist.items()}; alza = lambda a, b: f'{(b / a - 1) * 100:.0f}%'
+nominal, real = alza(hist[2020]['t'], hist[2026]['t']), alza(reales[2020], reales[2026])
+sube25, inflacion = (hist[2026]['t'] / hist[2025]['t'] - 1) * 100, float(inpc[base_inpc]['inflacion_anual'])
+exige(0 < sube25 < inflacion, 'la portada dice que el presupuesto sube menos que la inflación')
+columnas = ''.join(f'<div><span class="num">{v / M:,.0f}</span><i style="height:calc((100% - 66px) * {v / max(reales.values()):.4f})"><b style="height:{hist[a]["t"] / v * 100:.1f}%"></b></i><small>{a}</small></div>' for a, v in reales.items())
+pagina('index', cien=cien, monedas=monedas, columnas=columnas,
+ cifra=f'<strong>${float(gran) / M:,.1f}</strong><span>millones de pesos planea gastar el municipio en 2026</span>',
+ contexto=f'<li><b class="num">${float(gran) / HABITANTES:,.0f}</b><span>por habitante</span></li><li><b class="num">+{sube25:.1f}%</b><span>frente al proyecto de 2025. Los precios subieron {inflacion:.1f}% durante {base_inpc}.</span></li>',
+ alzas=f'<li><b class="num">+{nominal}</b><span>en pesos de cada año</span></li><li><b class="num">+{real}</b><span>descontando la inflación</span></li>')
 
 # Explorador: dependencias, por si no hay JavaScript
 def fila(n, v, base, mayor, sub=''): return f'<span>{e(n)}{sub}</span><span class="pista" aria-hidden="true"><i style="width:{v / mayor * 100:.1f}%"></i></span><span class="num">{mdp(v)}</span><span class="num pct">{v / base * 100:.1f}%</span>'
@@ -201,25 +217,27 @@ pagina('explorar', filas=''.join(f'<li><span class="fila">{fila(n, v, gran, por_
 SERIES = ['1', '3', '4', '2', '6', '5', '9']
 th = lambda t, c='': f'<th scope="col"{c}>{t}</th>'
 celda = lambda v: f'<td class="num" data-v="{v:.0f}">{v / M:,.1f}</td>'
-historia = '<caption>Millones de pesos corrientes</caption><thead><tr>' + th('Año') + th('Total') + ''.join(th(CORTO[k]) for k in SERIES) + '</tr></thead><tbody>' + ''.join(f'<tr><th scope="row">{a}</th>{celda(h["t"])}' + ''.join(celda(h['c'].get(k, 0)) for k in SERIES) + '</tr>' for a, h in hist.items()) + '</tbody>'
-comp = [(CORTO[k], hist[2025]['c'].get(k, 0), hist[2026]['c'].get(k, 0)) for k in CORTO]; mayor = max(abs(b - a) for _, a, b in comp)
+historia = '<caption>Millones de pesos corrientes</caption><thead><tr>' + th('Año') + th('Total') + ''.join(th(CORTO[k]) for k in SERIES) + th(f'Total a precios de diciembre de {base_inpc}') + '</tr></thead><tbody>' + ''.join(f'<tr data-f="{factor[a]:.6f}"><th scope="row">{a}</th>{celda(h["t"])}' + ''.join(celda(h['c'].get(k, 0)) for k in SERIES) + celda(h['t'] * factor[a]) + '</tr>' for a, h in hist.items()) + '</tbody>'
+comp = [(CORTO[k], hist[2025]['c'].get(k, 0), hist[2026]['c'].get(k, 0)) for k in CORTO]; mayor = max(abs(b - a) for _, a, b in comp); comp.sort(key=lambda t: t[1] - t[2])
 comparacion = '<thead><tr>' + th('Tipo de gasto') + th('2025') + th('2026') + th('Diferencia') + '</tr></thead><tbody>' + ''.join(
  f'<tr><th scope="row">{n}</th><td class="num" data-l="2025">{mdp(a)}</td><td class="num" data-l="2026">{mdp(b)}</td><td class="num" data-l="Diferencia">{signo(b - a)}<span class="eje" aria-hidden="true"><i class="{"b" if b < a else "a"}" style="width:{abs(b - a) / mayor * 50:.1f}%"></i></span></td></tr>' for n, a, b in comp) + '</tbody>'
 dif = sorted(((g26.get(c) or g25[c])[0], g25[c][1] if c in g25 else D(0), g26[c][1] if c in g26 else D(0), c) for c in used); dif.sort(key=lambda t: t[1] - t[2])
-li = lambda t: f'<li><span><a href="explorar.html#enque-{t[3][0]}-{t[3][:2]}-{t[3]}">{e(re.sub(chr(92) + "s+", " ", t[0]))}</a><small class="num">{mdp(t[1])} a {mdp(t[2])}</small></span><span class="num">{signo(t[2] - t[1])}</span></li>' if t[2] else f'<li><span>{e(t[0])}<small class="num">{mdp(t[1])} a $0</small></span><span class="num">{signo(-t[1])}</span></li>'
+tope = max(abs(t[2] - t[1]) for t in dif)
+barra = lambda v, m, c='': f'<span class="pista{c}" aria-hidden="true"><i style="width:{abs(v) / m * 100:.1f}%"></i></span>'
+li = lambda t: f'<li><span><a href="explorar.html#enque-{t[3][0]}-{t[3][:2]}-{t[3]}">{e(re.sub(chr(92) + "s+", " ", t[0]))}</a><small class="num">{mdp(t[1])} a {mdp(t[2])}</small>{barra(t[2] - t[1], tope, ' baja' if t[2] < t[1] else '')}</span><span class="num">{signo(t[2] - t[1])}</span></li>' if t[2] else f'<li><span>{e(t[0])}<small class="num">{mdp(t[1])} a $0</small>{barra(t[1], tope, ' baja')}</span><span class="num">{signo(-t[1])}</span></li>'
 # En el teléfono la tabla se apila con CSS; los roles conservan su significado para lectores de pantalla
 for a, b in (('<thead', '<thead role="rowgroup"'), ('<tbody', '<tbody role="rowgroup"'), ('<tr', '<tr role="row"'), ('<td', '<td role="cell"'), ('<th scope="col"', '<th role="columnheader" scope="col"'), ('<th scope="row"', '<th role="rowheader" scope="row"')): comparacion = comparacion.replace(a, b)
-pagina('cambios', historia=historia, comparacion=comparacion, suben=''.join(map(li, dif[:6])), bajan=''.join(map(li, dif[:-7:-1])))
+pagina('cambios', alza=f'El presupuesto creció {nominal} desde 2020. Sin la inflación, {real}', historia=historia, comparacion=comparacion, suben=''.join(map(li, dif[:6])), bajan=''.join(map(li, dif[:-7:-1])))
 
 # Obras y contratos
 def lugar(o): return {'Todas': 'Todas las delegaciones', '': 'Sin delegación indicada'}.get(o['delegacion'], o['delegacion'])
 orden = sorted(obras, key=lambda o: -D(o['monto']))
 pagina('obras', obrasn=f"{len(obras)} obras y estudios, {mdp(sum(D(o['monto']) for o in obras))}.",
- obras=''.join(f'<li data-t="{e(o["tipo"])}" data-d="{e(lugar(o))}" data-m="{o["monto"]}"><span>{e(o["obra"])}<small>{e(o["tipo"])}. {e(lugar(o))}</small></span><span class="num">{mdp(D(o["monto"]))}</span></li>' for o in orden),
- contratos=''.join(f'<li><span>{e(c["concepto"])}<small>{e(c["proveedor"])}</small></span><span class="num">{mdp(D(c["monto_iva_incluido"]))}</span></li>' for c in contratos))
+ obras=''.join(f'<li data-t="{e(o["tipo"])}" data-d="{e(lugar(o))}" data-m="{o["monto"]}"><span>{e(o["obra"])}<small>{e(o["tipo"])}. {e(lugar(o))}</small>{barra(D(o["monto"]), D(orden[0]["monto"]))}</span><span class="num">{mdp(D(o["monto"]))}</span></li>' for o in orden),
+ contratos=''.join(f'<li><span>{e(c["concepto"])}<small>{e(c["proveedor"])}</small>{barra(D(c["monto_iva_incluido"]), max(D(x["monto_iva_incluido"]) for x in contratos))}</span><span class="num">{mdp(D(c["monto_iva_incluido"]))}</span></li>' for c in contratos))
 
 # Personal
-filas_plazas = ''.join(f'<tr{" class=total" if n == "Total" else ""}><th scope="row">{n}</th><td class="num">{a:,}</td><td class="num">{b:,}</td><td class="num">{"+" if b > a else "−" if b < a else ""}{abs(b - a):,}</td></tr>' for n, a, b in plazas)
+filas_plazas = ''.join(f'<tr{" class=total" if n == "Total" else ""}><th scope="row">{n}{"" if n == "Total" else barra(b, max(p[2] for p in plazas[:-1]))}</th><td class="num">{a:,}</td><td class="num">{b:,}</td><td class="num">{"+" if b > a else "−" if b < a else ""}{abs(b - a):,}</td></tr>' for n, a, b in plazas)
 con = {}
 for x in todo:
     if x[2][0] == '1': con[x[2][:2]] = con.get(x[2][:2], 0) + x[4]
