@@ -3,7 +3,7 @@
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const miles = (n, d = 0) => n.toLocaleString('es-MX', {minimumFractionDigits: d, maximumFractionDigits: d});
-const mdp = n => Math.abs(n) >= 1e6 ? `$${miles(n / 1e6, 1)} mdp` : `$${miles(n)}`;
+const mdp = n => Math.abs(n) >= 1e6 ? `$${miles(n / 1e6, 1)} millones` : `$${miles(n)}`;
 const pct = (a, b) => { const x = b ? a / b * 100 : 0; return x > 0 && x < .1 ? '<0.1%' : miles(x, 1) + '%'; };
 const HABITANTES = 1922523; // Censo 2020, INEGI
 const suma = l => l.reduce((s, r) => s + r.m, 0);

@@ -264,9 +264,23 @@ print(f"OK: {n} renglones, {sum(len(r['u']) for r in ramos.values())} unidades, 
 # Las cifras se escriben en el HTML: así se leen sin JavaScript, cargan rápido y las encuentran los buscadores
 from plantilla import pone
 e = html.escape; M = 1000000
-mdp = lambda v: f'${v / M:,.1f} mdp' if abs(v) >= M else f'${v:,.0f}'
+mdp = lambda v: f'${v / M:,.1f} millones' if abs(v) >= M else f'${v:,.0f}'
 mill = lambda v: f'${float(v) / M:,.1f} millones'
-signo = lambda v: ('+' if v > 0 else '−' if v < 0 else '') + mdp(abs(v))
+# Una sola forma de comparar dos cifras en todo el sitio: la diferencia en palabras, una barra para la nueva y una marca para la anterior
+def comparada(filas, antes, ahora, tope=None, clave=True):  # nombre, detalle, antes, ahora
+    tope = tope or max(max(f[2], f[3]) for f in filas); ancho = lambda v: f'{max(v, 0) / tope * 100:.1f}%'
+    def uno(n, d, a, b):
+        dif = f'{mdp(abs(b - a))} {"más" if b > a else "menos"}' if b != a else 'Igual'
+        return (f'<li><span>{n}{f"<small>{d}</small>" if d else ""}</span><strong class="num">{dif}</strong><span class="bala" aria-hidden="true"><i class="antes" style="width:{ancho(a)}"></i>{f'<i style="width:{ancho(b)}"></i>' if b else ""}</span>'
+                f'<small class="cifras">{antes} {mdp(a).removesuffix(" millones") if min(a, b) >= M else mdp(a)}, {ahora.lower()} {mdp(b)}</small></li>')
+    return (f'<p class="clave" aria-hidden="true"><span><i></i>{ahora}</span><span><i class="antes"></i>{antes}</span></p>' if clave else '') + '<ul class="comparada">' + ''.join(uno(*f) for f in filas) + '</ul>'
+# Primero lo más grande; el resto queda a un toque, también sin JavaScript
+def ver(texto, h): return f'<details class="ver"><summary>{texto}</summary>{h}</details>'
+def tabla_ver(texto, cab, filas):
+    n = lambda v: '–' if v is None else f'{v / M:,.1f}'.replace('-', '−')
+    return ver(texto, f'<div class="scroll fija" tabindex="0" role="region" aria-label="{texto}"><table><caption>Millones de pesos</caption><thead><tr>' + ''.join(map(th, cab)) + '</tr></thead><tbody>'
+        + ''.join(f'<tr><th scope="row">{f[0]}</th>' + ''.join(f'<td class="num">{n(v)}</td>' for v in f[1:]) + '</tr>' for f in filas) + '</tbody></table></div>')
+th = lambda t, c='': f'<th scope="col"{c}>{t}</th>'
 def pagina(p, **marcas):
     f = R/'public'/(p + '.html'); s = f.read_text(encoding='utf-8')
     for k, h in marcas.items(): s = pone(s, k, h)
@@ -308,29 +322,30 @@ pagina('explorar', filas=''.join(f'<li><span class="fila">{fila(n, v, gran, por_
 
 # Cambios
 SERIES = ['1', '3', '4', '2', '6', '5', '9']
-th = lambda t, c='': f'<th scope="col"{c}>{t}</th>'
 celda = lambda v: f'<td class="num" data-v="{v:.0f}">{v / M:,.1f}</td>'
 historia = '<caption>Millones de pesos corrientes</caption><thead><tr>' + th('Año') + th('Total') + ''.join(th(CORTO[k]) for k in SERIES) + th(f'Total a precios de diciembre de {base_inpc}') + '</tr></thead><tbody>' + ''.join(f'<tr data-f="{factor[a]:.6f}"><th scope="row">{a}</th>{celda(h["t"])}' + ''.join(celda(h['c'].get(k, 0)) for k in SERIES) + celda(h['t'] * factor[a]) + '</tr>' for a, h in hist.items()) + '</tbody>'
-comp = [(CORTO[k], hist[2025]['c'].get(k, 0), hist[2026]['c'].get(k, 0)) for k in CORTO]; mayor = max(abs(b - a) for _, a, b in comp); comp.sort(key=lambda t: t[1] - t[2])
-comparacion = '<thead><tr>' + th('Tipo de gasto') + th('2025') + th('2026') + th('Diferencia') + '</tr></thead><tbody>' + ''.join(
- f'<tr><th scope="row">{n}</th><td class="num" data-l="2025">{mdp(a)}</td><td class="num" data-l="2026">{mdp(b)}</td><td class="num" data-l="Diferencia">{signo(b - a)}<span class="eje" aria-hidden="true"><i class="{"b" if b < a else "a"}" style="width:{abs(b - a) / mayor * 50:.1f}%"></i></span></td></tr>' for n, a, b in comp) + '</tbody>'
-ROLES = (('<thead', '<thead role="rowgroup"'), ('<tbody', '<tbody role="rowgroup"'), ('<tr', '<tr role="row"'), ('<td', '<td role="cell"'), ('<th scope="col"', '<th role="columnheader" scope="col"'), ('<th scope="row"', '<th role="rowheader" scope="row"'))
-def con_roles(h):
-    for a, b in ROLES: h = h.replace(a, b)
-    return h
-dif = sorted(((g26.get(c) or g25[c])[0], g25[c][1] if c in g25 else D(0), g26[c][1] if c in g26 else D(0), c) for c in used); dif.sort(key=lambda t: t[1] - t[2])
-tope = max(abs(t[2] - t[1]) for t in dif)
-barra = lambda v, m, c='': f'<span class="pista{c}" aria-hidden="true"><i style="width:{abs(v) / m * 100:.1f}%"></i></span>'
-li = lambda t: f'<li><span><a href="explorar.html#enque-{t[3][0]}-{t[3][:2]}-{t[3]}">{e(re.sub(chr(92) + "s+", " ", t[0]))}</a><small class="num">{mdp(t[1])} a {mdp(t[2])}</small>{barra(t[2] - t[1], tope, ' baja' if t[2] < t[1] else '')}</span><span class="num">{signo(t[2] - t[1])}</span></li>' if t[2] else f'<li><span>{e(t[0])}<small class="num">{mdp(t[1])} a $0</small>{barra(t[1], tope, ' baja')}</span><span class="num">{signo(-t[1])}</span></li>'
-# En el teléfono la tabla se apila con CSS; los roles conservan su significado para lectores de pantalla
-comparacion = con_roles(comparacion)
-pagina('cambios', alza=f'El presupuesto creció {nominal} desde 2020. Sin la inflación, {real}', historia=historia, comparacion=comparacion, suben=''.join(map(li, dif[:6])), bajan=''.join(map(li, dif[:-7:-1])))
+comp = sorted(((CORTO[k], '', hist[2025]['c'].get(k, 0), hist[2026]['c'].get(k, 0)) for k in CORTO), key=lambda t: -t[3]); alto = max(comp, key=lambda t: t[3] - t[2])
+def enlace(c, n): return f'<a href="explorar.html#enque-{c[0]}-{c[:2]}-{c}">{e(re.sub(r"\s+", " ", n))}</a>' if c in g26 and g26[c][1] else e(re.sub(r'\s+', ' ', n))
+dif = sorted(((enlace(c, (g26.get(c) or g25[c])[0]), '', g25[c][1] if c in g25 else D(0), g26[c][1] if c in g26 else D(0)) for c in used), key=lambda t: t[2] - t[3])
+def extremos(filas, antes, ahora):  # las seis que más suben y las seis que más bajan, con la misma escala
+    a, b = filas[:6], filas[:-7:-1]; tope = max(max(f[2], f[3]) for f in a + b)
+    exige(all(f[3] > f[2] for f in a) and all(f[3] < f[2] for f in b), 'las que suben y las que bajan')
+    return [comparada(x[:3], antes, ahora, tope) + ver('Ver tres más', comparada(x[3:], antes, ahora, tope, False)) for x in (a, b)]
+barra = lambda v, m: f'<span class="pista" aria-hidden="true"><i style="width:{abs(v) / m * 100:.1f}%"></i></span>'
+suben, bajan = extremos(dif, 'En 2025', 'En 2026')
+pagina('cambios', alza=f'El presupuesto creció {nominal} desde 2020. Sin la inflación, {real}', historia=historia, comparacion=comparada(comp, 'En 2025', 'En 2026'), suben=suben, bajan=bajan,
+ t_tipos=f'{alto[0]} es lo que más sube de 2025 a 2026: {mill(alto[3] - alto[2])}')
 
 # Obras y contratos
 def lugar(o): return {'Todas': 'Todas las delegaciones', '': 'Sin delegación indicada'}.get(o['delegacion'], o['delegacion'])
-orden = sorted(obras, key=lambda o: -D(o['monto']))
-pagina('obras', obrasn=f"{len(obras)} obras y estudios, {mdp(sum(D(o['monto']) for o in obras))}.",
- obras=''.join(f'<li data-t="{e(o["tipo"])}" data-d="{e(lugar(o))}" data-m="{o["monto"]}"><span>{e(o["obra"])}<small>{e(o["tipo"])}. {e(lugar(o))}</small>{barra(D(o["monto"]), D(orden[0]["monto"]))}</span><span class="num">{mdp(D(o["monto"]))}</span></li>' for o in orden),
+orden = sorted(obras, key=lambda o: -D(o['monto'])); tipos_obra = {}
+for o in orden: tipos_obra.setdefault(o['tipo'], []).append(o)
+suma_obra = lambda l: sum(D(o['monto']) for o in l)
+cuantas = lambda t, l: f'{len(l)} {"estudio" if t.startswith("Estudios") else "obra"}{"" if len(l) == 1 else "s"}'
+grupos = sorted(tipos_obra.items(), key=lambda t: -suma_obra(t[1]))
+pagina('obras', obrasn=f"{len(obras)} obras y estudios, {mdp(suma_obra(obras))}.",
+ obras=''.join(f'<li><details><summary><span>{e(t)}<small>{cuantas(t, l)}</small></span><span class="pista" aria-hidden="true"><i style="width:{suma_obra(l) / suma_obra(grupos[0][1]) * 100:.1f}%"></i></span><span class="num">{mdp(suma_obra(l))}</span></summary><ul class="lista">'
+  + ''.join(f'<li data-d="{e(lugar(o))}" data-m="{o["monto"]}"><span>{e(o["obra"])}<small>{e(lugar(o))}</small></span><span class="num">{mdp(D(o["monto"]))}</span></li>' for o in l) + '</ul></details></li>' for t, l in grupos),
  contratos=''.join(f'<li><span>{e(c["concepto"])}<small>{e(c["proveedor"])}</small>{barra(D(c["monto_iva_incluido"]), max(D(x["monto_iva_incluido"]) for x in contratos))}</span><span class="num">{mdp(D(c["monto_iva_incluido"]))}</span></li>' for c in contratos))
 
 # Personal
@@ -344,35 +359,40 @@ pagina('personal', plazas='<thead><tr>' + th('Tipo de plaza') + th('2025') + th(
 
 
 # Gasto real e ingresos
-def eje(v, m): return f'<span class="eje" aria-hidden="true"><i class="{"b" if v < 0 else "a"}" style="width:{abs(v) / m * 50:.1f}%"></i></span>'
-def planeado_gastado(filas):  # nombre, aprobado, gastado, pagado
-    m = max(abs(g - a) for _, a, g, _ in filas)
-    return con_roles('<thead><tr>' + ''.join(map(th, ('', 'Aprobado', 'Gastado', 'Ya pagado', 'Gastado menos aprobado'))).replace('<th scope="col"></th>', '<th scope="col"><span class="oculto">Concepto</span></th>') + '</tr></thead><tbody>' + ''.join(
-        f'<tr><th scope="row">{n}</th><td class="num" data-l="Aprobado">{mdp(a)}</td><td class="num" data-l="Gastado">{mdp(g)}</td><td class="num" data-l="Ya pagado">{mdp(p)}</td><td class="num" data-l="Diferencia">{signo(g - a)}{eje(g - a, m)}</td></tr>' for n, a, g, p in filas) + '</tbody>')
-anual = [(str(a), c['T'][0], c['T'][3], c['T'][4]) for a, c in sorted(real_anual.items(), reverse=True)]
-r25 = real_anual[2025]; tipos25 = sorted(((CORTO[c], v[0], v[3], v[4]) for c, v in r25.items() if c != 'T'), key=lambda t: t[1] - t[2])
-des = sorted(real_concepto, key=lambda t: t[2][0] - t[2][3]); top = max(abs(v[3] - v[0]) for _, _, v in des)
-li_real = lambda t: f'<li><span>{e(t[1])}<small>{mdp(t[2][0])} aprobados, {mdp(t[2][3])} gastados</small>{barra(t[2][3] - t[2][0], top, " baja" if t[2][3] < t[2][0] else "")}</span><span class="num">{signo(t[2][3] - t[2][0])}</span></li>'
-T25 = r25['T']
-deps25 = sorted(((e(nombre_dep[r]), v[0], v[3], v[4]) for r, v in real_dep[2025].items()), key=lambda t: t[1] - t[2])
-uni = sorted(real_uni, key=lambda u: u[2] - u[3]); tope = max(abs(u[3] - u[2]) for u in uni)
-li_uni = lambda u: f'<li><span>{e(u[1])}<small>{e(nombre_dep[u[0]])}. {mdp(u[2])} aprobados, {mdp(u[3])} gastados</small>{barra(u[3] - u[2], tope, " baja" if u[3] < u[2] else "")}</span><span class="num">{signo(u[3] - u[2])}</span></li>'
-tres = con_roles('<thead><tr>' + ''.join(map(th, ('Dependencia o fondo', *map(str, sorted(real_dep))))) + '</tr></thead><tbody>' + ''.join(
-    f'<tr><th scope="row">{e(nombre_dep[r])}</th>' + ''.join(f'<td class="num" data-l="{a}">{mdp(real_dep[a][r][3]) if r in real_dep[a] else "–"}</td>' for a in sorted(real_dep)) + '</tr>' for r in sorted(nombre_dep, key=lambda r: -real_dep[2025].get(r, [0] * 6)[3])) + '</tbody>')
+r25 = real_anual[2025]; T25 = r25['T']
+NUMERO = {2: 'Dos', 3: 'Tres', 4: 'Cuatro', 5: 'Cinco', 6: 'Seis'}
+anual = [(str(a), '', c['T'][0], c['T'][3]) for a, c in sorted(real_anual.items(), reverse=True)]
+seguidos = next((i for i, f in enumerate(anual) if f[3] <= f[2]), len(anual)); exige(seguidos >= 2, 'años seguidos con gasto mayor a lo aprobado')
+deps25 = sorted(real_dep[2025].items(), key=lambda t: -t[1][3]); tipos25 = sorted(((c, v) for c, v in r25.items() if c != 'T'), key=lambda t: -t[1][3])
+real = lambda n, v: (n, '', v[0], v[3]); reng = lambda n, v: (n, v[0], v[3], v[4], v[3] - v[0]); CAB = ('Aprobado', 'Gastado', 'Ya pagado', 'Diferencia')
+umas, umenos = extremos(sorted(((e(u[1]), e(nombre_dep[u[0]]), u[2], u[3]) for u in real_uni), key=lambda f: f[2] - f[3]), 'Aprobado', 'Gastado')
+mas, menos = extremos(sorted((real(e(n), v) for _, n, v in real_concepto), key=lambda f: f[2] - f[3]), 'Aprobado', 'Gastado')
+anios = sorted(real_dep); por_dep = sorted(nombre_dep, key=lambda r: -real_dep[2025].get(r, [0] * 6)[3])
+monto_dep = lambda r, a: real_dep[a][r][3] if r in real_dep[a] else None
+def mini(r):
+    v = [monto_dep(r, a) or 0 for a in anios]
+    return (f'<li><span>{e(nombre_dep[r])}</span><span class="mini" aria-hidden="true">' + ''.join(f'<i style="height:{x / max(v) * 100:.1f}%"><b style="height:100%"></b></i>' for x in v)
+            + f'</span><span class="extremos" aria-hidden="true"><small>{anios[0]}</small><small>{anios[-1]}</small></span><small>De {f"${v[0] / M:,.1f}"} a {mill(v[-1])}</small></li>')
 pagina('gasto-real', titular=f'En 2025 se gastaron {mill(T25[3])}: {mill(T25[3] - T25[0])} más de lo aprobado',
- resumen=''.join(f'<li><b class="num">{mdp(v).replace(" mdp", "")}</b><span>{t}</span></li>' for v, t in ((T25[0], 'millones aprobados al inicio de 2025'), (T25[2], 'millones autorizados al cierre, después de los cambios del año'), (T25[3], 'millones gastados'), (T25[4], 'millones ya pagados al cierre'))),
- deps=planeado_gastado(deps25), tres=tres, umas=''.join(map(li_uni, uni[:6])), umenos=''.join(map(li_uni, uni[:-7:-1])),
- anual=planeado_gastado(anual), tipos=planeado_gastado(tipos25), mas=''.join(map(li_real, des[:6])), menos=''.join(map(li_real, des[:-7:-1])))
+ resumen=''.join(f'<li><b class="num">${v / M:,.1f}</b><span>{t}</span></li>' for v, t in ((T25[0], 'millones aprobados al inicio de 2025'), (T25[2], 'millones autorizados al cierre, después de los cambios del año'), (T25[3], 'millones gastados'), (T25[4], 'millones ya pagados al cierre'))),
+ t_anual=f'{NUMERO[seguidos]} años seguidos se gastó más de lo aprobado',
+ anual=comparada(anual, 'Aprobado', 'Gastado') + tabla_ver('Ver la tabla, con lo ya pagado', ('Año', *CAB), [reng(str(a), c['T']) for a, c in sorted(real_anual.items(), reverse=True)]),
+ t_deps=f'Cuatro dependencias y fondos sumaron {sum(v[3] for _, v in deps25[:4]) / T25[3] * 100:.0f} de cada 100 pesos gastados en 2025',
+ deps=comparada([real(e(nombre_dep[r]), v) for r, v in deps25[:8]], 'Aprobado', 'Gastado') + tabla_ver(f'Ver las {len(deps25)} en tabla, con lo ya pagado', ('Dependencia o fondo', *CAB), [reng(e(nombre_dep[r]), v) for r, v in deps25]),
+ umas=umas, umenos=umenos, mas=mas, menos=menos,
+ tres='<ul class="minis">' + ''.join(map(mini, por_dep[:8])) + '</ul>' + tabla_ver(f'Ver las {len(por_dep)}, año por año', ('Dependencia o fondo', *map(str, anios)), [(e(nombre_dep[r]), *(monto_dep(r, a) for a in anios)) for r in por_dep]),
+ t_gasto=f'{CORTO[tipos25[0][0]]} fue el mayor gasto de 2025: {tipos25[0][1][3] / T25[3] * 100:.0f} de cada 100 pesos',
+ tipos=comparada([real(CORTO[c], v) for c, v in tipos25], 'Aprobado', 'Gastado') + tabla_ver('Ver la tabla, con lo ya pagado', ('Tipo de gasto', *CAB), [reng(CORTO[c], v) for c, v in tipos25]))
 pct = lambda v: f'{v:.1f}%' if v >= .05 else 'Menos de 0.1%'
 FUENTES = [('81', 'Participaciones federales y estatales', 'La parte que le toca a Tijuana de los impuestos que cobran la Federación y el Estado'), ('1', 'Impuestos', f'Sobre todo el predial, {mill(monto_ing["1201"])}, y el de compra de inmuebles, {mill(monto_ing["1202"])}'),
  ('82', 'Fondos federales con destino fijo', f'FORTAMUN, {mill(monto_ing["8202"])}, y FISM, {mill(monto_ing["8201"])}'), ('4', 'Derechos', 'Cobros por servicios y permisos, como registro civil, bomberos o licencias'), ('6', 'Aprovechamientos', 'Principalmente multas'),
  ('7', 'Ingresos de los organismos paramunicipales', 'Lo que cobran por sus servicios DIF, IMDET, IMAC y otros'), ('84', 'Incentivos por colaboración fiscal', 'Por ayudar a cobrar impuestos y multas federales y estatales'), ('5', 'Productos', 'La ley no detalla qué agrupa'), ('83', 'Convenios', 'Fondo de la Zona Federal Marítimo Terrestre (ZOFEMAT)')]
 exige(abs(sum(monto_ing[k] for k, _, _ in FUENTES) - total_ing) <= 3, 'fuentes de ingreso')
 FUENTES.sort(key=lambda t: -monto_ing[t[0]]); fuera = sum(monto_ing[k] for k in ('81', '82', '83', '84'))
-mi = max(abs(v[4] - v[0]) for v in ing25.values())
 pagina('ingresos', titular=f'Para 2026 el municipio espera recibir {mill(total_ing)}', origen=f'De cada 100 pesos, {fuera / total_ing * 100:.0f} vienen de la Federación y el Estado.',
  fuentes=''.join(f'<li><span>{e(t)}<small>{e(d)}</small>{barra(monto_ing[k], monto_ing[FUENTES[0][0]])}</span><span class="num">{mdp(monto_ing[k])}<small>{pct(monto_ing[k] / total_ing * 100)}</small></span></li>' for k, t, d in FUENTES),
- cobrado=con_roles('<thead><tr>' + th('De dónde viene') + th('Esperado') + th('Recibido') + th('Recibido menos esperado') + '</tr></thead><tbody>' + ''.join(f'<tr{" class=total" if k == "Total" else ""}><th scope="row">{k}</th><td class="num" data-l="Esperado">{mdp(v[0])}</td><td class="num" data-l="Recibido">{mdp(v[4])}</td><td class="num" data-l="Diferencia">{signo(v[4] - v[0])}{eje(v[4] - v[0], mi)}</td></tr>' for k, v in ing25.items()) + '</tbody>'))
+ t_cobrado=f'En 2025 se recibieron {mill(abs(ing25["Total"][4] - ing25["Total"][0]))} {"menos" if ing25["Total"][4] < ing25["Total"][0] else "más"} de lo esperado',
+ cobrado=comparada([(k, '', v[0], v[4]) for k, v in sorted(ing25.items(), key=lambda t: -t[1][4])], 'Esperado', 'Recibido'))
 
 # Cifras redactadas a mano en las páginas: si los datos cambian y el texto no, se detiene
 suma = lambda f: sum(x[4] for x in todo if f(x))
