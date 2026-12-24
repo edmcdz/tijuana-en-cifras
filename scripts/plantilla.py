@@ -15,7 +15,7 @@ PAGINAS = {
  'index': ('Presupuesto Tijuana: el dinero de la ciudad en números fáciles de leer', '¿En qué se gastará el dinero de nuestra ciudad? Mira cuánto va a sueldos, seguridad, obras y servicios en 2026, con fuentes oficiales.'),
  'explorar': ('Explorar el presupuesto 2026 | Presupuesto Tijuana', 'Busca y recorre los 5,154 renglones del presupuesto 2026 de Tijuana por dependencia, tipo de gasto o propósito.'),
  'cambios': ('Qué cambió en el presupuesto | Presupuesto Tijuana', 'Cómo ha cambiado el presupuesto de Tijuana de 2020 a 2026 y qué partidas suben o bajan frente a 2025.'),
- 'gasto-real': ('Gasto real de 2020 a 2025 | Presupuesto Tijuana', 'Cuánto se aprobó, cuánto se gastó y cuánto se pagó en Tijuana cada año, según la Cuenta Pública.'),
+ 'gasto-real': ('Gasto real de 2020 a 2025 | Presupuesto Tijuana', 'Cuánto se aprobó, se gastó y se pagó en Tijuana, por año y por dependencia, según la Cuenta Pública.'),
  'ingresos': ('De dónde viene el dinero | Presupuesto Tijuana', 'Cuánto espera recibir el municipio de Tijuana en 2026, de qué fuentes, y cuánto recibió en 2025.'),
  'obras': ('Obras y contratos 2026 | Presupuesto Tijuana', 'Las 37 obras y estudios del programa anual 2026 de Tijuana, por tipo y delegación, y los contratos de varios años.'),
  'personal': ('Personal y plazas 2026 | Presupuesto Tijuana', 'Cuántas plazas tiene el municipio de Tijuana en 2026, de qué tipo son y en qué se va el gasto de personal.'),

@@ -110,7 +110,7 @@ pre{background:var(--suave);padding:16px;border-radius:var(--radio);max-width:70
 .pie{background:var(--campo);color:#fff;border:0!important}.pie :focus-visible{outline-color:#fff}.pie h2{font-size:1.3rem}.pie h3{font-size:1rem;margin-bottom:8px}.pie p{color:var(--campo2);margin-top:12px}
 .pie>div{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:32px 48px}.pie nav a{display:flex;align-items:center;min-height:40px;width:fit-content}
 
-.cuatro{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:24px 32px}.cuatro b{display:block;font-size:1.8rem;line-height:1.2}.cuatro span{color:var(--ink2)}.cuatro+.nota{margin-top:24px}
+.cuatro{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:24px 32px}.cuatro b{display:block;font-size:1.8rem;line-height:1.2}.cuatro span{color:var(--ink2)}.cuatro~.nota{margin-top:24px}
 .lista .num{text-align:right}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:1160px){
