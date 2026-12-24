@@ -194,12 +194,20 @@ for a in range(2020, 2025):
             otro = sum(D(cotejo[a, c][f'parte_{p}_{k}']) for p in (1, 2)) if (a, c) in cotejo else 0
             exige(abs(otro - v[i]) <= D('0.10'), f'cotejo de Disciplina Financiera {a}, capítulo {c}, {k}')
 
-# Por dependencia, 2023 a 2025: cada fila cuadra y la suma es el total del año, que viene de otro documento
+# Por dependencia, 2020 a 2025: cada fila cuadra y la suma es el total del año, que viene de otro documento
 real_dep = {}
 for x in tabla_csv('gasto-real-por-dependencia.csv'): real_dep.setdefault(int(x['anio']), {})[x['ramo']] = fila_ok(x, x['anio'] + ' ' + x['dependencia'])
 nombre_dep = {x['ramo']: x['dependencia'] for x in tabla_csv('gasto-real-por-dependencia.csv')}
 for a, deps in real_dep.items():
     for i, k in enumerate(COL): exige(sum(v[i] for v in deps.values()) == real_anual[a]['T'][i], f'dependencias {a}, {k}')
+exige(sorted(real_dep) == sorted(real_anual), 'años por dependencia')
+# 2020 y 2022, segundo documento oficial. En 2020 el original trae 54 renglones: se agrupan por el código que él mismo usa
+for x in csv.DictReader(open(R/'fuentes/cotejo_dependencias_2020_2022.csv')):
+    v = real_dep[int(x['anio'])][x['ramo']]; exige((D(x['aprobado']), D(x['devengado'])) == (v[0], v[3]), f"cotejo de dependencias {x['anio']}, {x['ramo']}")
+suma20 = {}
+for x in csv.DictReader(open(R/'fuentes/2020_dependencias_detalle.csv')):
+    suma20[x['ramo']] = [a + b for a, b in zip(suma20.get(x['ramo'], [0] * 6), fila_ok(x, '2020 ' + x['nombre']))]
+exige(all(suma20[r] == v for r, v in real_dep[2020].items()) and len(suma20) == len(real_dep[2020]), 'detalle de dependencias 2020')
 # 2025, segundo documento: el listado por unidad debe sumar lo aprobado y lo gastado de cada dependencia
 real_uni = [(x['ramo'], x['unidad'], D(x['aprobado']), D(x['devengado'])) for x in tabla_csv('gasto-real-2025-por-unidad.csv')]
 for r, v in real_dep[2025].items():
@@ -336,8 +344,8 @@ T25 = r25['T']
 deps25 = sorted(((e(nombre_dep[r]), v[0], v[3], v[4]) for r, v in real_dep[2025].items()), key=lambda t: t[1] - t[2])
 uni = sorted(real_uni, key=lambda u: u[2] - u[3]); tope = max(abs(u[3] - u[2]) for u in uni)
 li_uni = lambda u: f'<li><span>{e(u[1])}<small>{e(nombre_dep[u[0]])}. {mdp(u[2])} aprobados, {mdp(u[3])} gastados</small>{barra(u[3] - u[2], tope, " baja" if u[3] < u[2] else "")}</span><span class="num">{signo(u[3] - u[2])}</span></li>'
-tres = con_roles('<thead><tr>' + ''.join(map(th, ('Dependencia o fondo', '2023', '2024', '2025'))) + '</tr></thead><tbody>' + ''.join(
-    f'<tr><th scope="row">{e(nombre_dep[r])}</th>' + ''.join(f'<td class="num" data-l="{a}">{mdp(real_dep[a][r][3])}</td>' for a in (2023, 2024, 2025)) + '</tr>' for r in sorted(nombre_dep, key=lambda r: -real_dep[2025][r][3])) + '</tbody>')
+tres = con_roles('<thead><tr>' + ''.join(map(th, ('Dependencia o fondo', *map(str, sorted(real_dep))))) + '</tr></thead><tbody>' + ''.join(
+    f'<tr><th scope="row">{e(nombre_dep[r])}</th>' + ''.join(f'<td class="num" data-l="{a}">{mdp(real_dep[a][r][3]) if r in real_dep[a] else "–"}</td>' for a in sorted(real_dep)) + '</tr>' for r in sorted(nombre_dep, key=lambda r: -real_dep[2025].get(r, [0] * 6)[3])) + '</tbody>')
 pagina('gasto-real', titular=f'En 2025 se gastaron {mill(T25[3])}: {mill(T25[3] - T25[0])} más de lo aprobado',
  resumen=''.join(f'<li><b class="num">{mdp(v).replace(" mdp", "")}</b><span>{t}</span></li>' for v, t in ((T25[0], 'millones aprobados al inicio de 2025'), (T25[2], 'millones autorizados al cierre, después de los cambios del año'), (T25[3], 'millones gastados'), (T25[4], 'millones ya pagados al cierre'))),
  deps=planeado_gastado(deps25), tres=tres, umas=''.join(map(li_uni, uni[:6])), umenos=''.join(map(li_uni, uni[:-7:-1])),
