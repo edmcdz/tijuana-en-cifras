@@ -142,7 +142,7 @@ for c in cat:  # 2025, 2026 y diferencia ("-" es cero y "- 42" es negativo)
     plazas.append([c, a, b])
 exige(sum(p[2] for p in plazas[:-1]) == plazas[-1][2] and sum(p[1] for p in plazas[:-1]) == plazas[-1][1], 'suma de plazas')
 
-# 9. Obras (transcritas a mano de un PDF escaneado) contra el presupuesto de su unidad
+# 9. Obras (transcritas con Claude de un PDF escaneado) contra el presupuesto de su unidad
 obras = list(csv.DictReader(open(R/'public/datos/obras-2026.csv', encoding='utf-8')))
 for k in {(o['unidad'], o['partida']) for o in obras}:
     exige(sum(D(o['monto']) for o in obras if (o['unidad'], o['partida']) == k) == sum(x[4] for x in todo if x[0]['id'] == '06' and x[1]['id'] == k[0] and x[2] == k[1]), f'obras {k}')
