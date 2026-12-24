@@ -13,6 +13,8 @@
 - Ver en un mapa de áreas qué pesa más, en millones, por habitante o de cada $100.
 - Buscar por palabra, desde la portada o el explorador, entre 319 unidades, 227 partidas y 44 programas.
 - Comparar 2026 con 2025 y ver la serie desde 2020, con y sin inflación.
+- Comparar lo aprobado con lo gastado y lo pagado, de 2020 a 2025.
+- Ver de dónde viene el dinero, según la Ley de Ingresos 2026.
 - Consultar obras, contratos plurianuales y plazas.
 - Compartir el enlace a cualquier nivel del explorador.
 - Descargar todo en CSV o JSON.
@@ -36,9 +38,13 @@ Abre <http://localhost:8000>.
 | `public/datos/historico-por-capitulo.csv` | Total por capítulo, 2020 a 2026 |
 | `public/datos/obras-2026.csv` | Programa anual de obra pública, **editable a mano** |
 | `public/datos/contratos-plurianuales.csv` | Contratos de varios años, **editable a mano** |
+| `public/datos/gasto-real-2020-2025.csv` | Cuenta Pública por capítulo, **transcrito** de PDF escaneados |
+| `public/datos/gasto-real-2025-por-concepto.csv` | Cuenta Pública 2025 por concepto, **transcrito** |
+| `public/datos/ingresos-2026.csv` | Ley de Ingresos 2026, **transcrito** |
+| `public/datos/ingresos-2025.csv` | Ingresos esperados y recibidos en 2025, **transcrito** |
 | `public/datos/presupuesto.json` | Lo que usa el explorador |
 
-Salvo los dos marcados, los archivos los genera `scripts/extraer.py`. No los edites directamente.
+Salvo los marcados, los archivos los genera `scripts/extraer.py`. No los edites directamente.
 
 <details>
 <summary>Columnas de <code>presupuesto-tijuana-2026.csv</code></summary>
@@ -62,7 +68,7 @@ Salvo los dos marcados, los archivos los genera `scripts/extraer.py`. No los edi
 python3 scripts/extraer.py
 ```
 
-Para 2026 compara al centavo cada unidad, dependencia, partida, programa y función, además del total. Las obras se comparan con el presupuesto de su unidad; los contratos, con el monto, proveedor y vigencia del PDF; el total y las plazas, con el Acta 32 de Cabildo. También revisa las cifras principales escritas a mano en las páginas (`a_mano`, al final del script). Si algo no cuadra, se detiene. También escribe las cifras en el HTML, entre marcas como `<!--obras-->`: no las edites a mano. En años anteriores tolera centavos de redondeo que ya vienen en los originales.
+Para 2026 compara al centavo cada unidad, dependencia, partida, programa y función, además del total. Las obras se comparan con el presupuesto de su unidad; los contratos, con el monto, proveedor y vigencia del PDF; el total y las plazas, con el Acta 32 de Cabildo. El gasto real debe cuadrar por fila y por columna, y lo aprobado, coincidir con el proyecto de cada año; de 2020 a 2024 se coteja además con el reporte de Disciplina Financiera (`fuentes/cotejo_DisciplinaFinanciera_2020-2024.csv`, transcrito); los ingresos de 2026 se buscan en el texto de la ley. También revisa las cifras principales escritas a mano en las páginas (`a_mano`, al final del script). Si algo no cuadra, se detiene. También escribe las cifras en el HTML, entre marcas como `<!--obras-->`: no las edites a mano. En años anteriores tolera centavos de redondeo que ya vienen en los originales.
 
 ## Fuentes
 
@@ -70,9 +76,9 @@ Para 2026 compara al centavo cada unidad, dependencia, partida, programa y funci
 
 ## Límites
 
-- Es lo planeado, no lo gastado. Cabildo aprobó el proyecto por unanimidad y por el mismo total el 13 de noviembre de 2025 ([Acta 32](https://www.tijuana.gob.mx/dependencias/cabildo/documentos/ACTA_32_XXV_13%20de%20Noviembre%20de%202025.pdf), página 31).
+- Salvo `gasto-real.html` y los ingresos de 2025, es lo planeado, no lo gastado. Cabildo aprobó el proyecto por unanimidad y por el mismo total el 13 de noviembre de 2025 ([Acta 32](https://www.tijuana.gob.mx/dependencias/cabildo/documentos/ACTA_32_XXV_13%20de%20Noviembre%20de%202025.pdf), página 31).
 - Los pesos son corrientes, salvo donde se indica “descontando la inflación”: ahí se usa el INPC de `fuentes/inpc_diciembre.csv`, a precios de diciembre de 2025. Se cotejaron el 24 de diciembre de 2026 con la [calculadora del INEGI](https://www.inegi.org.mx/app/indicesdeprecios/CalculadoraInflacion.aspx) y sus boletines de enero de 2020 a 2026; el script comprueba que cuadren con la inflación anual publicada.
-- No incluye ingresos ni el gasto interno de los organismos paramunicipales.
+- No incluye el gasto interno de los organismos paramunicipales.
 - 2027: el 14 de noviembre de 2026 se retiró del orden del día de Cabildo ([Acta 54](https://www.tijuana.gob.mx/dependencias/cabildo/documentos/ACTA_54_XXV_14%20de%20Noviembre%20de%202026.pdf), página 1). Al 24 de diciembre de 2026 no encontramos un documento oficial con el monto aprobado. Se agregará cuando el Ayuntamiento lo publique.
 
 ## Estructura
@@ -82,6 +88,8 @@ public/                  Lo que se publica
   index.html             Presentación del proyecto y datos clave
   explorar.html          Buscador y desglose completo
   cambios.html           2020 a 2026 y comparación con 2025
+  gasto-real.html        Aprobado, gastado y pagado, 2020 a 2025
+  ingresos.html          De dónde viene el dinero
   obras.html             Obras y contratos plurianuales
   personal.html          Plazas y gasto de personal
   datos.html             Descargas
@@ -119,8 +127,8 @@ Correcciones, mejoras de texto, diseño y nuevos años son bienvenidos. Lee [CON
 ## Pendientes
 
 - [ ] Presupuesto 2027
-- [ ] Ley de Ingresos: de dónde viene el dinero ([PDF 2026](https://www.tijuana.gob.mx/dependencias/tesoreria/cp/2026/LI-TJBC_E-2026.pdf))
-- [ ] Gasto ejercido según la Cuenta Pública ([cierre 2025](https://www.tijuana.gob.mx/dependencias/tesoreria/cp/2025_I.aspx), PDF escaneados)
+- [ ] Gasto real por dependencia (Cuenta Pública, PDF escaneados)
+- [ ] Segundo cotejo del gasto 2025 por capítulo, cuando se corrija el enlace del reporte de Disciplina Financiera
 
 ## Licencia
 

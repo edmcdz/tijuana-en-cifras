@@ -163,7 +163,50 @@ for c in contratos:
 acta = ' '.join(' '.join(leer('2026_Acta32_Cabildo_pagina31.txt')).split())
 exige(f'${gran:,.2f}' in acta and f'los {len({x[3] for x in todo})} Programas' in acta and f'total de {plazas[-1][2]:,} empleados' in acta and 'UNANIMIDAD' in acta, 'Acta 32')
 comparativo = re.search(r'Total General: +'+AMT+' +'+AMT+' +'+AMT+' +'+AMT, '\n'.join(leer('2026_VIII-IX_ComparativoPresupuesto_ultima_pagina.txt')))
-exige(comparativo and num(comparativo[4]) == gran, 'comparativo 2025-2026'); mod25 = num(comparativo[1])
+exige(comparativo and num(comparativo[4]) == gran, 'comparativo 2025-2026')
+
+# 12. Gasto real, transcrito de la Cuenta Pública (PDF escaneados). Cada fila y cada columna se comprueba sola:
+# aprobado + cambios = modificado, modificado - devengado = subejercicio, los conceptos suman el capítulo y los capítulos el total
+def tabla_csv(f): return list(csv.DictReader(open(R/'public/datos'/f, encoding='utf-8-sig')))
+COL = ['aprobado', 'ampliaciones_reducciones', 'modificado', 'devengado', 'pagado', 'subejercicio']; cent = D('0.05')
+def fila_ok(x, q):
+    a, c, m, d, _, s = v = [D(x[k]) for k in COL]
+    exige(abs(a + c - m) <= cent and abs(m - d - s) <= cent, f'gasto real, fila {q}'); return v
+real_anual = {}
+for x in tabla_csv('gasto-real-2020-2025.csv'): real_anual.setdefault(int(x['anio']), {})[x['capitulo'][0]] = fila_ok(x, x['anio'] + ' ' + x['nombre'])
+exige(sorted(real_anual) == list(range(2020, 2026)), 'años de gasto real')
+for a, caps in real_anual.items():
+    exige(len(caps) == 10, f'capítulos {a}'); t = caps['T']
+    for i, k in enumerate(COL): exige(abs(sum(v[i] for c, v in caps.items() if c != 'T') - t[i]) <= cent, f'gasto real {a}, {k}')
+    # Lo aprobado en la Cuenta Pública es el proyecto que ya leímos de otro PDF; difiere, si acaso, por centavos
+    exige(all(abs(float(v[0]) - hist[a]['c'].get(c, 0)) < 1 for c, v in caps.items() if c != 'T'), f'aprobado {a} contra el proyecto')
+real_concepto = [(x['concepto'][:2], x['nombre'], fila_ok(x, x['nombre'])) for x in tabla_csv('gasto-real-2025-por-concepto.csv')]
+for c in '123456789':
+    for i, k in enumerate(COL): exige(sum(v[i] for q, _, v in real_concepto if q[0] == c) == real_anual[2025][c][i], f'conceptos 2025, capítulo {c}, {k}')
+for q, _, v in real_concepto: exige(abs(v[0] - sum(m for c, (_, m) in g25.items() if c[:2] == q)) < 1, f'concepto {q} contra el proyecto 2025')
+
+# Segundo documento oficial, 2020 a 2024: el reporte de Disciplina Financiera parte cada capítulo en etiquetado y no etiquetado
+cotejo = {(int(x['anio']), x['capitulo']): x for x in csv.DictReader(open(R/'fuentes/cotejo_DisciplinaFinanciera_2020-2024.csv'))}
+for a in range(2020, 2025):
+    for c, v in real_anual[a].items():
+        if c == 'T': continue
+        for i, k in ((0, 'aprobado'), (2, 'modificado'), (3, 'devengado'), (4, 'pagado')):
+            otro = sum(D(cotejo[a, c][f'parte_{p}_{k}']) for p in (1, 2)) if (a, c) in cotejo else 0
+            exige(abs(otro - v[i]) <= D('0.10'), f'cotejo de Disciplina Financiera {a}, capítulo {c}, {k}')
+
+# 13. Ingresos. 2026: cada monto debe estar junto a su clave en la Ley de Ingresos. 2025: Cuenta Pública (escaneado), en pesos enteros
+ley = [l for l in leer('2026_LeyDeIngresos_paginas9a13.txt') if l.strip()]; ing = tabla_csv('ingresos-2026.csv')
+for x in ing:
+    donde = [i for i, l in enumerate(ley) if re.match(rf'^ *{x["clave"]}(?: |$)', l)]
+    exige(any(f"{int(x['estimado_2026']):,}" in ' '.join(ley[max(0, i-3):i+3]) for i in donde), f"ingreso {x['clave']} {x['nombre']}")
+monto_ing = {x['clave']: int(x['estimado_2026']) for x in ing}
+total_ing = int(re.search(r'TOTAL, DE INGRESOS +([\d,]+)', '\n'.join(ley))[1].replace(',', ''))
+exige(abs(sum(v for k, v in monto_ing.items() if len(k) == 1) - total_ing) <= 2, 'total de la Ley de Ingresos')
+for k in monto_ing:
+    if len(k) == 1: exige(abs(sum(v for q, v in monto_ing.items() if len(q) == 2 and q[0] == k) - monto_ing[k]) <= 2, f'rubro de ingresos {k}')
+ing25 = {x['rubro']: [int(x[k]) for k in ('estimado', 'ampliaciones_reducciones', 'modificado', 'devengado', 'recaudado')] for x in tabla_csv('ingresos-2025.csv')}
+for k, v in ing25.items(): exige(abs(v[0] + v[1] - v[2]) <= 2, f'ingresos 2025, {k}')
+for i in range(5): exige(abs(sum(v[i] for k, v in ing25.items() if k != 'Total') - ing25['Total'][i]) <= 3, f'ingresos 2025, columna {i}')
 conceptos = {}
 for f in ('2025', '2026'):
     for l in leer(f+'_LDPEGP_PPE_PorObjetodelGasto_CapituloyConcepto.txt'):
@@ -190,6 +233,7 @@ print(f"OK: {n} renglones, {sum(len(r['u']) for r in ramos.values())} unidades, 
 from plantilla import pone
 e = html.escape; M = 1000000
 mdp = lambda v: f'${v / M:,.1f} mdp' if abs(v) >= M else f'${v:,.0f}'
+mill = lambda v: f'${float(v) / M:,.1f} millones'
 signo = lambda v: ('+' if v > 0 else '−' if v < 0 else '') + mdp(abs(v))
 def pagina(p, **marcas):
     f = R/'public'/(p + '.html'); s = f.read_text(encoding='utf-8')
@@ -238,12 +282,16 @@ historia = '<caption>Millones de pesos corrientes</caption><thead><tr>' + th('A�
 comp = [(CORTO[k], hist[2025]['c'].get(k, 0), hist[2026]['c'].get(k, 0)) for k in CORTO]; mayor = max(abs(b - a) for _, a, b in comp); comp.sort(key=lambda t: t[1] - t[2])
 comparacion = '<thead><tr>' + th('Tipo de gasto') + th('2025') + th('2026') + th('Diferencia') + '</tr></thead><tbody>' + ''.join(
  f'<tr><th scope="row">{n}</th><td class="num" data-l="2025">{mdp(a)}</td><td class="num" data-l="2026">{mdp(b)}</td><td class="num" data-l="Diferencia">{signo(b - a)}<span class="eje" aria-hidden="true"><i class="{"b" if b < a else "a"}" style="width:{abs(b - a) / mayor * 50:.1f}%"></i></span></td></tr>' for n, a, b in comp) + '</tbody>'
+ROLES = (('<thead', '<thead role="rowgroup"'), ('<tbody', '<tbody role="rowgroup"'), ('<tr', '<tr role="row"'), ('<td', '<td role="cell"'), ('<th scope="col"', '<th role="columnheader" scope="col"'), ('<th scope="row"', '<th role="rowheader" scope="row"'))
+def con_roles(h):
+    for a, b in ROLES: h = h.replace(a, b)
+    return h
 dif = sorted(((g26.get(c) or g25[c])[0], g25[c][1] if c in g25 else D(0), g26[c][1] if c in g26 else D(0), c) for c in used); dif.sort(key=lambda t: t[1] - t[2])
 tope = max(abs(t[2] - t[1]) for t in dif)
 barra = lambda v, m, c='': f'<span class="pista{c}" aria-hidden="true"><i style="width:{abs(v) / m * 100:.1f}%"></i></span>'
 li = lambda t: f'<li><span><a href="explorar.html#enque-{t[3][0]}-{t[3][:2]}-{t[3]}">{e(re.sub(chr(92) + "s+", " ", t[0]))}</a><small class="num">{mdp(t[1])} a {mdp(t[2])}</small>{barra(t[2] - t[1], tope, ' baja' if t[2] < t[1] else '')}</span><span class="num">{signo(t[2] - t[1])}</span></li>' if t[2] else f'<li><span>{e(t[0])}<small class="num">{mdp(t[1])} a $0</small>{barra(t[1], tope, ' baja')}</span><span class="num">{signo(-t[1])}</span></li>'
 # En el teléfono la tabla se apila con CSS; los roles conservan su significado para lectores de pantalla
-for a, b in (('<thead', '<thead role="rowgroup"'), ('<tbody', '<tbody role="rowgroup"'), ('<tr', '<tr role="row"'), ('<td', '<td role="cell"'), ('<th scope="col"', '<th role="columnheader" scope="col"'), ('<th scope="row"', '<th role="rowheader" scope="row"')): comparacion = comparacion.replace(a, b)
+comparacion = con_roles(comparacion)
 pagina('cambios', alza=f'El presupuesto creció {nominal} desde 2020. Sin la inflación, {real}', historia=historia, comparacion=comparacion, suben=''.join(map(li, dif[:6])), bajan=''.join(map(li, dif[:-7:-1])))
 
 # Obras y contratos
@@ -262,18 +310,46 @@ con = sorted(con.items(), key=lambda t: -t[1])
 pagina('personal', plazas='<thead><tr>' + th('Tipo de plaza') + th('2025') + th('2026') + th('Cambio') + f'</tr></thead><tbody>{filas_plazas}</tbody>',
  gasto=''.join(f'<li><a class="fila" href="explorar.html#enque-1-{k}">{fila(conceptos[k], v, montos[0], con[0][1])}<span class="ir" aria-hidden="true">›</span></a></li>' for k, v in con))
 
+
+# Gasto real e ingresos
+def eje(v, m): return f'<span class="eje" aria-hidden="true"><i class="{"b" if v < 0 else "a"}" style="width:{abs(v) / m * 50:.1f}%"></i></span>'
+def planeado_gastado(filas):  # nombre, aprobado, gastado, pagado
+    m = max(abs(g - a) for _, a, g, _ in filas)
+    return con_roles('<thead><tr>' + ''.join(map(th, ('', 'Aprobado', 'Gastado', 'Ya pagado', 'Gastado menos aprobado'))).replace('<th scope="col"></th>', '<th scope="col"><span class="oculto">Concepto</span></th>') + '</tr></thead><tbody>' + ''.join(
+        f'<tr><th scope="row">{n}</th><td class="num" data-l="Aprobado">{mdp(a)}</td><td class="num" data-l="Gastado">{mdp(g)}</td><td class="num" data-l="Ya pagado">{mdp(p)}</td><td class="num" data-l="Diferencia">{signo(g - a)}{eje(g - a, m)}</td></tr>' for n, a, g, p in filas) + '</tbody>')
+anual = [(str(a), c['T'][0], c['T'][3], c['T'][4]) for a, c in sorted(real_anual.items(), reverse=True)]
+r25 = real_anual[2025]; tipos25 = sorted(((CORTO[c], v[0], v[3], v[4]) for c, v in r25.items() if c != 'T'), key=lambda t: t[1] - t[2])
+des = sorted(real_concepto, key=lambda t: t[2][0] - t[2][3]); top = max(abs(v[3] - v[0]) for _, _, v in des)
+li_real = lambda t: f'<li><span>{e(t[1])}<small>{mdp(t[2][0])} aprobados, {mdp(t[2][3])} gastados</small>{barra(t[2][3] - t[2][0], top, " baja" if t[2][3] < t[2][0] else "")}</span><span class="num">{signo(t[2][3] - t[2][0])}</span></li>'
+T25 = r25['T']
+pagina('gasto-real', titular=f'En 2025 se gastaron {mill(T25[3])}: {mill(T25[3] - T25[0])} más de lo aprobado',
+ resumen=''.join(f'<li><b class="num">{mdp(v).replace(" mdp", "")}</b><span>{t}</span></li>' for v, t in ((T25[0], 'millones aprobados al inicio de 2025'), (T25[2], 'millones autorizados al cierre, después de los cambios del año'), (T25[3], 'millones gastados'), (T25[4], 'millones ya pagados al cierre'))),
+ anual=planeado_gastado(anual), tipos=planeado_gastado(tipos25), mas=''.join(map(li_real, des[:6])), menos=''.join(map(li_real, des[:-7:-1])))
+pct = lambda v: f'{v:.1f}%' if v >= .05 else 'Menos de 0.1%'
+FUENTES = [('81', 'Participaciones federales y estatales', 'La parte que le toca a Tijuana de los impuestos que cobran la Federación y el Estado'), ('1', 'Impuestos', f'Sobre todo el predial, {mill(monto_ing["1201"])}, y el de compra de inmuebles, {mill(monto_ing["1202"])}'),
+ ('82', 'Fondos federales con destino fijo', f'FORTAMUN, {mill(monto_ing["8202"])}, y FISM, {mill(monto_ing["8201"])}'), ('4', 'Derechos', 'Cobros por servicios y permisos, como registro civil, bomberos o licencias'), ('6', 'Aprovechamientos', 'Principalmente multas'),
+ ('7', 'Ingresos de los organismos paramunicipales', 'Lo que cobran por sus servicios DIF, IMDET, IMAC y otros'), ('84', 'Incentivos por colaboración fiscal', 'Por ayudar a cobrar impuestos y multas federales y estatales'), ('5', 'Productos', 'La ley no detalla qué agrupa'), ('83', 'Convenios', 'Fondo de la Zona Federal Marítimo Terrestre (ZOFEMAT)')]
+exige(abs(sum(monto_ing[k] for k, _, _ in FUENTES) - total_ing) <= 3, 'fuentes de ingreso')
+FUENTES.sort(key=lambda t: -monto_ing[t[0]]); fuera = sum(monto_ing[k] for k in ('81', '82', '83', '84'))
+mi = max(abs(v[4] - v[0]) for v in ing25.values())
+pagina('ingresos', titular=f'Para 2026 el municipio espera recibir {mill(total_ing)}', origen=f'De cada 100 pesos, {fuera / total_ing * 100:.0f} vienen de la Federación y el Estado.',
+ fuentes=''.join(f'<li><span>{e(t)}<small>{e(d)}</small>{barra(monto_ing[k], monto_ing[FUENTES[0][0]])}</span><span class="num">{mdp(monto_ing[k])}<small>{pct(monto_ing[k] / total_ing * 100)}</small></span></li>' for k, t, d in FUENTES),
+ cobrado=con_roles('<thead><tr>' + th('De dónde viene') + th('Esperado') + th('Recibido') + th('Recibido menos esperado') + '</tr></thead><tbody>' + ''.join(f'<tr{" class=total" if k == "Total" else ""}><th scope="row">{k}</th><td class="num" data-l="Esperado">{mdp(v[0])}</td><td class="num" data-l="Recibido">{mdp(v[4])}</td><td class="num" data-l="Diferencia">{signo(v[4] - v[0])}{eje(v[4] - v[0], mi)}</td></tr>' for k, v in ing25.items()) + '</tbody>'))
+
 # Cifras redactadas a mano en las páginas: si los datos cambian y el texto no, se detiene
-suma = lambda f: sum(x[4] for x in todo if f(x)); mill = lambda v: f'${float(v) / M:,.1f} millones'
+suma = lambda f: sum(x[4] for x in todo if f(x))
 seg = suma(lambda x: x[0]['id'] in ('05', '32')); mayor_partida = max({x[2] for x in todo}, key=lambda c: g26[c][1])
 exige(g26[mayor_partida][0] == 'Otras prestaciones', 'partida más grande')
 exige({x[2] for x in todo if x[2][0] == '9'} == {'94101'}, 'deuda: solo gastos asociados')
 a_mano = {
  'index': [mill(seg), f'{seg / gran * 100:.1f}% del total', mill(suma(lambda x: x[0]['id'] in ('32', '33'))), mill(suma(lambda x: x[2][:2] == '32')), mill(sum(v for c, (_, v) in g25.items() if c[:2] == '32')),
   mill(g26[mayor_partida][1]), mill(suma(lambda x: x[0]['id'] == '16')), f"{len(ramos['16']['u'])} organismos", mill(suma(lambda x: x[2][0] == '9')), mill(hist[2024]['c']['9']),
-  mill(hist[2025]['t']), mill(mod25), f'${gran:,.0f}', f'{HABITANTES:,}', f'{len(obras)} obras y estudios, y {len(contratos)} contratos', f'{plazas[-1][2]:,} plazas'],
+  mill(hist[2025]['t']), mill(T25[3]), f'${gran:,.0f}', f'{HABITANTES:,}', f'{len(obras)} obras y estudios, y {len(contratos)} contratos', f'{plazas[-1][2]:,} plazas'],
  'explorar': [f'{n:,} renglones de {sum(len(r["u"]) for r in ramos.values())} unidades'],
  'obras': [f'{len(obras)} obras y estudios', mill(suma(lambda x: x[0]['id'] == '33')), mill(sum(D(c['monto_iva_incluido']) for c in contratos))],
  'personal': [f'{plazas[-1][2]:,} plazas para 2026, {plazas[-1][2] - plazas[-1][1]} más que en 2025', mill(montos[0]), f'{pesos[0]} de cada 100'],
+ 'gasto-real': [mill(T25[3] - T25[4]), mill(real_anual[2024]['9'][3]), mill(real_anual[2024]['T'][3] - real_anual[2024]['9'][3])],
+ 'ingresos': [mill(monto_ing['82']), mill(suma(lambda x: x[0]['id'] in ('32', '33'))), mill(monto_ing['7'])],
  'como-funciona': [f'{n:,} renglones', f'{plazas[-1][2]:,} plazas'], 'datos': [f'{n:,} renglones']}
 for p, textos in a_mano.items():
     # Las marcas generadas se quitan: solo interesa lo que alguien escribió

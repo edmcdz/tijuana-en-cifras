@@ -1,0 +1,26 @@
+﻿clave,nivel,nombre,estimado_2026
+1,rubro,Impuestos,2981689898
+12,tipo,Impuestos sobre el patrimonio,2610251108
+1201,concepto,Impuesto predial,1519007474
+1202,concepto,Impuesto sobre adquisición de inmuebles,1091243635
+13,tipo,"Impuestos sobre la producción, el consumo y las transacciones",60859169
+17,tipo,Accesorios de impuestos,65595261
+18,tipo,Otros impuestos,244984360
+4,rubro,Derechos,1613069145
+43,tipo,Derechos por prestación de servicios,1597371334
+44,tipo,Otros derechos,13146920
+45,tipo,Accesorios de derechos,2550890
+5,rubro,Productos,48049486
+51,tipo,Productos de tipo corriente,48049486
+6,rubro,Aprovechamientos,117694430
+61,tipo,Aprovechamientos de tipo corriente,116760415
+62,tipo,Aprovechamientos patrimoniales,934015
+7,rubro,Ingresos por venta de bienes y servicios,113559007
+73,tipo,Ingresos de paramunicipales y fideicomisos,113559007
+8,rubro,"Participaciones, aportaciones, convenios e incentivos",7827347349
+81,tipo,Participaciones federales y estatales,5485583566
+82,tipo,Aportaciones,2239646348
+8201,concepto,Fondo de aportaciones para la infraestructura social (FISM),348673963
+8202,concepto,Fondo de aportaciones para el fortalecimiento de los municipios (FORTAMUN),1890972385
+83,tipo,Convenios,362316
+84,tipo,Incentivos derivados de la colaboración fiscal,101755119

@@ -36,7 +36,7 @@ html:not(.js) .solo-js{display:none}
 .barra{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--linea)}
 .barra>div{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;min-height:64px}
 .marca{display:flex;gap:12px;align-items:center;min-height:48px;font-weight:700;font-stretch:108%;text-decoration:none;white-space:nowrap}
-#menu{display:flex;flex-wrap:wrap;gap:0 24px;margin-left:auto}#menu a{padding:12px 0;font-size:1rem;text-decoration:none;border-bottom:3px solid transparent}
+#menu{display:flex;flex-wrap:wrap;gap:0 18px;margin-left:auto}#menu a{padding:12px 0;font-size:1rem;text-decoration:none;border-bottom:3px solid transparent}
 #menu a:hover{border-color:var(--borde)}#menu a[aria-current]{border-color:var(--tinta);font-weight:650}#menu-boton{display:none}.telon{display:none}
 
 .portada{background:var(--campo);color:#fff}.portada :focus-visible{outline-color:#fff}
@@ -110,7 +110,10 @@ pre{background:var(--suave);padding:16px;border-radius:var(--radio);max-width:70
 .pie{background:var(--campo);color:#fff;border:0!important}.pie :focus-visible{outline-color:#fff}.pie h2{font-size:1.3rem}.pie h3{font-size:1rem;margin-bottom:8px}.pie p{color:var(--campo2);margin-top:12px}
 .pie>div{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:32px 48px}.pie nav a{display:flex;align-items:center;min-height:40px;width:fit-content}
 
-@media(max-width:1040px){
+.cuatro{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:24px 32px}.cuatro b{display:block;font-size:1.8rem;line-height:1.2}.cuatro span{color:var(--ink2)}.cuatro+.nota{margin-top:24px}
+.lista .num{text-align:right}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:1160px){
  .js .barra>div{flex-wrap:nowrap;gap:12px}.js .marca{white-space:normal;line-height:1.2}
  .js #menu-boton{display:inline-flex;flex:none;gap:8px;margin-left:auto}
  #menu-boton i{position:relative;width:18px;height:12px}#menu-boton i::before,#menu-boton i::after{content:"";position:absolute;left:0;right:0;height:2px;border-radius:1px;background:currentColor;transition:transform .25s var(--sale)}

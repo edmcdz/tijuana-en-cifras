@@ -15,6 +15,8 @@ PAGINAS = {
  'index': ('Presupuesto Tijuana: el dinero de la ciudad en números fáciles de leer', '¿En qué se gastará el dinero de nuestra ciudad? Mira cuánto va a sueldos, seguridad, obras y servicios en 2026, con fuentes oficiales.'),
  'explorar': ('Explorar el presupuesto 2026 | Presupuesto Tijuana', 'Busca y recorre los 5,154 renglones del presupuesto 2026 de Tijuana por dependencia, tipo de gasto o propósito.'),
  'cambios': ('Qué cambió en el presupuesto | Presupuesto Tijuana', 'Cómo ha cambiado el presupuesto de Tijuana de 2020 a 2026 y qué partidas suben o bajan frente a 2025.'),
+ 'gasto-real': ('Gasto real de 2020 a 2025 | Presupuesto Tijuana', 'Cuánto se aprobó, cuánto se gastó y cuánto se pagó en Tijuana cada año, según la Cuenta Pública.'),
+ 'ingresos': ('De dónde viene el dinero | Presupuesto Tijuana', 'Cuánto espera recibir el municipio de Tijuana en 2026, de qué fuentes, y cuánto recibió en 2025.'),
  'obras': ('Obras y contratos 2026 | Presupuesto Tijuana', 'Las 37 obras y estudios del programa anual 2026 de Tijuana, por tipo y delegación, y los contratos de varios años.'),
  'personal': ('Personal y plazas 2026 | Presupuesto Tijuana', 'Cuántas plazas tiene el municipio de Tijuana en 2026, de qué tipo son y en qué se va el gasto de personal.'),
  'datos': ('Descargar los datos | Presupuesto Tijuana', 'Datos abiertos del presupuesto de Tijuana en CSV y JSON, con la explicación de cada archivo y columna.'),
@@ -24,7 +26,7 @@ PAGINAS = {
  '404': ('Página no encontrada | Presupuesto Tijuana', 'Esta página no existe.'),
  'privacidad': ('Privacidad y cookies | Presupuesto Tijuana', 'Qué datos se tratan en Presupuesto Tijuana y qué cookies puede haber: sin registro, publicidad ni rastreadores propios.'),
 }
-MENU = [('explorar', 'Explorar'), ('cambios', 'Qué cambió'), ('obras', 'Obras y contratos'), ('personal', 'Personal'), ('datos', 'Datos'), ('como-funciona', 'Cómo funciona'), ('aportar', 'Aportar')]
+MENU = [('explorar', 'Explorar'), ('cambios', 'Qué cambió'), ('gasto-real', 'Gasto real'), ('ingresos', 'Ingresos'), ('obras', 'Obras'), ('personal', 'Personal'), ('datos', 'Datos'), ('como-funciona', 'Cómo funciona'), ('aportar', 'Aportar')]
 MONEDA = '<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#b98a3c"/><circle cx="16" cy="16" r="10" fill="#eef4f4"/></svg>'
 
 # Al cambiar compartir.png, sube el número de ?v= para que las redes no muestren la imagen anterior.
@@ -74,8 +76,8 @@ def pie(p):
 <footer class="banda pie"><div>
 <div><h2>Un sitio ciudadano e independiente</h2>
 <p>Es una iniciativa personal, sin fines de lucro. No pertenece al Ayuntamiento ni a ningún partido. Las cifras salen de los documentos de la Tesorería Municipal; si algo no coincide, manda el documento oficial.</p></div>
-<nav aria-label="Datos del presupuesto"><h3>Consulta</h3>{''.join(liga(k, t, p) for k, t in MENU[:5])}</nav>
-<nav aria-label="Sobre el sitio"><h3>El proyecto</h3>{''.join(liga(k, t, p) for k, t in [*MENU[5:], ('glosario', 'Glosario'), ('privacidad', 'Privacidad y cookies')])}</nav>
+<nav aria-label="Datos del presupuesto"><h3>Consulta</h3>{''.join(liga(k, t, p) for k, t in MENU[:7])}</nav>
+<nav aria-label="Sobre el sitio"><h3>El proyecto</h3>{''.join(liga(k, t, p) for k, t in [*MENU[7:], ('glosario', 'Glosario'), ('privacidad', 'Privacidad y cookies')])}</nav>
 <nav aria-label="Enlaces externos"><h3>Verifica</h3><a href="{OFICIAL}">Documentos oficiales</a><a href="{REPO}">Código en GitHub</a><a href="{REPO}/issues/new/choose">Reportar un error</a></nav>
 </div></footer>
 '''
