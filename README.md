@@ -73,7 +73,7 @@ Para 2026 compara al centavo cada unidad, dependencia, partida, programa y funci
 - Es lo planeado, no lo gastado. Cabildo aprobó el proyecto por unanimidad y por el mismo total el 13 de noviembre de 2025 ([Acta 32](https://www.tijuana.gob.mx/dependencias/cabildo/documentos/ACTA_32_XXV_13%20de%20Noviembre%20de%202025.pdf), página 31).
 - Los pesos son corrientes, salvo donde se indica “descontando la inflación”: ahí se usa el INPC de `fuentes/inpc_diciembre.csv`, a precios de diciembre de 2025. Se cotejaron el 24 de diciembre de 2026 con la [calculadora del INEGI](https://www.inegi.org.mx/app/indicesdeprecios/CalculadoraInflacion.aspx) y sus boletines de enero de 2020 a 2026; el script comprueba que cuadren con la inflación anual publicada.
 - No incluye ingresos ni el gasto interno de los organismos paramunicipales.
-- 2027: según la prensa, Cabildo lo aprobó el 1 de diciembre de 2026 por $13,348,535,649. Se agregará cuando se publiquen los documentos con el desglose.
+- 2027: el 14 de noviembre de 2026 se retiró del orden del día de Cabildo ([Acta 54](https://www.tijuana.gob.mx/dependencias/cabildo/documentos/ACTA_54_XXV_14%20de%20Noviembre%20de%202026.pdf), página 1). Al 24 de diciembre de 2026 no encontramos un documento oficial con el monto aprobado. Se agregará cuando el Ayuntamiento lo publique.
 
 ## Estructura
 
