@@ -128,6 +128,11 @@ pre{background:var(--suave);padding:16px;border-radius:var(--radio);max-width:70
  .barra:has(.abierto)+.telon{opacity:.5;visibility:visible;transition-delay:0s}
  .datos,.pie>div{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+/* Seis años no caben en una tableta: cada dependencia pasa a ser un bloque. */
+@media(max-width:1000px){
+ .anios thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.anios tr{display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px;padding:12px 0;border-bottom:1px solid var(--linea)}
+ .anios th,.anios td{border:0;padding:4px 0!important}.anios tbody th{grid-column:1/-1;font-weight:680}.anios td{display:grid;grid-template-columns:1fr auto}.anios td::before{content:attr(data-l);text-align:left;color:var(--ink2)}
+}
 @media(max-width:760px){
  .portada>div,.reparto,.evolucion,.datos,.lee,.dos,dl,.filtros{grid-template-columns:minmax(0,1fr)}figure svg{max-width:280px}figcaption{min-height:0}.resumen{border-left:0;border-top:1px solid #ffffff4d;padding:24px 0 0}.series{grid-template-columns:repeat(2,minmax(0,1fr))}.series button{padding:12px}.medida{width:100%}
  .cien summary{grid-template-columns:3.2rem minmax(0,1fr) auto}.cien .pista{grid-column:2/-1;grid-row:2}.cien details p{padding-left:calc(3.2rem + 16px)}
@@ -135,6 +140,7 @@ pre{background:var(--suave);padding:16px;border-radius:var(--radio);max-width:70
  .columnas{height:240px}.columnas .num,.columnas small{font-size:.8rem}
  .aviso p{font-size:.95rem}.aviso .boton{width:100%}
  .apila thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.apila tr{display:grid;padding:12px 0;border-bottom:1px solid var(--linea)}.apila th,.apila td{border:0;padding:4px 0!important}.apila tbody th{font-weight:680}
+ .anios tr{grid-template-columns:1fr 1fr}
  .comparativa td:last-child{width:auto}.apila td{display:grid;grid-template-columns:1fr auto}.apila td::before{content:attr(data-l);text-align:left;color:var(--ink2)}.apila .eje{grid-column:1/-1;width:100%}
  .prosa td{display:block}.prosa td[data-l]::before{content:attr(data-l) ": "}.prosa td:not([data-l])::before{content:none}
 }
