@@ -62,7 +62,7 @@ Salvo los dos marcados, los archivos los genera `scripts/extraer.py`. No los edi
 python3 scripts/extraer.py
 ```
 
-Para 2026 compara al centavo cada unidad, dependencia, partida, programa y función, además del total. Las obras se comparan con el presupuesto de su unidad. Si algo no cuadra, se detiene sin generar datos. También escribe las cifras en el HTML, entre marcas como `<!--obras-->`: no las edites a mano. En años anteriores tolera centavos de redondeo que ya vienen en los originales.
+Para 2026 compara al centavo cada unidad, dependencia, partida, programa y función, además del total. Las obras se comparan con el presupuesto de su unidad; los contratos, con el monto, proveedor y vigencia del PDF; el total y las plazas, con el Acta 32 de Cabildo. También revisa las cifras principales escritas a mano en las páginas (`a_mano`, al final del script). Si algo no cuadra, se detiene. También escribe las cifras en el HTML, entre marcas como `<!--obras-->`: no las edites a mano. En años anteriores tolera centavos de redondeo que ya vienen en los originales.
 
 ## Fuentes
 
@@ -73,7 +73,7 @@ Para 2026 compara al centavo cada unidad, dependencia, partida, programa y funci
 - Es lo planeado, no lo gastado. Cabildo aprobó el proyecto por unanimidad y por el mismo total el 13 de noviembre de 2025 ([Acta 32](https://www.tijuana.gob.mx/dependencias/cabildo/documentos/ACTA_32_XXV_13%20de%20Noviembre%20de%202025.pdf), página 31).
 - Los pesos son corrientes, salvo donde se indica “descontando la inflación”: ahí se usa el INPC de `fuentes/inpc_diciembre.csv`, a precios de diciembre de 2025. Se cotejaron el 24 de diciembre de 2026 con la [calculadora del INEGI](https://www.inegi.org.mx/app/indicesdeprecios/CalculadoraInflacion.aspx) y sus boletines de enero de 2020 a 2026; el script comprueba que cuadren con la inflación anual publicada.
 - No incluye ingresos ni el gasto interno de los organismos paramunicipales.
-- 2027: según la prensa, Cabildo lo aprobó el 1 de diciembre de 2026 por $13,348,535,649. Se agregará cuando se publiquen los documentos con el desglose.
+- 2027: el 14 de noviembre de 2026 se retiró del orden del día de Cabildo ([Acta 54](https://www.tijuana.gob.mx/dependencias/cabildo/documentos/ACTA_54_XXV_14%20de%20Noviembre%20de%202026.pdf), página 1). Al 24 de diciembre de 2026 no encontramos un documento oficial con el monto aprobado. Se agregará cuando el Ayuntamiento lo publique.
 
 ## Estructura
 
@@ -91,7 +91,7 @@ public/                  Lo que se publica
   privacidad.html        Privacidad y cookies
   assets/                Estilos, código y tipografía
   datos/                 Datos abiertos
-fuentes/                 Texto extraído de los PDF oficiales
+fuentes/                 Texto extraído de los PDF oficiales e INPC del INEGI
 scripts/extraer.py       Extracción y verificación
 scripts/plantilla.py     Menú, pie, aviso de cookies y metadatos de todas las páginas
 scripts/imagenes.js      Imágenes para compartir el sitio y el repositorio
