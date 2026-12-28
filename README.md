@@ -1,4 +1,4 @@
-# Presupuesto Tijuana
+# Tijuana en Cifras
 
 **Sitio:** <https://tijuanaencifras.org>
 
@@ -133,7 +133,7 @@ La lista de cambios por hacer está en [PENDIENTES.md](PENDIENTES.md).
 
 ## Licencia
 
-El código usa [MIT](LICENSE). Los textos y los datos preparados usan [CC BY 4.0](LICENCIA-DATOS.md): puedes reutilizarlos dando crédito a Presupuesto Tijuana. Los documentos oficiales de `fuentes/` no son nuestros y quedan fuera.
+El código usa [MIT](LICENSE). Los textos y los datos preparados usan [CC BY 4.0](LICENCIA-DATOS.md): puedes reutilizarlos dando crédito a Tijuana en Cifras. Los documentos oficiales de `fuentes/` no son nuestros y quedan fuera.
 
 ## Créditos
 

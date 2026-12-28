@@ -1,10 +1,10 @@
 # Licencia de los datos y textos
 
-© 2026 Presupuesto Tijuana. Los textos del sitio, la imagen para compartir y los datos preparados en `public/datos/` se ofrecen con la licencia [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.es). El texto legal completo está en <https://creativecommons.org/licenses/by/4.0/legalcode.es>.
+© 2026 Tijuana en Cifras. Los textos del sitio, la imagen para compartir y los datos preparados en `public/datos/` se ofrecen con la licencia [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.es). El texto legal completo está en <https://creativecommons.org/licenses/by/4.0/legalcode.es>.
 
 Puedes copiarlos, compartirlos y adaptarlos, incluso con fines comerciales, si das crédito, enlazas la licencia e indicas si hiciste cambios. Crédito sugerido:
 
-> Presupuesto Tijuana (https://tijuanaencifras.org), con datos de la Tesorería Municipal de Tijuana. CC BY 4.0.
+> Tijuana en Cifras (https://tijuanaencifras.org), con datos de la Tesorería Municipal de Tijuana. CC BY 4.0.
 
 ## Qué no cubre
 

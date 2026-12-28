@@ -12,19 +12,19 @@ OFICIAL = 'https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/
 
 # archivo: (título, descripción)
 PAGINAS = {
- 'index': ('Presupuesto Tijuana: el dinero de la ciudad en números fáciles de leer', '¿En qué se gastará el dinero de nuestra ciudad? Mira cuánto va a sueldos, seguridad, obras y servicios en 2026, con fuentes oficiales.'),
- 'explorar': ('Explorar el presupuesto 2026 | Presupuesto Tijuana', 'Busca y recorre los 5,154 renglones del presupuesto 2026 de Tijuana por dependencia, tipo de gasto o propósito.'),
- 'cambios': ('Qué cambió en el presupuesto | Presupuesto Tijuana', 'Cómo ha cambiado el presupuesto de Tijuana de 2020 a 2026 y qué partidas suben o bajan frente a 2025.'),
- 'gasto-real': ('Gasto real de 2020 a 2025 | Presupuesto Tijuana', 'Cuánto se aprobó, se gastó y se pagó en Tijuana, por año y por dependencia, según la Cuenta Pública.'),
- 'ingresos': ('De dónde viene el dinero | Presupuesto Tijuana', 'Cuánto espera recibir el municipio de Tijuana en 2026, de qué fuentes, y cuánto recibió en 2025.'),
- 'obras': ('Obras y contratos 2026 | Presupuesto Tijuana', 'Las 37 obras y estudios del programa anual 2026 de Tijuana, por tipo y delegación, y los contratos de varios años.'),
- 'personal': ('Personal y plazas 2026 | Presupuesto Tijuana', 'Cuántas plazas tiene el municipio de Tijuana en 2026, de qué tipo son y en qué se va el gasto de personal.'),
- 'datos': ('Descargar los datos | Presupuesto Tijuana', 'Datos abiertos del presupuesto de Tijuana en CSV y JSON, con la explicación de cada archivo y columna.'),
- 'como-funciona': ('Cómo funciona y fuentes | Presupuesto Tijuana', 'De dónde salen las cifras del presupuesto de Tijuana, cómo se verifican contra los PDF oficiales y qué límites tienen.'),
- 'glosario': ('Glosario | Presupuesto Tijuana', 'Qué significan partida, ramo, unidad ejecutora, FORTAMUN y otras palabras del presupuesto, en lenguaje sencillo.'),
- 'aportar': ('Cómo aportar | Presupuesto Tijuana', 'Reporta un error, propón una idea o envía un cambio. Presupuesto Tijuana está abierto a cualquier persona.'),
- '404': ('Página no encontrada | Presupuesto Tijuana', 'Esta página no existe.'),
- 'privacidad': ('Privacidad y cookies | Presupuesto Tijuana', 'Qué datos se tratan en Presupuesto Tijuana y qué cookies puede haber: sin registro, publicidad ni rastreadores propios.'),
+ 'index': ('Tijuana en Cifras: el presupuesto de la ciudad en números fáciles de leer', '¿En qué se gastará el dinero de nuestra ciudad? Mira cuánto va a sueldos, seguridad, obras y servicios en 2026, con fuentes oficiales.'),
+ 'explorar': ('Explorar el presupuesto 2026 | Tijuana en Cifras', 'Busca y recorre los 5,154 renglones del presupuesto 2026 de Tijuana por dependencia, tipo de gasto o propósito.'),
+ 'cambios': ('Qué cambió en el presupuesto | Tijuana en Cifras', 'Cómo ha cambiado el presupuesto de Tijuana de 2020 a 2026 y qué partidas suben o bajan frente a 2025.'),
+ 'gasto-real': ('Gasto real de 2020 a 2025 | Tijuana en Cifras', 'Cuánto se aprobó, se gastó y se pagó en Tijuana, por año y por dependencia, según la Cuenta Pública.'),
+ 'ingresos': ('De dónde viene el dinero | Tijuana en Cifras', 'Cuánto espera recibir el municipio de Tijuana en 2026, de qué fuentes, y cuánto recibió en 2025.'),
+ 'obras': ('Obras y contratos 2026 | Tijuana en Cifras', 'Las 37 obras y estudios del programa anual 2026 de Tijuana, por tipo y delegación, y los contratos de varios años.'),
+ 'personal': ('Personal y plazas 2026 | Tijuana en Cifras', 'Cuántas plazas tiene el municipio de Tijuana en 2026, de qué tipo son y en qué se va el gasto de personal.'),
+ 'datos': ('Descargar los datos | Tijuana en Cifras', 'Datos abiertos del presupuesto de Tijuana en CSV y JSON, con la explicación de cada archivo y columna.'),
+ 'como-funciona': ('Cómo funciona y fuentes | Tijuana en Cifras', 'De dónde salen las cifras del presupuesto de Tijuana, cómo se verifican contra los PDF oficiales y qué límites tienen.'),
+ 'glosario': ('Glosario | Tijuana en Cifras', 'Qué significan partida, ramo, unidad ejecutora, FORTAMUN y otras palabras del presupuesto, en lenguaje sencillo.'),
+ 'aportar': ('Cómo aportar | Tijuana en Cifras', 'Reporta un error, propón una idea o envía un cambio. Tijuana en Cifras está abierto a cualquier persona.'),
+ '404': ('Página no encontrada | Tijuana en Cifras', 'Esta página no existe.'),
+ 'privacidad': ('Privacidad y cookies | Tijuana en Cifras', 'Qué datos se tratan en Tijuana en Cifras y qué cookies puede haber: sin registro, publicidad ni rastreadores propios.'),
 }
 MENU = [('explorar', 'Explorar'), ('cambios', 'Qué cambió'), ('gasto-real', 'Gasto real'), ('ingresos', 'Ingresos'), ('obras', 'Obras'), ('personal', 'Personal'), ('datos', 'Datos'), ('como-funciona', 'Cómo funciona'), ('aportar', 'Aportar')]
 MONEDA = '<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#b98a3c"/><circle cx="16" cy="16" r="10" fill="#eef4f4"/></svg>'
@@ -40,7 +40,7 @@ def meta(p):
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
-<meta property="og:site_name" content="Presupuesto Tijuana">
+<meta property="og:site_name" content="Tijuana en Cifras">
 <meta property="og:title" content="{t}">
 <meta property="og:description" content="{d}">
 <meta property="og:url" content="{url}">
@@ -64,7 +64,7 @@ def cabecera(p):
 <button class="boton" id="aviso-ok" type="button">Entendido</button>
 </section>
 <header class="barra"><div>
-<a class="marca" href="index.html"{' aria-current="page"' if p == 'index' else ''}>{MONEDA}Presupuesto Tijuana</a>
+<a class="marca" href="index.html"{' aria-current="page"' if p == 'index' else ''}>{MONEDA}Tijuana en Cifras</a>
 <button class="boton" id="menu-boton" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menú</button>
 <nav id="menu" aria-label="Principal">{''.join(liga(k, t, p) for k, t in MENU)}</nav>
 </div></header>

@@ -12,7 +12,7 @@ Seleccionamos lo más útil de la auditoría del 27 de diciembre de 2026 y lo or
 - [ ] Redirigir `www` y `presupuesto-tijuana.pages.dev` con un 301 que conserve la ruta y los parámetros. Probar un enlace antiguo, como `/explorar#buscar=bomberos`.
 - [ ] Dar de alta el dominio en Google Search Console y Bing Webmaster Tools, y enviar el mapa del sitio.
 - [ ] Cambiar la dirección en la portada del repositorio y volver a subir su imagen para compartir.
-- [ ] Decidir si el sitio pasa a llamarse “Tijuana en Cifras”, como el dominio. Hoy se llama “Presupuesto Tijuana”.
+- [x] Cambiar el nombre del sitio de “Presupuesto Tijuana” a “Tijuana en Cifras”.
 
 ## 2. Confianza
 

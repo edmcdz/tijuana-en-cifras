@@ -10,7 +10,7 @@ const millones = '$' + (total / 1e6).toLocaleString('en-US', {minimumFractionDig
 const renglones = (lee('public/datos/presupuesto-tijuana-2026.csv').toString().trim().split('\n').length - 1).toLocaleString('en-US');
 const SITIO = 'tijuanaencifras.org';
 
-const marca = '<div class="marca"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#c9994a"/><circle cx="16" cy="16" r="10" fill="#eef4f4"/></svg>Presupuesto Tijuana</div>';
+const marca = '<div class="marca"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#c9994a"/><circle cx="16" cy="16" r="10" fill="#eef4f4"/></svg>Tijuana en Cifras</div>';
 const monedas = columnas => `<svg class="monedas" viewBox="0 0 ${columnas * 10} ${1000 / columnas}">` + Array.from({length: 100}, (_, i) => {
   const x = i % columnas * 10 + 5, y = Math.floor(i / columnas) * 10 + 5;
   return i < personal
