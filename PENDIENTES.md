@@ -7,35 +7,37 @@ Seleccionamos lo más útil de la auditoría del 27 de diciembre de 2026 y lo or
 - [x] Cambiar la dirección en las páginas, el mapa del sitio, `robots.txt`, los metadatos y las imágenes para compartir.
 - [x] Registrar el dominio y vincularlo en Cloudflare Pages.
 - [x] Probar las 12 páginas y las 12 descargas en el dominio nuevo (28 de diciembre de 2026).
-- [ ] Publicar en `main` el cambio de dirección.
-- [ ] Crear `www.tijuanaencifras.org`, que todavía no existe en el DNS.
-- [ ] Redirigir `www` y `presupuesto-tijuana.pages.dev` con un 301 que conserve la ruta y los parámetros. Probar un enlace antiguo, como `/explorar#buscar=bomberos`.
+- [x] Publicar en `main` el cambio de dirección.
+- [x] Crear `www.tijuanaencifras.org` y redirigirlo con un 301 que conserva la ruta (comprobado el 28 de diciembre de 2026).
+- [ ] Redirigir `presupuesto-tijuana.pages.dev` con un 301 que conserve la ruta y los parámetros. Al 28 de diciembre todavía muestra una copia del sitio. Se hace en Cloudflare con [Bulk Redirects](https://developers.cloudflare.com/pages/how-to/redirect-to-custom-domain/); no se puede desde el repositorio con `_redirects`. Probar un enlace antiguo, como `/explorar#buscar=bomberos`.
 - [ ] Dar de alta el dominio en Google Search Console y Bing Webmaster Tools, y enviar el mapa del sitio.
 - [ ] Cambiar la dirección en la portada del repositorio y volver a subir su imagen para compartir.
 - [x] Cambiar el nombre del sitio de “Presupuesto Tijuana” a “Tijuana en Cifras”.
 
 ## 2. Confianza
 
-- [ ] **Presupuesto 2027.** Revisar los comunicados del Ayuntamiento que cita la auditoría y actualizar el aviso de la portada si ya hubo aprobación. No mezclar ingresos con egresos. Publicar el desglose solo cuando tengamos el documento oficial y sus anexos, y las sumas cuadren.
-- [ ] **Quiénes somos.** Crear una página que explique quién hace el sitio, cómo trabajamos y cómo participar. No decir que hay un equipo formal ni que representamos a toda la ciudad. Usar la misma descripción en el pie, que hoy dice “iniciativa personal”.
-- [ ] **Fecha y fuente junto a cada cifra importante.** “Revisamos esta cifra el [fecha]. Puedes comprobarla en [documento], página [número]”.
-- [ ] **Historial de correcciones.** Una página con el dato anterior, el nuevo, el documento que lo sustenta y el enlace a la conversación en GitHub.
+- [ ] **Presupuesto 2027.** Al 28 de diciembre de 2026 la Tesorería no publica documentos de 2027 y la última acta de Cabildo es la 54. Falta revisar los comunicados: su servidor (`apps.tijuana.gob.mx`) no respondió. Revisar los comunicados del Ayuntamiento que cita la auditoría y actualizar el aviso de la portada si ya hubo aprobación. No mezclar ingresos con egresos. Publicar el desglose solo cuando tengamos el documento oficial y sus anexos, y las sumas cuadren.
+- [x] **Quiénes somos.** Página en `/quienes-somos`, con la misma descripción en el pie y en Privacidad.
+- [x] **Fecha y fuente junto a la cifra principal de cada sección.** Cada una se vio en la página citada del PDF el 28 de diciembre de 2026.
+- [ ] Hacer lo mismo con los seis datos de la portada.
+- [x] **Historial de correcciones.** Página en `/correcciones`. Agregar ahí cada corrección futura.
 - [ ] **Uso de inteligencia artificial.** Ya mencionamos a Claude y ChatGPT en “Cómo funciona”. Mantener al día para qué usamos cada uno y qué revisa el programa.
 
 ## 3. Lectura en el teléfono
 
-- [ ] Acortar el aviso de cookies: cubre cerca del 22 % de una pantalla de 375 × 812 y tapa parte de la cifra principal.
-- [ ] Poner “Presupuesto municipal · 2026” arriba del título de la portada.
-- [ ] Probar menú, buscador, tablas y aviso con teclado, NVDA y VoiceOver, y el contraste en modo oscuro.
+- [x] Acortar el aviso de cookies: pasó del 22 % al 8 % de una pantalla de 375 × 812 y ya no tapa la cifra principal.
+- [x] Poner “Presupuesto municipal · 2026” arriba del título de la portada.
+- [x] Probar el menú y el buscador con teclado, y el contraste del texto en modo claro y oscuro.
+- [ ] Probar menú, buscador, tablas y aviso con NVDA y VoiceOver. Necesita una persona con esos lectores.
 
 ## 4. Que nos encuentren
 
-- [ ] Títulos con ciudad y año. Por ejemplo: “Presupuesto municipal de Tijuana 2026” u “Obras públicas y contratos de Tijuana 2026”.
-- [ ] Enlaces internos sin `.html`, para evitar una redirección en cada clic. El servidor local debe seguir funcionando.
-- [ ] **Ficha de Bomberos, como prueba.** Una página propia en `/dependencias/bomberos/`. Debe explicar por qué el programa suma $490.1 millones y la Dirección de Bomberos $6.6 millones, y que no se deben sumar.
+- [x] Títulos con ciudad y año.
+- [x] Enlaces internos sin `.html`. El servidor local ahora es `python3 scripts/servidor.py`.
+- [x] **Ficha de Bomberos, como prueba.** Una página propia en `/dependencias/bomberos/`. Explica por qué el programa suma $490.1 millones y la Dirección de Bomberos $6.6 millones, y que no se deben sumar.
 - [ ] Si la ficha funciona, hacer otras cuatro: presupuesto 2026, combustible, obras y personal. Agregar más solo si cada una responde una pregunta distinta.
-- [ ] Botones para copiar el enlace y compartir por WhatsApp, y una imagen propia para cada sección con año, fuente y dirección.
-- [ ] Completar los datos estructurados: un conjunto por cada descarga, el glosario y las rutas.
+- [x] Botones para copiar el enlace y compartir por WhatsApp, y una imagen propia para cada sección con año, fuente y dirección.
+- [x] Completar los datos estructurados: un conjunto por cada descarga, el glosario y las rutas.
 
 ## 5. Datos por comprobar
 

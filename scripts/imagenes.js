@@ -36,6 +36,24 @@ const IMAGENES = [
     <div>${monedas(50)}${leyenda(' ')}</div>`},
 ];
 
+// Una por sección: toma el título principal de la página, que ya trae la cifra. Por eso se ejecuta después de extraer.py.
+const SECCIONES = [ // página, etiqueta, fuente, dirección
+  ['explorar', 'Presupuesto · 2026', 'Tesorería Municipal de Tijuana', '/explorar'],
+  ['cambios', 'Presupuesto · 2020 a 2026', 'Tesorería Municipal de Tijuana e INEGI', '/cambios'],
+  ['gasto-real', 'Gasto real · 2025', 'Cuenta Pública 2025 de Tijuana', '/gasto-real'],
+  ['ingresos', 'Ingresos · 2026', 'Ley de Ingresos de Tijuana 2026', '/ingresos'],
+  ['obras', 'Obras y contratos de Tijuana · 2026', 'Programa anual de obra pública 2026', '/obras'],
+  ['personal', 'Personal del municipio · 2026', 'Comparativo de plazas 2025-2026, Tesorería de Tijuana', '/personal'],
+  ['dependencias/bomberos/index', 'Bomberos · 2026', 'Tesorería Municipal de Tijuana', '/dependencias/bomberos'],
+  ['datos', 'Datos abiertos · 2020 a 2026', 'Documentos oficiales del municipio de Tijuana', '/datos'],
+];
+for (const [pagina, etiqueta, fuente, ruta] of SECCIONES) {
+  const h1 = lee(`public/${pagina}.html`).toString().match(/<h1>([\s\S]*?)<\/h1>/)[1].replace(/<!--.*?-->/g, '');
+  IMAGENES.push({archivo: `public/assets/compartir/${ruta.split('/').pop()}.png`, ancho: 1200, alto: 630, html: `<style>
+    body{padding:60px 64px;display:flex;flex-direction:column;justify-content:space-between}h1{font-size:${h1.length > 60 ? 68 : 80}px}.et{color:#e3b873;font-weight:650;margin-bottom:18px;font-size:32px}
+    </style>${marca}<div><p class="et">${etiqueta}</p><h1>${h1}</h1></div><p>Fuente: ${fuente}<br><b>${SITIO}${ruta}</b></p>`});
+}
+
 (async () => {
   const navegador = await chromium.launch();
   for (const {archivo, ancho, alto, html} of IMAGENES) {
@@ -48,6 +66,7 @@ const IMAGENES = [
       .marca{display:flex;gap:14px;align-items:center;font-size:30px;font-weight:700;font-stretch:108%}.marca svg{width:42px}
       </style>${html}</html>`);
     await p.evaluate(() => document.fonts.ready);
+    fs.mkdirSync(path.dirname(path.join(RAIZ, archivo)), {recursive: true});
     await p.screenshot({path: path.join(RAIZ, archivo)});
     console.log('OK:', archivo);
   }

@@ -21,10 +21,10 @@
 
 ## Verlo en tu computadora
 
-No requiere instalación ni compilación, solo un servidor local:
+No requiere instalación ni compilación, solo un servidor local que entienda las direcciones sin `.html`:
 
 ```bash
-python3 -m http.server 8000 -d public
+python3 scripts/servidor.py
 ```
 
 Abre <http://localhost:8000>.
@@ -81,7 +81,7 @@ Para 2026 compara al centavo cada unidad, dependencia, partida, programa y funci
 - Salvo `gasto-real.html` y los ingresos de 2025, es lo planeado, no lo gastado. Cabildo aprobó el proyecto por unanimidad y por el mismo total el 13 de noviembre de 2025 ([Acta 32](https://www.tijuana.gob.mx/dependencias/cabildo/documentos/ACTA_32_XXV_13%20de%20Noviembre%20de%202025.pdf), página 31).
 - Los pesos son corrientes, salvo donde se indica “descontando la inflación”: ahí se usa el INPC de `fuentes/inpc_diciembre.csv`, a precios de diciembre de 2025. Se cotejaron el 24 de diciembre de 2026 con la [calculadora del INEGI](https://www.inegi.org.mx/app/indicesdeprecios/CalculadoraInflacion.aspx) y sus boletines de enero de 2020 a 2026; el script comprueba que cuadren con la inflación anual publicada.
 - No incluye el gasto interno de los organismos paramunicipales.
-- 2027: el 14 de noviembre de 2026 Cabildo aprobó la iniciativa de Ley de Ingresos 2027 y retiró del orden del día el presupuesto de egresos ([Acta 54](https://www.tijuana.gob.mx/dependencias/cabildo/documentos/ACTA_54_XXV_14%20de%20Noviembre%20de%202026.pdf), páginas 1 y 58). Es la última acta publicada al 24 de diciembre de 2026. El presupuesto se agregará cuando el Ayuntamiento lo publique.
+- 2027: el 14 de noviembre de 2026 Cabildo aprobó la iniciativa de Ley de Ingresos 2027 y retiró del orden del día el presupuesto de egresos ([Acta 54](https://www.tijuana.gob.mx/dependencias/cabildo/documentos/ACTA_54_XXV_14%20de%20Noviembre%20de%202026.pdf), páginas 1 y 58). Es la última acta publicada al 28 de diciembre de 2026. El presupuesto se agregará cuando el Ayuntamiento lo publique.
 - Gasto de 2025: la [Guía de Disciplina Financiera](https://www.tijuana.gob.mx/dependencias/tesoreria/cp/2025/I/V.LeyDeDisciplinaFinanciera/LDF-GuiaDeCumplimientoDiciembre2025.pdf) da $12,559.6 millones, no los $13,120.0 de la Cuenta Pública, y no explica la diferencia.
 
 ## Estructura
@@ -98,21 +98,29 @@ public/                  Lo que se publica
   datos.html             Descargas
   como-funciona.html     Método, límites y fuentes
   glosario.html          Palabras del presupuesto
+  dependencias/bomberos/ Ficha de Bomberos
+  quienes-somos.html     Quién hace el sitio
+  correcciones.html      Lo que publicamos mal y cómo se corrigió, editable a mano
   aportar.html           Cómo participar
   privacidad.html        Privacidad y cookies
   assets/                Estilos, código y tipografía
   datos/                 Datos abiertos
 fuentes/                 Texto extraído de los PDF oficiales e INPC del INEGI
 scripts/extraer.py       Extracción y verificación
-scripts/plantilla.py     Menú, pie, aviso de cookies y metadatos de todas las páginas
+scripts/plantilla.py     Menú, pie, botones para compartir, aviso, metadatos, datos estructurados y mapa del sitio
+scripts/servidor.py      Servidor local
 scripts/imagenes.js      Imágenes para compartir el sitio y el repositorio
 ```
 
 Para cambiar el menú, el pie o el título de una página, edita `scripts/plantilla.py` y ejecuta `python3 scripts/plantilla.py`.
 
-Para rehacer las imágenes, ejecuta `node scripts/imagenes.js` (requiere Playwright). Genera dos:
+Los enlaces internos empiezan con `/` y no llevan `.html`. Cuando cambie el contenido, sube la fecha `ACTUALIZADO` de ese archivo.
 
-- `public/assets/compartir.png`, la que sale al compartir el sitio. Si cambia, sube el número de `?v=` en `scripts/plantilla.py`.
+La fecha “Revisamos esta cifra el…” es `REVISADO`, en `scripts/extraer.py`. Cámbiala solo después de abrir cada PDF y ver la cifra en la página citada.
+
+Para rehacer las imágenes, ejecuta `node scripts/imagenes.js` (requiere Playwright) después de `extraer.py` y antes de `plantilla.py`. Genera:
+
+- `public/assets/compartir.png`, la que sale al compartir la portada, y una por sección en `public/assets/compartir/`, con el título de cada página.
 - `.github/social-preview.png`, la que sale al compartir el repositorio. GitHub no la toma sola: súbela en *Settings > General > Social preview*.
 
 ## Accesibilidad y cookies
@@ -121,7 +129,7 @@ La meta es WCAG 2.2 AA: navegación con teclado, contraste, texto que crece sin 
 
 ## Publicación
 
-El sitio se publica con Cloudflare Pages desde la rama `main`, sin compilación. El directorio de salida es `public`. Si cambia el dominio, cambia `SITIO` en `scripts/plantilla.py`, ejecútalo y reemplaza la dirección en `public/index.html`, `public/datos.html`, `public/robots.txt`, `public/sitemap.xml`, `scripts/imagenes.js`, `CONTRIBUTING.md`, `LICENCIA-DATOS.md` y este README. Después rehaz las imágenes, porque llevan la dirección escrita.
+El sitio se publica con Cloudflare Pages desde la rama `main`, sin compilación. El directorio de salida es `public`. Si cambia el dominio, cambia `SITIO` en `scripts/plantilla.py`, ejecútalo y reemplaza la dirección en `public/robots.txt`, `scripts/imagenes.js`, `CONTRIBUTING.md`, `LICENCIA-DATOS.md` y este README. Después rehaz las imágenes, porque llevan la dirección escrita.
 
 ## Aportar
 

@@ -135,7 +135,7 @@ const iniciar = D => {
   let ancho = 0; new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w && w !== ancho) { ancho = w; pinta(); } }).observe($('arbol'));
   $('q').oninput = resultados;
   $('halla').onclick = e => { const b = e.target.closest('button'); if (b) { ve(...hallados[+b.dataset.h].ir); foco(); } };
-  // La portada manda la búsqueda en la dirección: explorar.html#buscar=bomberos
+  // La portada manda la búsqueda en la dirección: /explorar#buscar=bomberos
   const buscaDireccion = () => { const [, q] = location.hash.match(/^#buscar=(.+)/) || []; if (!q) return false; try { $('q').value = decodeURIComponent(q); } catch { return false; } resultados(); return true; };
   addEventListener('popstate', () => { if (buscaDireccion()) return; $('q').value = ''; resultados(); const h = location.hash.slice(1); if (h ? desdeHash(h) : (vista = 'quien', ruta = [], todas = false, abierta = null, pinta(), true)) foco(); });
   if (!$('filas').getAnimations?.({subtree: true}).some(a => a.playState === 'running')) quieta();
@@ -143,6 +143,6 @@ const iniciar = D => {
   const h = location.hash.slice(1); if (!buscaDireccion() && h && h !== 'contenido' && desdeHash(h)) foco();
 
 };
-fetch('datos/presupuesto.json').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(iniciar)
-  .catch(e => { console.error(e); $('cuenta').innerHTML = 'No se pudieron cargar los datos. Recarga la página o <a href="datos.html">descarga los archivos</a>. Abajo están los totales por dependencia.'; });
+fetch('/datos/presupuesto.json').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(iniciar)
+  .catch(e => { console.error(e); $('cuenta').innerHTML = 'No se pudieron cargar los datos. Recarga la página o <a href="/datos">descarga los archivos</a>. Abajo están los totales por dependencia.'; });
 }
