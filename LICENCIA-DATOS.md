@@ -4,7 +4,7 @@
 
 Puedes copiarlos, compartirlos y adaptarlos, incluso con fines comerciales, si das crédito, enlazas la licencia e indicas si hiciste cambios. Crédito sugerido:
 
-> Presupuesto Tijuana (https://presupuesto-tijuana.pages.dev), con datos de la Tesorería Municipal de Tijuana. CC BY 4.0.
+> Presupuesto Tijuana (https://tijuanaencifras.org), con datos de la Tesorería Municipal de Tijuana. CC BY 4.0.
 
 ## Qué no cubre
 

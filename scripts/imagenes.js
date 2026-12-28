@@ -8,7 +8,7 @@ const D = JSON.parse(lee('public/datos/presupuesto.json')), total = +D.total;
 const personal = Math.round(D.historia['2026'].c['1'] / D.historia['2026'].t * 100);
 const millones = '$' + (total / 1e6).toLocaleString('en-US', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + ' millones';
 const renglones = (lee('public/datos/presupuesto-tijuana-2026.csv').toString().trim().split('\n').length - 1).toLocaleString('en-US');
-const SITIO = 'presupuesto-tijuana.pages.dev';
+const SITIO = 'tijuanaencifras.org';
 
 const marca = '<div class="marca"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#c9994a"/><circle cx="16" cy="16" r="10" fill="#eef4f4"/></svg>Presupuesto Tijuana</div>';
 const monedas = columnas => `<svg class="monedas" viewBox="0 0 ${columnas * 10} ${1000 / columnas}">` + Array.from({length: 100}, (_, i) => {

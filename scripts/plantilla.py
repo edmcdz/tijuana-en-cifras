@@ -6,7 +6,7 @@ import html, re, sys
 from pathlib import Path
 
 PUB = Path(__file__).resolve().parent.parent/'public'
-SITIO = 'https://presupuesto-tijuana.pages.dev'
+SITIO = 'https://tijuanaencifras.org'
 REPO = 'https://github.com/edmcdz/tijuana-en-cifras'
 OFICIAL = 'https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/presupuestoEgresos.aspx'
 
@@ -44,7 +44,7 @@ def meta(p):
 <meta property="og:title" content="{t}">
 <meta property="og:description" content="{d}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITIO}/assets/compartir.png?v=2">
+<meta property="og:image" content="{SITIO}/assets/compartir.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="El presupuesto de Tijuana, en números fáciles de leer: $12,699.9 millones en 2026. De cada 100 pesos, 56 pagan al personal.">

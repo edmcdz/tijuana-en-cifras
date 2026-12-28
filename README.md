@@ -1,6 +1,6 @@
 # Presupuesto Tijuana
 
-**Sitio:** <https://presupuesto-tijuana.pages.dev>
+**Sitio:** <https://tijuanaencifras.org>
 
 **¿En qué se gasta el dinero de Tijuana?** Un sitio ciudadano, independiente y sin partido que convierte los PDF del presupuesto de egresos municipal en un explorador claro y en datos abiertos.
 
@@ -129,9 +129,7 @@ Correcciones, mejoras de texto, diseño y nuevos años son bienvenidos. Lee [CON
 
 ## Pendientes
 
-- [ ] Presupuesto 2027
-- [ ] Segundo cotejo por dependencia de 2021, 2023 y 2024 (listados por unidad de la Cuenta Pública)
-- [ ] Segundo cotejo del gasto 2025 por capítulo, cuando se corrija el enlace del reporte de Disciplina Financiera
+La lista de cambios por hacer está en [PENDIENTES.md](PENDIENTES.md).
 
 ## Licencia
 

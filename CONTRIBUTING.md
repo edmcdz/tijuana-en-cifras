@@ -2,7 +2,7 @@
 
 ## Enviar un mensaje
 
-Si no programas, sigue la [guía paso a paso](https://presupuesto-tijuana.pages.dev/aportar#mensaje).
+Si no programas, sigue la [guía paso a paso](https://tijuanaencifras.org/aportar#mensaje).
 
 ## Reportar un error
 
