@@ -96,7 +96,7 @@ const iniciar = D => {
   };
   // Cada nivel es una entrada del historial: el botón Atrás sube de nivel y la dirección se puede compartir.
   const hash = () => '#' + [vista, ...ruta.map(k => k.replaceAll('.', '_'))].join('-');
-  const guarda = () => { if (location.hash !== hash()) history.pushState(null, '', hash()); document.title = `${$('titulo').textContent} | Presupuesto Tijuana 2026`; };
+  const guarda = () => { if (location.hash !== hash()) history.pushState(null, '', hash()); document.title = `${$('titulo').textContent} | Tijuana en Cifras`; };
   const ve = (v, r) => { vista = v; ruta = r; todas = false; abierta = null; $('copiado').textContent = ''; $('q').value = ''; resultados(); $('filas').classList.add('crece'); pinta(); guarda(); };
   const desdeHash = h => { const [v, ...r] = h.split('-'); if (!VISTAS[v]) return false; const k = r.map(x => x.replaceAll('_', '.'));
     let l = filas; const L = VISTAS[v].L; if (k.length >= L.length) return false;
