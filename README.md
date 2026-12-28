@@ -136,8 +136,6 @@ El sitio se publica con Cloudflare Pages desde la rama `main`, sin compilación.
 
 Correcciones, mejoras de texto, diseño y nuevos años son bienvenidos. Lee [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Pendientes
-
 ## Licencia
 
 El código usa [MIT](LICENSE). Los textos y los datos preparados usan [CC BY 4.0](LICENCIA-DATOS.md): puedes reutilizarlos dando crédito a Tijuana en Cifras. Los documentos oficiales de `fuentes/` no son nuestros y quedan fuera.
