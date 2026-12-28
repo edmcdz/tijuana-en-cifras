@@ -114,6 +114,10 @@ scripts/plantilla.py     Menú, pie, botones para compartir, aviso, metadatos, d
 scripts/servidor.py      Servidor local
 scripts/imagenes.js      Imágenes para compartir el sitio y el repositorio
 .github/workflows/       Verificación automática en GitHub
+.github/ISSUE_TEMPLATE/  Formularios para mensajes, errores e ideas
+.github/PULL_REQUEST_TEMPLATE.md  Plantilla en español para enviar cambios
+AGENTS.md                Guía para agentes de IA
+CLAUDE.md                Lleva a Claude Code a AGENTS.md
 ```
 
 Para cambiar el menú, el pie o el título de una página, edita `scripts/plantilla.py` y ejecuta `python3 scripts/plantilla.py`.
@@ -138,6 +142,8 @@ El sitio se publica con Cloudflare Pages desde la rama `main`, sin compilación.
 ## Aportar
 
 Correcciones, mejoras de texto, diseño y nuevos años son bienvenidos. Lee [CONTRIBUTING.md](CONTRIBUTING.md).
+
+¿Trabajas con un agente de IA? Pídele que lea primero [AGENTS.md](AGENTS.md): explica cómo funciona el proyecto y qué reglas debe seguir. Los pull requests van siempre en español.
 
 ## Licencia
 

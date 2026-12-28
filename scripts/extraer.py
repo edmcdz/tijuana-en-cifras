@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Convierte los PDF oficiales (ya pasados por `pdftotext -layout`, carpeta fuentes/) en public/datos/.
+"""Lee los textos de fuentes/ (PDF oficiales pasados por `pdftotext -layout`) y los CSV transcritos de PDF escaneados,
+genera los demás datos de public/datos/ y escribe las cifras en las páginas. No abre los PDF.
 Se detiene si alguna suma no coincide al centavo con los totales impresos en los documentos."""
 import csv, html, json, re, sys, unicodedata
 from decimal import Decimal as D
@@ -178,7 +179,7 @@ CITAS = {k: cita(*v) for k, v in {
 exige(CITAS['camaras'] == CITAS['camaras31'], 'videovigilancia, Actas 13 y 31')
 exige('quinientos, tres' in ' '.join(leer('2026_Acta32_Cabildo_paginas37y38.txt')), 'Acta 32, páginas 37 y 38')
 
-# 12. Gasto real, transcrito de la Cuenta Pública (PDF escaneados). Cada fila y cada columna se comprueba sola:
+# 12. Gasto real, transcrito con Claude de la Cuenta Pública (PDF escaneados). Cada fila y cada columna se comprueba sola:
 # aprobado + cambios = modificado, modificado - devengado = subejercicio, los conceptos suman el capítulo y los capítulos el total
 def tabla_csv(f): return list(csv.DictReader(open(R/'public/datos'/f, encoding='utf-8-sig')))
 COL = ['aprobado', 'ampliaciones_reducciones', 'modificado', 'devengado', 'pagado', 'subejercicio']; cent = D('0.05')
