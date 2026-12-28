@@ -56,8 +56,10 @@
 
 <section class="banda"><div class="texto"><h2>Si sabes programar, envía un cambio</h2><ol><li>Haz un fork del repositorio y edita los archivos. Los textos están en <code>public/*.html</code> (el menú y el pie, en <code>scripts/plantilla.py</code>); obras y contratos, en <code>public/datos/*.csv</code>.</li><li>Si tocas datos, ejecuta el extractor para volver a verificar las sumas:</li></ol>
 <pre><code>python3 scripts/extraer.py
+python3 scripts/plantilla.py
 python3 scripts/servidor.py</code></pre>
-<ol start="3"><li>Revisa el resultado en <code>localhost:8000</code> y envía un pull request con el enlace a la fuente oficial.</li></ol>
+<ol start="3"><li>Revisa el resultado en <code>localhost:8000</code> y envía un pull request con el enlace a la fuente oficial. Escribe el título y la descripción en español.</li></ol>
+<h3 id="ia">Si trabajas con un agente de inteligencia artificial</h3><p>Pídele que lea primero <a href="https://github.com/edmcdz/tijuana-en-cifras/blob/main/AGENTS.md">nuestra guía para agentes</a>. Explica cómo funciona el proyecto, qué archivos puede editar y qué reglas debe seguir. Antes de enviar el cambio, revisa las cifras contra el documento oficial.</p>
 <p>Tu aportación se publica con las licencias del proyecto: <a href="https://github.com/edmcdz/tijuana-en-cifras/blob/main/LICENSE">MIT</a> para el código y <a href="https://github.com/edmcdz/tijuana-en-cifras/blob/main/LICENCIA-DATOS.md">CC BY 4.0</a> para textos y datos.</p>
 </div></section>
 <section class="banda"><div class="texto"><h2>Reglas para mantenerlo neutral</h2><ul><li>Toda cifra lleva fuente oficial y se puede volver a calcular. No se aceptan notas de prensa como fuente.</li><li>No usamos nombres de funcionarios, logotipos, lemas ni colores de partidos o administraciones.</li><li>Describimos lo que dicen los documentos. No calificamos si un gasto es bueno o malo.</li></ul></div></section>
@@ -66,7 +68,8 @@ python3 scripts/servidor.py</code></pre>
 <section class="comparte banda" aria-labelledby="comparte-t"><h2 id="comparte-t">Comparte esta página</h2><div class="acciones"><a class="boton" id="wa" data-t="Cómo aportar" href="https://wa.me/?text=C%C3%B3mo%20aportar%20https%3A//tijuanaencifras.org/aportar">Enviar por WhatsApp</a><button class="boton solo-js" id="copia-enlace" type="button">Copiar enlace</button></div><p class="nota" id="copia-estado" role="status"></p></section>
 <footer class="banda pie"><div>
 <div><h2>Tijuana en Cifras · Proyecto ciudadano independiente</h2>
-<p>Somos una iniciativa ciudadana independiente, sin fines de lucro y abierta a todas las personas que quieran participar. No pertenecemos al Ayuntamiento ni a ningún partido político. Las cifras salen de los documentos de la Tesorería Municipal; si algo no coincide, manda el documento oficial.</p></div>
+<p>Somos una iniciativa ciudadana independiente, sin fines de lucro y abierta a todas las personas que quieran participar. No pertenecemos al Ayuntamiento ni a ningún partido político. Las cifras salen de los documentos de la Tesorería Municipal; si algo no coincide, manda el documento oficial.</p>
+<p><a href="https://github.com/edmcdz/tijuana-en-cifras/blob/main/CHANGELOG.md">Versión 1.0.0</a></p></div>
 <nav aria-label="Datos del presupuesto"><h3>Consulta</h3><a href="/explorar">Explorar</a><a href="/cambios">Qué cambió</a><a href="/gasto-real">Gasto real</a><a href="/ingresos">Ingresos</a><a href="/obras">Obras</a><a href="/personal">Personal</a><a href="/datos">Datos</a></nav>
 <nav aria-label="Sobre el sitio"><h3>El proyecto</h3><a href="/quienes-somos">Quiénes somos</a><a href="/como-funciona">Cómo funciona</a><a href="/aportar" aria-current="page">Aportar</a><a href="/correcciones">Correcciones</a><a href="/glosario">Glosario</a><a href="/privacidad">Privacidad y cookies</a></nav>
 <nav aria-label="Enlaces externos"><h3>Verifica</h3><a href="https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/presupuestoEgresos.aspx">Documentos oficiales</a><a href="https://github.com/edmcdz/tijuana-en-cifras/issues">Foro en GitHub</a><a href="https://github.com/edmcdz/tijuana-en-cifras">Código en GitHub</a><a href="https://github.com/edmcdz/tijuana-en-cifras/issues/new/choose">Reportar un error</a></nav>

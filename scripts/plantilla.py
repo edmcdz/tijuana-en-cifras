@@ -12,6 +12,10 @@ REPO = 'https://github.com/edmcdz/tijuana-en-cifras'
 OFICIAL = 'https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/presupuestoEgresos.aspx'
 
 ACTUALIZADO = '2026-12-28'  # fecha del mapa del sitio: súbela cuando cambie el contenido
+# La versión es la primera con número en CHANGELOG.md: se cambia solo ahí
+VERSION = re.search(r'^## (\d+\.\d+\.\d+) - \d{4}-\d\d-\d\d$', (PUB.parent/'CHANGELOG.md').read_text(encoding='utf-8'), re.M)
+if not VERSION: sys.exit('ERROR: CHANGELOG.md no tiene una versión como "## 1.0.0 - 2026-12-28"')
+VERSION = VERSION[1]
 # La misma descripción en todo el sitio
 QUIENES = 'Somos una iniciativa ciudadana independiente, sin fines de lucro y abierta a todas las personas que quieran participar.'
 
@@ -121,7 +125,8 @@ def pie(p):
     return comparte(p) + f'''
 <footer class="banda pie"><div>
 <div><h2>Tijuana en Cifras · Proyecto ciudadano independiente</h2>
-<p>{QUIENES} No pertenecemos al Ayuntamiento ni a ningún partido político. Las cifras salen de los documentos de la Tesorería Municipal; si algo no coincide, manda el documento oficial.</p></div>
+<p>{QUIENES} No pertenecemos al Ayuntamiento ni a ningún partido político. Las cifras salen de los documentos de la Tesorería Municipal; si algo no coincide, manda el documento oficial.</p>
+<p><a href="{REPO}/blob/main/CHANGELOG.md">Versión {VERSION}</a></p></div>
 <nav aria-label="Datos del presupuesto"><h3>Consulta</h3>{''.join(liga(k, t, p) for k, t in MENU[:7])}</nav>
 <nav aria-label="Sobre el sitio"><h3>El proyecto</h3>{''.join(liga(k, t, p) for k, t in [('quienes-somos', 'Quiénes somos'), *MENU[7:], ('correcciones', 'Correcciones'), ('glosario', 'Glosario'), ('privacidad', 'Privacidad y cookies')])}</nav>
 <nav aria-label="Enlaces externos"><h3>Verifica</h3><a href="{OFICIAL}">Documentos oficiales</a><a href="{REPO}/issues">Foro en GitHub</a><a href="{REPO}">Código en GitHub</a><a href="{REPO}/issues/new/choose">Reportar un error</a></nav>
@@ -147,4 +152,4 @@ if __name__ == '__main__':
     if f.read_text(encoding='utf-8') != mapa(): viejas.append('sitemap.xml')
     if '--revisa' not in sys.argv: f.write_text(mapa(), encoding='utf-8')
     if '--revisa' in sys.argv and viejas: sys.exit('ERROR: ejecuta scripts/plantilla.py; no están al día: ' + ', '.join(viejas))
-    print(f'OK: {len(PAGINAS)} páginas')
+    print(f'OK: {len(PAGINAS)} páginas, versión {VERSION}')
