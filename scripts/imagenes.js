@@ -45,6 +45,10 @@ const SECCIONES = [ // página, etiqueta, fuente, dirección
   ['obras', 'Obras y contratos de Tijuana · 2026', 'Programa anual de obra pública 2026', '/obras'],
   ['personal', 'Personal del municipio · 2026', 'Comparativo de plazas 2025-2026, Tesorería de Tijuana', '/personal'],
   ['dependencias/bomberos/index', 'Bomberos · 2026', 'Tesorería Municipal de Tijuana', '/dependencias/bomberos'],
+  ['temas/presupuesto-2026/index', 'Presupuesto de egresos · 2026', 'Acta 32 de Cabildo de Tijuana', '/temas/presupuesto-2026'],
+  ['temas/combustible/index', 'Combustible · 2026', 'Tesorería Municipal de Tijuana', '/temas/combustible'],
+  ['temas/obra-publica/index', 'Obra pública · 2026', 'Tesorería Municipal de Tijuana', '/temas/obra-publica'],
+  ['temas/personal-por-dependencia/index', 'Personal por dependencia · 2026', 'Tesorería Municipal de Tijuana', '/temas/personal-por-dependencia'],
   ['datos', 'Datos abiertos · 2020 a 2026', 'Documentos oficiales del municipio de Tijuana', '/datos'],
 ];
 for (const [pagina, etiqueta, fuente, ruta] of SECCIONES) {

@@ -10,8 +10,9 @@ Seleccionamos lo más útil de la auditoría del 27 de diciembre de 2026 y lo or
 - [x] Publicar en `main` el cambio de dirección.
 - [x] Crear `www.tijuanaencifras.org` y redirigirlo con un 301 que conserva la ruta (comprobado el 28 de diciembre de 2026).
 - [ ] Redirigir `presupuesto-tijuana.pages.dev` con un 301 que conserve la ruta y los parámetros. Al 28 de diciembre todavía muestra una copia del sitio. Se hace en Cloudflare con [Bulk Redirects](https://developers.cloudflare.com/pages/how-to/redirect-to-custom-domain/); no se puede desde el repositorio con `_redirects`. Probar un enlace antiguo, como `/explorar#buscar=bomberos`.
-- [ ] Dar de alta el dominio en Google Search Console y Bing Webmaster Tools, y enviar el mapa del sitio.
-- [ ] Cambiar la dirección en la portada del repositorio y volver a subir su imagen para compartir.
+- [ ] Enviar el mapa del sitio en Google Search Console (el dominio ya tiene su registro de verificación) y dar de alta el dominio en Bing Webmaster Tools.
+- [x] Cambiar la dirección en la portada del repositorio.
+- [ ] Confirmar que se volvió a subir su imagen para compartir.
 - [x] Cambiar el nombre del sitio de “Presupuesto Tijuana” a “Tijuana en Cifras”.
 
 ## 2. Confianza
@@ -20,7 +21,7 @@ Seleccionamos lo más útil de la auditoría del 27 de diciembre de 2026 y lo or
 - [x] **Quiénes somos.** Página en `/quienes-somos`, con el texto de la auditoría y la misma voz en la portada, el pie y Privacidad. El foro público es GitHub Issues.
 - [x] **Fecha y fuente junto a la cifra principal de cada sección.** Cada una se vio en la página citada del PDF el 28 de diciembre de 2026.
 - [x] Hacer lo mismo con los seis datos de la portada. Se vieron en sus PDF el 28 de diciembre de 2026.
-- [x] **Historial de correcciones.** Página en `/correcciones`. Agregar ahí cada corrección futura.
+- [x] **Historial de correcciones.** Página en `/correcciones`. Agregar ahí cada corrección futura y la fecha de la última revisión.
 - [ ] **Uso de inteligencia artificial.** Ya mencionamos a Claude y ChatGPT en “Cómo funciona”. Mantener al día para qué usamos cada uno y qué revisa el programa.
 
 ## 3. Lectura en el teléfono
@@ -35,18 +36,19 @@ Seleccionamos lo más útil de la auditoría del 27 de diciembre de 2026 y lo or
 - [x] Títulos con ciudad y año.
 - [x] Enlaces internos sin `.html`. El servidor local ahora es `python3 scripts/servidor.py`.
 - [x] **Ficha de Bomberos, como prueba.** Una página propia en `/dependencias/bomberos/`. Explica por qué el programa suma $490.1 millones y la Dirección de Bomberos $6.6 millones, y que no se deben sumar.
-- [ ] Si la ficha funciona, hacer otras cuatro: presupuesto 2026, combustible, obras y personal. Agregar más solo si cada una responde una pregunta distinta.
+- [x] **Otras cuatro fichas**, en `/temas/`: presupuesto 2026, combustible, obra pública y personal por dependencia. Cada una responde una pregunta que las secciones no contestan. Agregar más solo si cumplen lo mismo.
+- [ ] Revisar en Search Console si las cinco fichas reciben visitas antes de hacer otras.
 - [x] Botones para copiar el enlace y compartir por WhatsApp, y una imagen propia para cada sección con año, fuente y dirección.
 - [x] Completar los datos estructurados: un conjunto por cada descarga, el glosario y las rutas.
 
 ## 5. Datos por comprobar
 
-- [ ] Segundo cotejo por dependencia de 2021, 2023 y 2024, con los listados por unidad de la Cuenta Pública.
+- [x] Segundo cotejo por dependencia de 2021, 2023 y 2024, con los listados por unidad de la Cuenta Pública. Las 60 filas de dependencias y fondos coinciden al centavo (28 de diciembre de 2026).
 - [ ] Segundo cotejo del gasto 2025 por capítulo, cuando se corrija el enlace del reporte de Disciplina Financiera.
 
 ## Lo que dejamos para después
 
-- **Decenas de fichas.** Primero veremos si las cinco iniciales sirven.
+- **Decenas de fichas.** Primero veremos si las cinco publicadas sirven.
 - **Optimizar la tipografía y la caché.** El sitio ya es ligero; conviene medir antes.
 - **Dominio .mx.** No lo necesitamos por ahora.
 

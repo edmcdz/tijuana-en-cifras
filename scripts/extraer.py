@@ -221,6 +221,11 @@ suma20 = {}
 for x in csv.DictReader(open(R/'fuentes/2020_dependencias_detalle.csv')):
     suma20[x['ramo']] = [a + b for a, b in zip(suma20.get(x['ramo'], [0] * 6), fila_ok(x, '2020 ' + x['nombre']))]
 exige(all(suma20[r] == v for r, v in real_dep[2020].items()) and len(suma20) == len(real_dep[2020]), 'detalle de dependencias 2020')
+# 2021, 2023 y 2024, segundo documento oficial: el listado por unidad (escaneado, leído por un programa de reconocimiento de texto) debe sumar las seis columnas de cada dependencia
+suma_uni = {}
+for x in csv.DictReader(open(R/'fuentes/cotejo_unidades_2021_2023_2024.csv', encoding='utf-8')):
+    k = (int(x['anio']), x['ramo']); suma_uni[k] = [a + b for a, b in zip(suma_uni.get(k, [0] * 6), fila_ok(x, f"{x['anio']}, página {x['pagina']}, renglón {x['renglon']}"))]
+for a in (2021, 2023, 2024): exige({r: v for (b, r), v in suma_uni.items() if b == a} == {**real_dep[a], 'T': real_anual[a]['T']}, f'listado por unidad {a}')
 # 2025, segundo documento: el listado por unidad debe sumar lo aprobado y lo gastado de cada dependencia
 real_uni = [(x['ramo'], x['unidad'], D(x['aprobado']), D(x['devengado'])) for x in tabla_csv('gasto-real-2025-por-unidad.csv')]
 for r, v in real_dep[2025].items():
@@ -441,6 +446,74 @@ pagina('dependencias/bomberos/index', titular=f'Los Bomberos de Tijuana tienen {
  real=comparada([('Todo Bomberos', '', ab, gb)] + sorted(((e(n), '', a, g) for n, a, g in real_b), key=lambda t: -t[3]), 'Aprobado', 'Gastado'),
  cobros=f'Para 2026, la Ley de Ingresos espera recibir {mill(cobro)} por derechos que se pagan a la Dirección de Bomberos. Es dinero que entra al municipio. Los documentos que revisamos no dicen que se destine a Bomberos, así que no lo sumes a su presupuesto.')
 
+# Fichas por tema: cada una responde una pregunta que las secciones no contestan
+def suma_por(clave, l):
+    o = {}
+    for x in l: o[clave(x)] = o.get(clave(x), D(0)) + x[4]
+    return sorted(o.items(), key=lambda t: -t[1])
+nom_ramo = lambda r: e(ramos[r]['n']); fichas = lambda *l: ''.join(f'<li><b class="num">{a}</b><span>{b}</span></li>' for a, b in l)
+renglones = lambda l, base: ''.join(f'<li><span class="fila">{fila(a, v, base, l[0][1])}</span></li>' for a, v in l)
+ligas = lambda l, base: ''.join(f'<li><a class="fila" href="/explorar#{h}">{fila(a, v, base, l[0][2])}<span class="ir" aria-hidden="true">›</span></a></li>' for h, a, v in l)
+def primeras(l, k, base, que): return '<ul class="filas">' + ligas(l[:k], base) + '</ul>' + ver(f'Ver {que}', '<ul class="filas">' + ''.join(f'<li><a class="fila" href="/explorar#{h}">{fila(a, v, base, l[0][2])}<span class="ir" aria-hidden="true">›</span></a></li>' for h, a, v in l[k:]) + '</ul>')
+gasto_dep = [(f'quien-{r}', ramos[r]['n'], v) for r, v in suma_por(lambda x: x[0]['id'], todo)]
+ADMVA = EGR + '2026/LDPEGP/PPE_ClasificacionAdministrativa.pdf'; OBJETO = EGR + '2026/LDPEGP/PPE_PorObjetodelGasto_CapituloyConcepto.pdf'; PARTIDAS = EGR + '2026/LDPEGP/PPE_PorPartidasGlobales.pdf'; ANUAL = EGR + '2026/XIII/ProgramaAnualdeObraPublica_2026.pdf'
+ACTA32 = WEB + 'dependencias/cabildo/documentos/ACTA_32_XXV_13%20de%20Noviembre%20de%202025.pdf'
+
+# Presupuesto 2026: de cuánto es, quién lo aprobó y con qué otras cifras se confunde
+pagina('temas/presupuesto-2026/index', titular=f'El presupuesto de Tijuana para 2026 es de {mill(gran)}', prueba=prueba(('el Acta 32 de Cabildo', ACTA32, '31')),
+ datos=fichas((f'${float(gran) / HABITANTES:,.0f}', 'por habitante en todo el año'), (f'${float(gran) / 365 / M:,.1f}', 'millones de pesos por día, en promedio'), (f'+{sube25:.1f}%', 'frente al proyecto de 2025')),
+ parecidas=''.join(f'<li><span>{t}<small>{d}</small></span><span class="num">{mill(v)}</span></li>' for t, d, v in (
+  ('Presupuesto de egresos 2026', 'Lo que se planea gastar. Es la cifra de esta página.', gran), ('Ley de Ingresos 2026', f'Lo que se espera recibir. Es {mill(total_ing - int(gran))} más que lo planeado para gastar, y los documentos que revisamos no explican la diferencia.', total_ing),
+  ('Presupuesto de egresos 2025', 'Lo que se aprobó para el año anterior.', T25[0]), ('Gasto real de 2025', 'Lo que se gastó al cierre de ese año, según la Cuenta Pública.', T25[3]), ('Iniciativa de Ley de Ingresos 2027', 'Lo que se espera recibir el año siguiente. No es el presupuesto de egresos 2027.', CITAS['ingresos27']))),
+ t_quien=f'Tres dependencias tienen {sum(v for _, _, v in gasto_dep[:3]) / gran * 100:.0f} de cada 100 pesos', quien=primeras(gasto_dep, 6, gran, f'las otras {len(gasto_dep) - 6}'))
+
+# Combustible: partida 26101
+gas = [x for x in todo if x[2] == '26101']; tg = sum(x[4] for x in gas); tg25 = g25['26101'][1]; exige(tg == g26['26101'][1] and tg > tg25, 'combustible')
+gas_dep = [(f'quien-{r}', ramos[r]['n'], v) for r, v in suma_por(lambda x: x[0]['id'], gas)]
+gas_uni = suma_por(lambda x: (x[0]['id'], x[1]['id']), gas); r26 = next(v for q, _, v in real_concepto if q == '26'); c26 = sum(x[4] for x in todo if x[2][:2] == '26')
+exige(r26[3] > r26[0] and r26[3] > c26, 'combustibles y lubricantes 2025'); seg_gas = sum(x[4] for x in gas if x[0]['id'] in ('05', '32')); patio = gas_uni[0]
+exige(ramos[patio[0][0]]['u'][patio[0][1]]['o'].endswith('DIRECCIÓN DE SERVICIOS PÚBLICOS'), 'unidad con más combustible')
+pagina('temas/combustible/index', titular=f'Para combustible hay {mill(tg)} en 2026', prueba=prueba(('el presupuesto por partida', PARTIDAS, '2')),
+ datos=fichas((f'${float(tg) / HABITANTES:,.0f}', 'por habitante en 2026'), (f'${tg / gran * 100:.1f}', 'de cada 100 pesos del presupuesto municipal'), (f'+{(tg / tg25 - 1) * 100:.1f}%', f'frente al proyecto de 2025, que tenía {mill(tg25)}')),
+ t_quien=f'{(gas_dep[0][2] + seg_gas) / tg * 100:.0f} de cada 100 pesos son para servicios urbanos y seguridad',
+ r_quien=f'La {e(gas_dep[0][1])} tiene {mill(gas_dep[0][2])}. Casi todo, {mill(patio[1])}, está en la oficina administrativa de Servicios Públicos. Seguridad tiene {mill(seg_gas)}: una parte en su secretaría, que incluye a <a href="/dependencias/bomberos/">Bomberos</a>, y otra en el fondo federal FORTAMUN.',
+ quien=primeras(gas_dep, 6, tg, f'las otras {len(gas_dep) - 6}'),
+ t_real=f'En 2025, en combustible y lubricantes se gastaron {mill(r26[3] - r26[0])} más de lo aprobado', r_real=f'La Cuenta Pública no separa el combustible: lo suma con lubricantes y aditivos. Se aprobaron {mill(r26[0])} y se gastaron {mill(r26[3])}. Para 2026, esa misma suma es de {mill(c26)}, {mill(r26[3] - c26)} menos de lo que se gastó en 2025.',
+ real=comparada([('Combustibles, lubricantes y aditivos, 2025', '', r26[0], r26[3])], 'Aprobado', 'Gastado'),
+ parecidas=''.join(f'<li><span>{t}<small>{d}</small></span><span class="num">{mill(v)}</span></li>' for t, d, v in (('Combustibles', 'La partida 26101. Es la cifra de esta página.', tg), ('Combustibles, lubricantes y aditivos', 'Suma el combustible con aceites, grasas y anticongelantes.', c26), ('Materiales y suministros', 'Todo el capítulo 2000: también papelería, uniformes, asfalto y refacciones.', montos[3]))))
+exige(CIEN[3][0] == '2', 'capítulo de materiales')
+
+# Obra pública: cuánto del capítulo 6000 explica la lista de obras
+obra6 = [x for x in todo if x[2][0] == '6']; t6 = sum(x[4] for x in obra6); lista6 = sum(D(o['monto']) for o in obras if o['partida'][0] == '6'); fism = sum(x[4] for x in obra6 if x[0]['id'] == '33'); dele = sum(x[4] for x in obra6 if x[0]['id'] == '12')
+resto6 = t6 - lista6 - fism - dele; estudios3 = suma_obra(obras) - lista6; exige(resto6 > 0 and {x[0]['id'] for x in obra6} == {'06', '12', '33'}, 'obra pública')
+en_lista = {(o['unidad'], o['partida']) for o in obras}; fuera6 = suma_por(lambda x: x[1]['id'], [x for x in obra6 if x[0]['id'] == '06' and (x[1]['id'], x[2]) not in en_lista]); exige(sum(v for _, v in fuera6) == resto6, 'obra sin lista')
+por_del = {}
+for o in obras: por_del.setdefault(lugar(o), []).append(o)
+por_del = sorted(por_del.items(), key=lambda t: -suma_obra(t[1])); sin_del = suma_obra(dict(por_del)['Sin delegación indicada']); c6 = r25['6']
+pagina('temas/obra-publica/index', titular=f'De {mill(t6)} para obra pública, la lista de obras explica {mill(lista6)}', prueba=prueba(('el presupuesto por tipo de gasto', OBJETO, '1'), ('el programa anual de obra', ANUAL, '2, 4, 5, 6 y 7'), que='estas cifras', ver='comprobarlas'),
+ datos=fichas((f'${float(t6) / HABITANTES:,.0f}', 'por habitante en 2026'), (f'${t6 / gran * 100:.1f}', 'de cada 100 pesos del presupuesto municipal'), (f'${lista6 / t6 * 100:.0f}', 'de cada 100 pesos de obra pública están en la lista')),
+ partes=renglones(sorted((('En la lista de obras', lista6), ('Fondo federal FISM, sin lista', fism), ('Otras oficinas de Desarrollo Territorial, sin lista', resto6), ('Delegaciones, sin lista', dele)), key=lambda t: -t[1]), t6),
+ r_partes=f'El presupuesto da el total de cada oficina, pero solo algunas presentan una lista de obras. De los {mill(resto6)} de otras oficinas, {mill(fuera6[0][1])} son del departamento que rehabilita y da mantenimiento a las vialidades. Que no haya lista no significa que no se harán obras: significa que estos documentos no dicen cuáles.',
+ r_estudios=f'La lista completa suma {mill(suma_obra(obras))} porque incluye {mill(estudios3)} de estudios que el presupuesto cuenta como servicios, no como obra.',
+ t_del=f'{mill(sin_del)} de la lista no dicen en qué delegación se usarán', delegaciones=''.join(f'<li><span>{e(n)}<small>{len(l)} {"obra o estudio" if len(l) == 1 else "obras o estudios"}</small>{barra(suma_obra(l), suma_obra(por_del[0][1]))}</span><span class="num">{mdp(suma_obra(l))}</span></li>' for n, l in por_del),
+ t_real=f'En 2025 se gastaron {mill(c6[3])}: {mill(abs(c6[3] - c6[0]))} {"más" if c6[3] > c6[0] else "menos"} de lo aprobado', real=comparada([('Obra pública, 2025', '', c6[0], c6[3])], 'Aprobado', 'Gastado'))
+
+# Personal por dependencia: el comparativo de plazas trae una oficina por renglón y el ramo que le toca en 2026
+plazas_dep = {}
+for l in leer('2026_XII_ComparativodePlazas_2025-2026.txt'):
+    if 'TOTALES' in l or not (m := re.search(r'([\d,]+|-) +([\d,]+|-) +(- *\d+|\d+|-)\s*$', l)): continue
+    a, b, x = (0 if t == '-' else int(re.sub(r'[ ,]', '', t)) for t in m.groups()); exige(b - a == x, 'plazas: ' + l[:80])
+    r = re.match(r' *(\d\d)(?: +(\d\d))? ', l); r = r[2] or r[1]; plazas_dep[r] = plazas_dep.get(r, 0) + b
+exige(sum(plazas_dep.values()) == plazas[-1][2] and set(plazas_dep) <= set(ramos), 'plazas por dependencia')
+pd = sorted(plazas_dep.items(), key=lambda t: -t[1]); N = plazas[-1][2]; per = [x for x in todo if x[2][0] == '1']; tp1 = sum(x[4] for x in per); per_dep = [(f'quien-{r}', ramos[r]['n'], v) for r, v in suma_por(lambda x: x[0]['id'], per)]
+fila_p = lambda r, v: f'<li><span class="fila"><span>{nom_ramo(r)}</span><span class="pista" aria-hidden="true"><i style="width:{v / pd[0][1] * 100:.1f}%"></i></span><span class="num">{v:,} plazas</span><span class="num pct">{f"{v / N * 100:.1f}%" if v / N >= .0005 else "&lt;0.1%"}</span></span></li>'
+seg_per = sum(x[4] for x in per if x[0]['id'] in ('05', '32')); ss = {c: sum(x[4] for x in per if x[2] == c) for c in ('14101', '14102')}; exige(pd[0][0] == '05' and per_dep[0][0] == 'quien-24' and {(x[0]['id'], x[1]['id']) for x in per if x[2] in ss} == {('24', '030')}, 'servicio médico y pensiones en Oficialía Mayor')
+pagina('temas/personal-por-dependencia/index', titular=f'Seguridad tiene {pd[0][1]:,} de las {N:,} plazas del municipio', prueba=prueba(('el comparativo de plazas', PLAZAS, '1'), que='estas cifras', ver='comprobarlas'),
+ datos=fichas((f'{pd[0][1] / N * 100:.0f}', 'de cada 100 plazas están en Seguridad'), (f'{plazas[5][2]:,}', 'plazas son de policía'), (f'{N / HABITANTES * 1000:.1f}', 'plazas municipales por cada 1,000 habitantes')),
+ plazas='<ul class="filas">' + ''.join(fila_p(*x) for x in pd[:6]) + '</ul>' + ver(f'Ver las otras {len(pd) - 6}', '<ul class="filas">' + ''.join(fila_p(*x) for x in pd[6:]) + '</ul>'),
+ t_pago=f'Seguridad suma {mill(seg_per)} de los {mill(tp1)} para personal', r_pago=f'En la lista aparece en dos renglones: la Secretaría de Seguridad y el fondo federal FORTAMUN. La Secretaría de Finanzas sale primero porque ahí está Oficialía Mayor, que concentra las aportaciones para servicio médico, {mill(ss["14101"])}, y para el fondo de pensiones, {mill(ss["14102"])}. Ninguna otra oficina tiene dinero en esas dos partidas.',
+ pago=primeras(per_dep, 6, tp1, f'las otras {len(per_dep) - 6}'))
+
 # Cifras redactadas a mano en las páginas: si los datos cambian y el texto no, se detiene
 suma = lambda f: sum(x[4] for x in todo if f(x))
 seg = suma(lambda x: x[0]['id'] in ('05', '32')); mayor_partida = max({x[2] for x in todo}, key=lambda c: g26[c][1])
@@ -455,7 +528,7 @@ a_mano = {
  'personal': [mill(suma(lambda x: x[2] == '47101')), f'{plazas[-1][2]:,} plazas para 2026, {plazas[-1][2] - plazas[-1][1]} más que en 2025', mill(montos[0]), f'{pesos[0]} de cada 100'],
  'gasto-real': [mill(CITAS['por_pagar']), mill(CITAS['proveedores']), mill(CITAS['guia25']), mill(real_dep[2025]['32'][3]), mill(next(u[3] for u in real_uni if 'para seguridad pública' in u[1])), mill(real_dep[2025]['05'][3]), mill(real_dep[2024]['03'][3]), mill(T25[3] - T25[4]), mill(real_anual[2024]['9'][3]), mill(real_anual[2024]['T'][3] - real_anual[2024]['9'][3])],
  'ingresos': [mill(monto_ing['82']), mill(suma(lambda x: x[0]['id'] in ('32', '33'))), mill(monto_ing['7'])],
- 'como-funciona': [mill(CITAS['guia25']), mill(T25[3] - CITAS['guia25']), mill(T25[3]), f'{n:,} renglones', f'{plazas[-1][2]:,} plazas'], 'datos': [f'{n:,} renglones']}
+ 'como-funciona': [f"{sum(1 for _ in open(R/'fuentes/cotejo_unidades_2021_2023_2024.csv')) - 4:,} renglones", mill(CITAS['guia25']), mill(T25[3] - CITAS['guia25']), mill(T25[3]), f'{n:,} renglones', f'{plazas[-1][2]:,} plazas'], 'datos': [f'{n:,} renglones']}
 for p, textos in a_mano.items():
     # Las marcas generadas se quitan: solo interesa lo que alguien escribió
     s = re.sub(r'<!--([\w-]+)-->.*?<!--/\1-->', '', (R/'public'/(p + '.html')).read_text(encoding='utf-8'), flags=re.S)
