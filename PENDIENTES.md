@@ -5,8 +5,10 @@ Seleccionamos lo más útil de la auditoría del 27 de diciembre de 2026 y lo or
 ## 1. Mudanza a tijuanaencifras.org
 
 - [x] Cambiar la dirección en las páginas, el mapa del sitio, `robots.txt`, los metadatos y las imágenes para compartir.
-- [ ] Registrar el dominio, si aún no es nuestro, y vincularlo en Cloudflare Pages.
-- [ ] Probar la portada, `/datos` y `/explorar` en el dominio nuevo. Después, publicar este cambio en `main`.
+- [x] Registrar el dominio y vincularlo en Cloudflare Pages.
+- [x] Probar las 12 páginas y las 12 descargas en el dominio nuevo (28 de diciembre de 2026).
+- [ ] Publicar en `main` el cambio de dirección.
+- [ ] Crear `www.tijuanaencifras.org`, que todavía no existe en el DNS.
 - [ ] Redirigir `www` y `presupuesto-tijuana.pages.dev` con un 301 que conserve la ruta y los parámetros. Probar un enlace antiguo, como `/explorar#buscar=bomberos`.
 - [ ] Dar de alta el dominio en Google Search Console y Bing Webmaster Tools, y enviar el mapa del sitio.
 - [ ] Cambiar la dirección en la portada del repositorio y volver a subir su imagen para compartir.
