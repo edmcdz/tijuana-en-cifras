@@ -16,6 +16,8 @@ Abre un issue con el dato que ves, el correcto y el documento oficial con su pá
 4. Revisa el sitio con `python3 scripts/servidor.py`, también en ancho de teléfono, con el teclado y en modo oscuro.
 5. Envía el pull request con el enlace a la fuente.
 
+Al enviarlo, GitHub ejecuta los dos scripts y muestra si las cifras cuadran. Si sale una cruz roja, abre *Details* para ver qué falló.
+
 ## Agregar un año
 
 Descarga los PDF de la Tesorería, conviértelos con `pdftotext -layout documento.pdf` y guarda el texto en `fuentes/` con el año al inicio. Después adapta los nombres y las reglas en `scripts/extraer.py`: el formato cambia un poco cada año.

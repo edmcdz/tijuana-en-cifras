@@ -1,0 +1,38 @@
+name: Verifica las cifras
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  cifras:
+    name: Las cifras cuadran
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Descarga el proyecto
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Compara las cifras con los documentos oficiales
+        run: python3 scripts/extraer.py
+
+      - name: Rehace el menú, el pie y los metadatos
+        run: python3 scripts/plantilla.py
+
+      # Los scripts reescriben los archivos generados. Si algo cambia aquí,
+      # se editó a mano o faltó ejecutarlos antes de enviar.
+      - name: Comprueba que los archivos generados estén al día
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "::error::Hay archivos que no coinciden con lo que generan los scripts. Ejecuta python3 scripts/extraer.py y python3 scripts/plantilla.py, y envía el resultado."
+            git status --short
+            git --no-pager diff
+            exit 1
+          fi
+          echo "Todo coincide."
