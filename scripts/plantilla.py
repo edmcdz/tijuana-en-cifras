@@ -13,7 +13,7 @@ OFICIAL = 'https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/
 
 ACTUALIZADO = '2026-12-28'  # fecha del mapa del sitio: súbela cuando cambie el contenido
 # La misma descripción en todo el sitio
-QUIENES = 'Es un proyecto ciudadano e independiente. Lo inició y lo mantiene una persona por su cuenta, sin fines de lucro, y está abierto a quien quiera participar.'
+QUIENES = 'Somos una iniciativa ciudadana independiente, sin fines de lucro y abierta a todas las personas que quieran participar.'
 
 # archivo: (título, descripción)
 PAGINAS = {
@@ -28,7 +28,7 @@ PAGINAS = {
  'datos': ('Datos abiertos del presupuesto de Tijuana, de 2020 a 2026 | Tijuana en Cifras', 'Datos abiertos del presupuesto de Tijuana en CSV y JSON, con la explicación de cada archivo y columna.'),
  'como-funciona': ('Cómo funciona y fuentes | Tijuana en Cifras', 'De dónde salen las cifras del presupuesto de Tijuana, cómo se verifican contra los PDF oficiales y qué límites tienen.'),
  'glosario': ('Glosario del presupuesto municipal de Tijuana | Tijuana en Cifras', 'Qué significan partida, ramo, unidad ejecutora, FORTAMUN y otras palabras del presupuesto, en lenguaje sencillo.'),
- 'quienes-somos': ('Quiénes somos | Tijuana en Cifras', 'Quién hace Tijuana en Cifras, cómo trabajamos y cómo puedes participar. Es un proyecto ciudadano, independiente y sin fines de lucro.'),
+ 'quienes-somos': ('Quiénes somos | Tijuana en Cifras', 'Somos una iniciativa ciudadana independiente que explica el presupuesto de Tijuana con documentos públicos. Conoce cómo trabajamos y cómo participar.'),
  'correcciones': ('Historial de correcciones | Tijuana en Cifras', 'Qué hemos corregido en Tijuana en Cifras: el dato anterior, el nuevo y el documento oficial que lo sustenta.'),
  'aportar': ('Cómo aportar | Tijuana en Cifras', 'Reporta un error, propón una idea o envía un cambio. Tijuana en Cifras está abierto a cualquier persona.'),
  '404': ('Página no encontrada | Tijuana en Cifras', 'Esta página no existe.'),
@@ -116,11 +116,11 @@ def comparte(p):
 def pie(p):
     return comparte(p) + f'''
 <footer class="banda pie"><div>
-<div><h2>Un sitio ciudadano e independiente</h2>
-<p>{QUIENES} No pertenece al Ayuntamiento ni a ningún partido. Las cifras salen de los documentos de la Tesorería Municipal; si algo no coincide, manda el documento oficial.</p></div>
+<div><h2>Tijuana en Cifras · Proyecto ciudadano independiente</h2>
+<p>{QUIENES} No pertenecemos al Ayuntamiento ni a ningún partido político. Las cifras salen de los documentos de la Tesorería Municipal; si algo no coincide, manda el documento oficial.</p></div>
 <nav aria-label="Datos del presupuesto"><h3>Consulta</h3>{''.join(liga(k, t, p) for k, t in MENU[:7])}</nav>
 <nav aria-label="Sobre el sitio"><h3>El proyecto</h3>{''.join(liga(k, t, p) for k, t in [('quienes-somos', 'Quiénes somos'), *MENU[7:], ('correcciones', 'Correcciones'), ('glosario', 'Glosario'), ('privacidad', 'Privacidad y cookies')])}</nav>
-<nav aria-label="Enlaces externos"><h3>Verifica</h3><a href="{OFICIAL}">Documentos oficiales</a><a href="{REPO}">Código en GitHub</a><a href="{REPO}/issues/new/choose">Reportar un error</a></nav>
+<nav aria-label="Enlaces externos"><h3>Verifica</h3><a href="{OFICIAL}">Documentos oficiales</a><a href="{REPO}/issues">Foro en GitHub</a><a href="{REPO}">Código en GitHub</a><a href="{REPO}/issues/new/choose">Reportar un error</a></nav>
 </div></footer>
 '''
 
