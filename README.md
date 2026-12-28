@@ -70,7 +70,7 @@ Salvo los marcados, los archivos los genera `scripts/extraer.py`. No los edites 
 python3 scripts/extraer.py
 ```
 
-Para 2026 compara al centavo cada unidad, dependencia, partida, programa y función, además del total. Las obras se comparan con el presupuesto de su unidad; los contratos, con el monto, proveedor y vigencia del PDF; el total y las plazas, con el Acta 32 de Cabildo. El gasto real debe cuadrar por fila y por columna, y lo aprobado, coincidir con el proyecto de cada año; de 2020 a 2024 se coteja además con el reporte de Disciplina Financiera (`fuentes/cotejo_DisciplinaFinanciera_2020-2024.csv`, transcrito); por dependencia debe sumar el total del año y, en 2025, coincidir con la suma de sus unidades; en 2020 y 2022, con un segundo documento (`fuentes/cotejo_dependencias_2020_2022.csv`); los ingresos de 2026 se buscan en el texto de la ley. Las cifras sueltas de actas y otros documentos se buscan en el texto de su página (`CITAS`). También revisa las cifras principales escritas a mano en las páginas (`a_mano`, al final del script). Si algo no cuadra, se detiene. También escribe las cifras en el HTML, entre marcas como `<!--obras-->`: no las edites a mano. En años anteriores tolera centavos de redondeo que ya vienen en los originales.
+Para 2026 compara al centavo cada unidad, dependencia, partida, programa y función, además del total. Las obras se comparan con el presupuesto de su unidad; los contratos, con el monto, proveedor y vigencia del PDF; el total y las plazas, con el Acta 32 de Cabildo. El gasto real debe cuadrar por fila y por columna, y lo aprobado, coincidir con el proyecto de cada año; de 2020 a 2024 se coteja además con el reporte de Disciplina Financiera (`fuentes/cotejo_DisciplinaFinanciera_2020-2024.csv`, transcrito); por dependencia debe sumar el total del año y, en 2025, coincidir con la suma de sus unidades; en 2020 y 2022, con un segundo documento (`fuentes/cotejo_dependencias_2020_2022.csv`), y en 2021, 2023 y 2024, con el listado por unidad (`fuentes/cotejo_unidades_2021_2023_2024.csv`, 1,375 renglones leídos con reconocimiento de texto; los nombres conservan los errores de esa lectura); los ingresos de 2026 se buscan en el texto de la ley. Las cifras sueltas de actas y otros documentos se buscan en el texto de su página (`CITAS`). También revisa las cifras principales escritas a mano en las páginas (`a_mano`, al final del script). Si algo no cuadra, se detiene. También escribe las cifras en el HTML, entre marcas como `<!--obras-->`: no las edites a mano. En años anteriores tolera centavos de redondeo que ya vienen en los originales.
 
 ## Fuentes
 
@@ -99,6 +99,7 @@ public/                  Lo que se publica
   como-funciona.html     Método, límites y fuentes
   glosario.html          Palabras del presupuesto
   dependencias/bomberos/ Ficha de Bomberos
+  temas/                 Fichas: presupuesto 2026, combustible, obra pública y personal por dependencia
   quienes-somos.html     Quién hace el sitio
   correcciones.html      Lo que publicamos mal y cómo se corrigió, editable a mano
   aportar.html           Cómo participar
@@ -134,10 +135,6 @@ El sitio se publica con Cloudflare Pages desde la rama `main`, sin compilación.
 ## Aportar
 
 Correcciones, mejoras de texto, diseño y nuevos años son bienvenidos. Lee [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Pendientes
-
-La lista de cambios por hacer está en [PENDIENTES.md](PENDIENTES.md).
 
 ## Licencia
 
