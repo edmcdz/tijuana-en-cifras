@@ -64,7 +64,7 @@ Salvo los marcados, los archivos los genera `scripts/extraer.py`. No los edites 
 
 ## Cómo se verifican las cifras
 
-`scripts/extraer.py` usa solo la biblioteca estándar de Python y lee los textos de `fuentes/`, obtenidos de los PDF con `pdftotext -layout`.
+`scripts/extraer.py` usa solo la biblioteca estándar de Python y lee los textos de `fuentes/`, obtenidos de los PDF con `pdftotext -layout`. Si el PDF es una imagen escaneada y no trae texto, Claude lee las páginas y transcribe las cifras; después el script comprueba las sumas. La excepción son los listados por unidad de 2021, 2023 y 2024: los leyó un programa de reconocimiento de texto y Claude revisó en la imagen lo que ese programa no pudo leer.
 
 ```bash
 python3 scripts/extraer.py
