@@ -19,7 +19,7 @@ Seleccionamos lo más útil de la auditoría del 27 de diciembre de 2026 y lo or
 - [ ] **Presupuesto 2027.** Al 28 de diciembre de 2026 la Tesorería no publica documentos de 2027 y la última acta de Cabildo es la 54. Falta revisar los comunicados: su servidor (`apps.tijuana.gob.mx`) no respondió. Revisar los comunicados del Ayuntamiento que cita la auditoría y actualizar el aviso de la portada si ya hubo aprobación. No mezclar ingresos con egresos. Publicar el desglose solo cuando tengamos el documento oficial y sus anexos, y las sumas cuadren.
 - [x] **Quiénes somos.** Página en `/quienes-somos`, con el texto de la auditoría y la misma voz en la portada, el pie y Privacidad. El foro público es GitHub Issues.
 - [x] **Fecha y fuente junto a la cifra principal de cada sección.** Cada una se vio en la página citada del PDF el 28 de diciembre de 2026.
-- [ ] Hacer lo mismo con los seis datos de la portada.
+- [x] Hacer lo mismo con los seis datos de la portada. Se vieron en sus PDF el 28 de diciembre de 2026.
 - [x] **Historial de correcciones.** Página en `/correcciones`. Agregar ahí cada corrección futura.
 - [ ] **Uso de inteligencia artificial.** Ya mencionamos a Claude y ChatGPT en “Cómo funciona”. Mantener al día para qué usamos cada uno y qué revisa el programa.
 
