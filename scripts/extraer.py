@@ -332,6 +332,7 @@ for p, h in {
  'personal': prueba(('el comparativo de plazas', PLAZAS, '1'), que='estas cifras', ver='comprobarlas')}.items(): pagina(p, prueba=h)
 from plantilla import QUIENES
 for p in ('quienes-somos', 'privacidad'): pagina(p, quienes=QUIENES)
+pagina('index', revisado=f'<p class="prueba">Revisamos estas cifras el {REVISADO}. Cada una dice en qué documento y página puedes comprobarla.</p>')
 
 # Explorador: dependencias, por si no hay JavaScript
 def fila(n, v, base, mayor, sub=''): return f'<span>{e(n)}{sub}</span><span class="pista" aria-hidden="true"><i style="width:{v / mayor * 100:.1f}%"></i></span><span class="num">{mdp(v)}</span><span class="num pct">{f"{v / base * 100:.1f}%" if v / base >= .0005 else "&lt;0.1%"}</span>'
