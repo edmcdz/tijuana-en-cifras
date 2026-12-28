@@ -1,8 +1,8 @@
 // Los enlaces antiguos apuntaban a secciones de una sola página: se envían a su página nueva.
 {
-const h = location.hash.slice(1), A = {explorar: 'explorar.html', cambios: 'cambios.html', 'obras-y-contratos': 'obras.html', glosario: 'glosario.html'};
+const h = location.hash.slice(1), A = {explorar: '/explorar', cambios: '/cambios', 'obras-y-contratos': '/obras', glosario: '/glosario'};
 if (Object.hasOwn(A, h)) location.replace(A[h]);
-else if (/^(quien|enque|para)(-|$)/.test(h)) location.replace('explorar.html#' + h);
+else if (/^(quien|enque|para)(-|$)/.test(h)) location.replace('/explorar#' + h);
 }
 
 // Las monedas muestran los pesos del renglón abierto; si todos están cerrados, las cien.
@@ -19,4 +19,4 @@ for (const f of filas) f.addEventListener('toggle', pinta);
 pinta();
 }
 // La palabra viaja después de "#": así no se envía a ningún servidor, como promete privacidad.html.
-document.getElementById('buscador').onsubmit = e => { e.preventDefault(); location.href = 'explorar.html#buscar=' + encodeURIComponent(document.getElementById('q').value.trim()); };
+document.getElementById('buscador').onsubmit = e => { e.preventDefault(); location.href = '/explorar#buscar=' + encodeURIComponent(document.getElementById('q').value.trim()); };

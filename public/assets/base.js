@@ -31,6 +31,11 @@ addEventListener('DOMContentLoaded', () => {
   boton.closest('.barra').addEventListener('focusout', e => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) abre(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('abierto')) { abre(false); boton.focus(); } });
 
+  // Compartir: el enlace lleva a lo que se ve en ese momento, también dentro del explorador.
+  const wa = $('wa'), copia = $('copia-enlace');
+  if (wa) wa.addEventListener('click', () => { wa.href = 'https://wa.me/?text=' + encodeURIComponent((location.hash.length > 1 ? document.title.split(' | ')[0] : wa.dataset.t) + ' ' + location.href); });
+  if (copia) { copia.hidden = !navigator.clipboard; copia.onclick = () => navigator.clipboard.writeText(location.href).then(() => 'Enlace copiado.', () => 'No se pudo copiar. Copia la dirección del navegador.').then(t => { $('copia-estado').textContent = t; }); }
+
   // El aviso no tapa lo que recibe el foco: se reserva su altura al desplazar la página.
   const mide = () => raiz.style.setProperty('--aviso', aviso.offsetHeight + 'px');
   mide(); addEventListener('resize', mide);

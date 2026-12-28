@@ -300,7 +300,7 @@ montos = [sum(x[4] for x in todo if x[2][0] in k) for k, _, _ in CIEN]
 pesos = [int(m * 100 / gran) for m in montos]
 for i in sorted(range(len(CIEN)), key=lambda i: pesos[i] - montos[i] * 100 / gran)[:100 - sum(pesos)]: pesos[i] += 1
 exige(sum(pesos) == 100, 'reparto de 100 pesos')
-cien = ''.join(f'<li><details name="cien" data-n="{n}" data-t="{t}"{" open" if i == 0 else ""}><summary><b class="num">${n}</b><span>{t}</span><span class="pista" aria-hidden="true"><i style="width:{n / pesos[0] * 100:.1f}%"></i></span><span class="num">${m / M:,.1f} millones</span></summary><p>{d}. <a href="explorar.html#enque{"-" + k if len(k) == 1 else ""}">Ver a dónde va</a></p></details></li>' for i, ((k, t, d), m, n) in enumerate(zip(CIEN, montos, pesos)))
+cien = ''.join(f'<li><details name="cien" data-n="{n}" data-t="{t}"{" open" if i == 0 else ""}><summary><b class="num">${n}</b><span>{t}</span><span class="pista" aria-hidden="true"><i style="width:{n / pesos[0] * 100:.1f}%"></i></span><span class="num">${m / M:,.1f} millones</span></summary><p>{d}. <a href="/explorar#enque{"-" + k if len(k) == 1 else ""}">Ver a dónde va</a></p></details></li>' for i, ((k, t, d), m, n) in enumerate(zip(CIEN, montos, pesos)))
 moneda = lambda i, on: f'<use href="#{"si" if on else "no"}" x="{i % 10 * 10}" y="{i // 10 * 10}"/>'
 monedas = (f'<svg viewBox="0 0 100 100" role="img" aria-label="Cien monedas de un peso: {pesos[0]} resaltadas, las que pagan al personal del municipio"><defs><g id="si"><circle cx="5" cy="5" r="4.3" fill="var(--oro)"/><circle cx="5" cy="5" r="2.9" fill="var(--bg)"/></g>'
  '<g id="no"><circle cx="5" cy="5" r="4" fill="none" stroke="var(--borde)" stroke-width=".5"/><circle cx="5" cy="5" r="2.7" fill="none" stroke="var(--borde)" stroke-width=".3"/></g></defs>'
@@ -315,8 +315,26 @@ pagina('index', cien=cien, monedas=monedas, columnas=columnas,
  contexto=f'<li><b class="num">${float(gran) / HABITANTES:,.0f}</b><span>por habitante</span></li><li><b class="num">+{sube25:.1f}%</b><span>frente al proyecto de 2025. Los precios subieron {inflacion:.1f}% durante {base_inpc}.</span></li>',
  alzas=f'<li><b class="num">+{nominal}</b><span>en pesos de cada año</span></li><li><b class="num">+{real}</b><span>descontando la inflación</span></li>')
 
+# Fecha, documento y página junto a la cifra principal de cada sección. Cambia REVISADO solo después de abrir cada PDF y ver la cifra en esa página.
+REVISADO = '28 de diciembre de 2026'
+WEB = 'https://www.tijuana.gob.mx/'; EGR = WEB + 'Dependencias/Tesoreria/PresupuestoEgresos/'; CP = WEB + 'dependencias/tesoreria/cp/'
+def prueba(*docs, que='esta cifra', ver='comprobarla'):  # (nombre, dirección, páginas)
+    l = [f'<a href="{u}#page={re.match(r"[0-9]+", g)[0]}">{n}</a>, página{"" if g.isdigit() else "s"} {g}' for n, u, g in docs]
+    return f'<p class="prueba">Revisamos {que} el {REVISADO}. Puedes {ver} en {" y ".join(l)}.</p>'
+UNIDAD = EGR + '2026/LDPEGP/PPE_PorUnidadEjecutorayPartida.pdf'; PLAZAS = EGR + '2026/XII/ComparativodePlazas_2025-2026.pdf'
+for p, h in {
+ 'index': prueba(('el Acta 32 de Cabildo', WEB + 'dependencias/cabildo/documentos/ACTA_32_XXV_13%20de%20Noviembre%20de%202025.pdf', '31')),
+ 'explorar': prueba(('el presupuesto por unidad y partida', UNIDAD, '330'), que='el total', ver='comprobarlo'),
+ 'cambios': prueba(('el presupuesto de 2020', EGR + '2020/ClasificacionObjetoGastoCapituloConcepto.pdf', '1'), ('el de 2026', EGR + '2026/LDPEGP/PPE_PorObjetodelGasto_CapituloyConcepto.pdf', '2'), que='los totales de 2020 y 2026', ver='comprobarlos'),
+ 'gasto-real': prueba(('la Cuenta Pública 2025', CP + '2025/I/II.InformacionPresupuestaria/B1-EAE_ClasificacionPorObjetodelGasto.pdf', '3'), que='estas cifras', ver='comprobarlas'),
+ 'ingresos': prueba(('la Ley de Ingresos 2026', CP + '2026/LI-TJBC_E-2026.pdf', '13')),
+ 'obras': prueba(('el programa anual de obra', EGR + '2026/XIII/ProgramaAnualdeObraPublica_2026.pdf', '2, 4, 5, 6 y 7'), que='la lista'),
+ 'personal': prueba(('el comparativo de plazas', PLAZAS, '1'), que='estas cifras', ver='comprobarlas')}.items(): pagina(p, prueba=h)
+from plantilla import QUIENES
+for p in ('quienes-somos', 'privacidad'): pagina(p, quienes=QUIENES)
+
 # Explorador: dependencias, por si no hay JavaScript
-def fila(n, v, base, mayor, sub=''): return f'<span>{e(n)}{sub}</span><span class="pista" aria-hidden="true"><i style="width:{v / mayor * 100:.1f}%"></i></span><span class="num">{mdp(v)}</span><span class="num pct">{v / base * 100:.1f}%</span>'
+def fila(n, v, base, mayor, sub=''): return f'<span>{e(n)}{sub}</span><span class="pista" aria-hidden="true"><i style="width:{v / mayor * 100:.1f}%"></i></span><span class="num">{mdp(v)}</span><span class="num pct">{f"{v / base * 100:.1f}%" if v / base >= .0005 else "&lt;0.1%"}</span>'
 por_ramo = sorted(((r['n'], sum(x[4] for x in todo if x[0] is r)) for r in ramos.values()), key=lambda t: -t[1])
 pagina('explorar', filas=''.join(f'<li><span class="fila">{fila(n, v, gran, por_ramo[0][1])}</span></li>' for n, v in por_ramo))
 
@@ -325,7 +343,7 @@ SERIES = ['1', '3', '4', '2', '6', '5', '9']
 celda = lambda v: f'<td class="num" data-v="{v:.0f}">{v / M:,.1f}</td>'
 historia = '<caption>Millones de pesos corrientes</caption><thead><tr>' + th('Año') + th('Total') + ''.join(th(CORTO[k]) for k in SERIES) + th(f'Total a precios de diciembre de {base_inpc}') + '</tr></thead><tbody>' + ''.join(f'<tr data-f="{factor[a]:.6f}"><th scope="row">{a}</th>{celda(h["t"])}' + ''.join(celda(h['c'].get(k, 0)) for k in SERIES) + celda(h['t'] * factor[a]) + '</tr>' for a, h in hist.items()) + '</tbody>'
 comp = sorted(((CORTO[k], '', hist[2025]['c'].get(k, 0), hist[2026]['c'].get(k, 0)) for k in CORTO), key=lambda t: -t[3]); alto = max(comp, key=lambda t: t[3] - t[2])
-def enlace(c, n): return f'<a href="explorar.html#enque-{c[0]}-{c[:2]}-{c}">{e(re.sub(r"\s+", " ", n))}</a>' if c in g26 and g26[c][1] else e(re.sub(r'\s+', ' ', n))
+def enlace(c, n): return f'<a href="/explorar#enque-{c[0]}-{c[:2]}-{c}">{e(re.sub(r"\s+", " ", n))}</a>' if c in g26 and g26[c][1] else e(re.sub(r'\s+', ' ', n))
 dif = sorted(((enlace(c, (g26.get(c) or g25[c])[0]), '', g25[c][1] if c in g25 else D(0), g26[c][1] if c in g26 else D(0)) for c in used), key=lambda t: t[2] - t[3])
 def extremos(filas, antes, ahora):  # las seis que más suben y las seis que más bajan, con la misma escala
     a, b = filas[:6], filas[:-7:-1]; tope = max(max(f[2], f[3]) for f in a + b)
@@ -355,7 +373,7 @@ for x in todo:
     if x[2][0] == '1': con[x[2][:2]] = con.get(x[2][:2], 0) + x[4]
 con = sorted(con.items(), key=lambda t: -t[1])
 pagina('personal', plazas='<thead><tr>' + th('Tipo de plaza') + th('2025') + th('2026') + th('Cambio') + f'</tr></thead><tbody>{filas_plazas}</tbody>',
- gasto=''.join(f'<li><a class="fila" href="explorar.html#enque-1-{k}">{fila(conceptos[k], v, montos[0], con[0][1])}<span class="ir" aria-hidden="true">›</span></a></li>' for k, v in con))
+ gasto=''.join(f'<li><a class="fila" href="/explorar#enque-1-{k}">{fila(conceptos[k], v, montos[0], con[0][1])}<span class="ir" aria-hidden="true">›</span></a></li>' for k, v in con))
 
 
 # Gasto real e ingresos
@@ -393,6 +411,34 @@ pagina('ingresos', titular=f'Para 2026 el municipio espera recibir {mill(total_i
  fuentes=''.join(f'<li><span>{e(t)}<small>{e(d)}</small>{barra(monto_ing[k], monto_ing[FUENTES[0][0]])}</span><span class="num">{mdp(monto_ing[k])}<small>{pct(monto_ing[k] / total_ing * 100)}</small></span></li>' for k, t, d in FUENTES),
  t_cobrado=f'En 2025 se recibieron {mill(abs(ing25["Total"][4] - ing25["Total"][0]))} {"menos" if ing25["Total"][4] < ing25["Total"][0] else "más"} de lo esperado',
  cobrado=comparada([(k, '', v[0], v[4]) for k, v in sorted(ing25.items(), key=lambda t: -t[1][4])], 'Esperado', 'Recibido'))
+
+# Ficha de Bomberos: el programa 31 reúne tres unidades; una de ellas se llama “Dirección de Bomberos”
+bom = [x for x in todo if x[3] == 31]; tb = sum(x[4] for x in bom); por_uni = {}
+for x in bom: por_uni.setdefault(x[1]['id'], [x[1], D(0)])[1] += x[4]
+exige(set(por_uni) == {'010', '011', '012'} and sum(x[4] for x in todo if x[1]['id'] in por_uni and x[0]['id'] == '05') == tb, 'unidades de Bomberos')
+direccion = por_uni['010'][1]; uni_b = sorted(por_uni.values(), key=lambda t: -t[1])
+def junta(k):
+    o = {}
+    for x in bom: o[k(x)] = o.get(k(x), D(0)) + x[4]
+    return sorted(o.items(), key=lambda t: -t[1])
+cap_b, par_b = junta(lambda x: x[2][0]), junta(lambda x: x[2])
+renglon = next(l for l in leer('2026_XII_ComparativodePlazas_2025-2026.txt') if 'DIRECCIÓN DE BOMBEROS' in l)
+pb25, pb26 = (int(x) for x in re.findall(r'\d+', renglon)[-3:-1]); exige(pb26 - pb25 == int(re.findall(r'\d+', renglon)[-1]), 'plazas de Bomberos')
+cobro = next(int(m[1].replace(',', '')) for l in ley if (m := re.search(r'4322 DIRECCIÓN DE BOMBEROS +([\d,]+)', l)))
+real_b = [(u[1], u[2], u[3]) for u in real_uni if 'Bomberos' in u[1]]; exige(len(real_b) == 3, 'Bomberos en la Cuenta Pública')
+ab, gb = sum(u[1] for u in real_b), sum(u[2] for u in real_b); exige(g26[par_b[0][0]][0] == 'Otras prestaciones', 'partida más grande de Bomberos')
+pagina('dependencias/bomberos/index', titular=f'Los Bomberos de Tijuana tienen {mill(tb)} para 2026',
+ resumen='Es lo planeado para todo el año, no lo ya gastado. Incluye a las tres oficinas que forman Bomberos.', prueba=prueba(('el presupuesto por unidad y partida', UNIDAD, '55, 56 y 57'), que='estas cifras', ver='comprobarlas'),
+ datos=''.join(f'<li><b class="num">{a}</b><span>{b}</span></li>' for a, b in ((f'${float(tb) / HABITANTES:,.0f}', 'por habitante en 2026'), (f'${tb / gran * 100:.1f}', 'de cada 100 pesos del presupuesto municipal'), (f'{pb26:,}', f'plazas, {pb26 - pb25} más que en 2025'))),
+ porque=f'Si buscas “bomberos” en el presupuesto, verás {mill(tb)} y también {mill(direccion)}. La primera es el programa completo. La segunda es solo una de sus oficinas, la Dirección de Bomberos. Casi todo el dinero está en otra: la Subdirección Técnica y Operativa.',
+ unidades=''.join(f'<li><a class="fila" href="/explorar#quien-05-05_{u["id"]}">{fila(u["n"], v, tb, uni_b[0][1])}<span class="ir" aria-hidden="true">›</span></a></li>' for u, v in uni_b),
+ nosumes=f'Los {mill(direccion)} de la Dirección ya están dentro de los {mill(tb)}.',
+ t_enque=f'{cap_b[0][1] / tb * 100:.0f} de cada 100 pesos son para el personal', tipos=''.join(f'<li><span class="fila">{fila(CORTO[k], v, tb, cap_b[0][1])}</span></li>' for k, v in cap_b),
+ partidas=''.join(f'<li><span>{enlace(c, g26[c][0])}{barra(v, par_b[0][1])}</span><span class="num">{mdp(v)}</span></li>' for c, v in par_b[:8]),
+ opaca='El presupuesto no detalla qué agrupa “Otras prestaciones”, la partida más grande.',
+ t_real=f'En 2025 se gastaron {mill(gb)}: {mill(abs(gb - ab))} {"menos" if gb < ab else "más"} de lo aprobado',
+ real=comparada([('Todo Bomberos', '', ab, gb)] + sorted(((e(n), '', a, g) for n, a, g in real_b), key=lambda t: -t[3]), 'Aprobado', 'Gastado'),
+ cobros=f'Para 2026, la Ley de Ingresos espera recibir {mill(cobro)} por derechos que se pagan a la Dirección de Bomberos. Es dinero que entra al municipio. Los documentos que revisamos no dicen que se destine a Bomberos, así que no lo sumes a su presupuesto.')
 
 # Cifras redactadas a mano en las páginas: si los datos cambian y el texto no, se detiene
 suma = lambda f: sum(x[4] for x in todo if f(x))
