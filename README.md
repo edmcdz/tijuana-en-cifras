@@ -110,12 +110,13 @@ public/                  Lo que se publica
   datos/                 Datos abiertos
 fuentes/                 Texto extraído de los PDF oficiales e INPC del INEGI
 scripts/extraer.py       Extracción y verificación
-scripts/plantilla.py     Menú, pie, botones para compartir, aviso, metadatos, datos estructurados y mapa del sitio
+scripts/plantilla.py     Menú, pie, versión, botones para compartir, aviso, metadatos, datos estructurados y mapa del sitio
 scripts/servidor.py      Servidor local
 scripts/imagenes.js      Imágenes para compartir el sitio y el repositorio
 .github/workflows/       Verificación automática en GitHub
 .github/ISSUE_TEMPLATE/  Formularios para mensajes, errores e ideas
 .github/PULL_REQUEST_TEMPLATE.md  Plantilla en español para enviar cambios
+CHANGELOG.md             Historial de versiones; de aquí sale el número de versión
 AGENTS.md                Guía para agentes de IA
 CLAUDE.md                Lleva a Claude Code a AGENTS.md
 ```
@@ -138,6 +139,10 @@ La meta es WCAG 2.2 AA: navegación con teclado, contraste, texto que crece sin 
 ## Publicación
 
 El sitio se publica con Cloudflare Pages desde la rama `main`, sin compilación. El directorio de salida es `public`. Si cambia el dominio, cambia `SITIO` en `scripts/plantilla.py`, ejecútalo y reemplaza la dirección en `public/robots.txt`, `scripts/imagenes.js`, `CONTRIBUTING.md`, `LICENCIA-DATOS.md` y este README. Después rehaz las imágenes, porque llevan la dirección escrita.
+
+## Versiones
+
+El historial y la forma de numerar están en [CHANGELOG.md](CHANGELOG.md). El número que sale en el pie del sitio se toma de ahí: si lo cambias, ejecuta `python3 scripts/plantilla.py`.
 
 ## Aportar
 

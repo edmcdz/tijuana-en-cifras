@@ -19,7 +19,7 @@ Tijuana en Cifras es un sitio ciudadano e independiente que convierte los PDF de
 1. **Si el PDF trae texto**, `pdftotext -layout` lo convierte y el resultado se guarda en `fuentes/`. Python no abre los PDF: lee esos textos.
 2. **Si el PDF es una imagen escaneada**, Claude lee las páginas y transcribe las cifras a un CSV. La excepción son los listados por unidad de 2021, 2023 y 2024: los leyó un programa de reconocimiento de texto y Claude revisó en la imagen lo que ese programa no pudo leer.
 3. **`scripts/extraer.py`** lee `fuentes/` y los CSV transcritos, comprueba las sumas y los cotejos, genera los demás datos y escribe cifras en el HTML. Si algo no cuadra, se detiene con `ERROR`.
-4. **`scripts/plantilla.py`** escribe en cada página los metadatos, el menú, el pie y el mapa del sitio.
+4. **`scripts/plantilla.py`** escribe en cada página los metadatos, el menú, el pie, la versión y el mapa del sitio.
 
 ## Qué se edita y qué se genera
 
@@ -27,6 +27,7 @@ Tijuana en Cifras es un sitio ciudadano e independiente que convierte los PDF de
 |---|---|
 | Textos de las páginas | `public/**/*.html`, fuera de las marcas |
 | Lo que está entre marcas como `<!--obras-->` y `<!--/obras-->` | `scripts/extraer.py` |
+| Número de versión | `CHANGELOG.md`; después, `scripts/plantilla.py` |
 | Lo que está entre `<!--meta-->`, `<!--cabecera-->` y `<!--pie-->` | `scripts/plantilla.py` |
 | Obras y contratos | `public/datos/obras-2026.csv` y `contratos-plurianuales.csv` |
 | Datos marcados como **transcrito** en el README | Su CSV, solo con el documento oficial a la vista |
@@ -48,6 +49,8 @@ python3 scripts/plantilla.py
 Incluye en el commit los archivos que hayan cambiado. GitHub repite esta comprobación y falla si un archivo generado no está al día.
 
 Si cambiaste una página, ábrela con `python3 scripts/servidor.py` en <http://localhost:8000>. Revísala en ancho de teléfono, con teclado, en modo oscuro y sin JavaScript.
+
+Anota el cambio en "Sin publicar", en `CHANGELOG.md`. No subas el número de versión ni publiques versiones salvo que te lo pidan.
 
 ## Reglas para las cifras
 

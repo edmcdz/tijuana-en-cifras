@@ -14,7 +14,8 @@ Abre un issue con el dato que ves, el correcto y el documento oficial con su pá
 2. Edita. Los textos están en `public/*.html`; obras y contratos, en `public/datos/*.csv`. Los demás datos se generan. El menú, el pie y los títulos se editan en `scripts/plantilla.py`; ejecútalo después.
 3. Si tocaste datos, `fuentes/` o el extractor, ejecuta `python3 scripts/extraer.py` y después `python3 scripts/plantilla.py`. Ambos deben terminar en `OK`.
 4. Revisa el sitio con `python3 scripts/servidor.py`, también en ancho de teléfono, con el teclado y en modo oscuro.
-5. Envía el pull request con el enlace a la fuente. El título, la descripción y los commits van siempre en español.
+5. Anota el cambio en "Sin publicar", en [CHANGELOG.md](CHANGELOG.md).
+6. Envía el pull request con el enlace a la fuente. El título, la descripción y los commits van siempre en español.
 
 Al enviarlo, GitHub ejecuta los dos scripts y muestra si las cifras cuadran. Si sale una cruz roja, abre *Details* para ver qué falló.
 
