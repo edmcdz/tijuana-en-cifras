@@ -255,6 +255,7 @@ exige(abs(sum(v for k, v in monto27.items() if len(k) == 1) - total27) <= 2, 'to
 for k in monto27:
     if len(k) == 1: exige(abs(sum(v for q, v in monto27.items() if len(q) == 2 and q[0] == k) - monto27[k]) <= 2, f'rubro de ingresos 2027 {k}')
 for k in ('12', '82'): exige(abs(sum(v for q, v in monto27.items() if len(q) == 4 and q[:2] == k) - monto27[k]) <= 2, f'tipo de ingresos 2027 {k}')
+exige(total27 - sum(v for k, v in monto27.items() if len(k) == 1) == 1, 'diferencia de un peso que explica ingresos.html')
 exige(total27 < CITAS['ingresos27'], 'la ley 2027 es menor que la iniciativa')
 
 # 13c. Valor del suelo por zona, 2026 y 2027. El PDF parte los nombres largos en dos renglones y repite la clave 2042 en tres colonias
@@ -290,13 +291,13 @@ for x in tarifas:
 reglas = {**paginas('2027_LeyDeIngresos_paginas14a19.txt'), **paginas('2027_EstimulosFiscales_paginas430a435.txt'), **paginas('2027_LeyDeIngresos_tarifas.txt')}
 for p, frases in {
  14: ['multiplicando los Valores Catastrales Unitarios de Terreno y Construcción'], 15: ['4.29 AL MILLAR', '100% (cien por ciento) del valor unitario de construcción'],
- 16: ['deberá cubrir adicionalmente', 'uso industrial 4.10 al millar', 'Predios baldíos 3.70 al millar', 'suburbanos 3.70 al millar'], 17: ['menor a 3.99 veces la unidad de medida', '01 de enero al 31 de marzo', 'causará recargos'],
+ 16: ['deberá cubrir adicionalmente', 'Predios urbanos destinados al uso industrial 4.10 al millar', 'Predios baldíos 3.70 al millar', 'suburbanos 3.70 al millar'], 17: ['menor a 3.99 veces la unidad de medida', '01 de enero al 31 de marzo', 'causará recargos'],
  19: ['12% (doce por ciento) en el mes de enero', '10% (diez por ciento) en el mes de febrero', '5% (cinco por ciento) en el mes de marzo', 'exención de un 3% (tres por ciento) adicional', 'una sola exhibición'],
  430: ['construcciones verticales de 5 niveles o más, quienes podrán pagar con un 20% del valor de la construcción'],
  431: ['Ejercicio Fiscal del 2022', 'disminución del quince (15) por ciento'], 432: ['no podrá generar para los contribuyentes un pago del Impuesto Predial menor', 'no limita la aplicación', 'cincuenta por ciento (50%)', 'del mismo propietario y con una clave catastral'],
- 433: ['veinticinco por ciento (25%)', 'ochenta por ciento(80%)', 'cincuenta y cinco por ciento (55%)', 'cuatro niveles e inferiores', 'tasa del 2.46 al millar', 'tasa de 3.50 al millar'],
+ 433: ['veinticinco por ciento (25%)', 'ochenta por ciento(80%)', 'cincuenta y cinco por ciento (55%)', 'cuatro niveles e inferiores', 'de distintos propietarios y con más de una clave catastral', 'tasa del 2.46 al millar', 'tasa de 3.50 al millar'],
  434: ['una sola propiedad del contribuyente', 'edad igual o mayor a los sesenta años', '0.84 al millar', 'una sola casa habitación'],
- 40: ['menores de edad, pagarán el 50% (cincuenta por ciento)', 'personas migrantes, estarán exentos de pago, previa solicitud'], 195: ['Adultos mayores y personas con discapacidad', 'quedarán exentas de cubrir el monto para el trámite de certificado o constancia de residencia']}.items():
+ 34: ['certificados médicos prenupciales ................... 2.00 VECES'], 40: ['Pensionados, jubilados, esposos, viudos e hijos de éstos, menores de edad, pagarán el 50% (cincuenta por ciento)', 'identificación o documento expedida por Institución Pública', 'personas migrantes, estarán exentos de pago, previa solicitud'], 195: ['Adultos mayores y personas con discapacidad', 'quedarán exentas de cubrir el monto para el trámite de certificado o constancia de residencia']}.items():
     for t in frases: exige(t in reglas[p], f'página {p} de la Ley de Ingresos 2027: {t}')
 ing25 = {x['rubro']: [int(x[k]) for k in ('estimado', 'ampliaciones_reducciones', 'modificado', 'devengado', 'recaudado')] for x in tabla_csv('ingresos-2025.csv')}
 for k, v in ing25.items(): exige(abs(v[0] + v[1] - v[2]) <= 2, f'ingresos 2025, {k}')
@@ -588,7 +589,7 @@ pesos_uma = lambda v: f'${(D(v) * UMA).quantize(D("0.01")):,}'
 pagina('temas/predial-2027/index', prueba=prueba(('la Ley de Ingresos 2027', LI27, '14 a 19'), ('el decreto de estímulos fiscales', LI27, '431 a 435'), que='estas reglas', ver='comprobarlas', fecha=REVISADO27),
  fechas=lista((('Si pagas en enero', f'En un solo pago. {Ref(19)}', '12% menos'), ('Si pagas en febrero', f'En un solo pago. {Ref(19)}', '10% menos'), ('Si pagas en marzo', f'En un solo pago. {Ref(19)}', '5% menos'), ('Si pagas por internet', f'En el portal del municipio, además de cualquier otro descuento. {Ref(19)}', '3% menos'))),
  tasas=lista((('Casa habitación', f'Una sola propiedad por persona. {Ref(433, 434)}', '2.46'), ('Casa de personas de 60 años o más, jubiladas, pensionadas o con discapacidad', f'Una sola casa por persona. {Ref(434)}', '0.84'), ('Casa habitación multifamiliar', f'Una sola propiedad por persona. {Ref(433, 434)}', '3.50'), ('Las demás propiedades', f'Es la tasa general. {Ref(15)}', '4.29'))),
- extra=f'La ley agrega un cobro para los terrenos industriales, de 4.10 al millar, y para los baldíos, rústicos y suburbanos, de 3.70 al millar ({ref(16)}). Los baldíos que se usan como estacionamiento de un comercio no lo pagan, si una inspección lo confirma.',
+ extra=f'La ley agrega un cobro para los predios urbanos destinados al uso industrial, de 4.10 al millar, y para los baldíos, rústicos y suburbanos, de 3.70 al millar ({ref(16)}). Los baldíos que se usan como estacionamiento de un comercio no lo pagan, si una inspección lo confirma.',
  minimo=f'El predial no puede ser menor a 3.99 veces la UMA ({ref(17)}). Con la UMA de 2026, {pesos_uma("1")} diarios según el <a href="https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf">INEGI</a>, son {pesos_uma("3.99")}. El INEGI actualiza la UMA cada año.')
 def nombre_zona(s):
     def uno(i, w):
@@ -615,7 +616,7 @@ for x in tarifas: temas_t.setdefault(x['tema'], []).append(x)
 pagina('temas/tarifas-2027/index', prueba=prueba(('la Ley de Ingresos 2027', LI27, '33 a 39, 64 a 69, 82, 84, 193 y 314'), que='estas tarifas', ver='comprobarlas', fecha=REVISADO27),
  uma=f'La ley fija los precios en veces la UMA, una medida oficial que el INEGI actualiza cada año. Los pesos que mostramos usan la de 2026: {pesos_uma("1")} diarios, vigente desde el 1 de febrero de 2026 (<a href="https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf">comunicado del INEGI, página 1</a>). Cuando cambie la UMA, cambiarán los pesos.',
  tarifas=''.join(f'<h3 class="sub">{e(t)}</h3><ul class="lista">' + ''.join(f'<li><span>{e(x["servicio"])}<small>{e(x["nota"]) + ". " if x["nota"] else ""}{Ref(x["pagina"])}</small></span><span class="num">' + ('Sin costo' if x['veces_uma'] == '0' else f'{pesos_uma(x["veces_uma"])}<small>{x["veces_uma"]} veces la UMA</small>') + '</span></li>' for x in l) + '</ul>' for t, l in temas_t.items()),
- exentos=f'<li>En el registro civil, las personas pensionadas, jubiladas, sus familias y los menores de edad pagan la mitad por documentos a su nombre ({ref(40)}).</li><li>También en el registro civil, no pagan las personas adultas mayores, con discapacidad, migrantes, indígenas, de escasos recursos o en situación de calle, ni las madres solteras. Deben solicitarlo y cumplir los requisitos ({ref(40, 41)}).</li><li>La constancia de residencia no tiene costo para personas adultas mayores o con discapacidad que lo acrediten ({ref(195)}).</li>')
+ exentos=f'<li>En el registro civil, las personas pensionadas o jubiladas, sus esposos, viudos e hijos, y los menores de edad pagan la mitad por documentos a su nombre. Deben comprobarlo con una identificación o un documento de una institución pública ({ref(40)}).</li><li>También en el registro civil, no pagan las personas adultas mayores, con discapacidad, migrantes, indígenas, de escasos recursos o en situación de calle, ni las madres solteras. Deben solicitarlo y cumplir los requisitos ({ref(40, 41)}).</li><li>La constancia de residencia no tiene costo para personas adultas mayores o con discapacidad que lo acrediten ({ref(195)}).</li>')
 
 # Cifras redactadas a mano en las páginas: si los datos cambian y el texto no, se detiene
 suma = lambda f: sum(x[4] for x in todo if f(x))

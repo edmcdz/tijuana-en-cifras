@@ -19,7 +19,7 @@ Cada versión tiene tres números, como `1.0.0`:
 - Buscador del valor catastral del suelo en 941 zonas, en 2026 y 2027.
 - Precio de 28 trámites municipales en 2027.
 - Tres archivos de datos: `ingresos-2027.csv`, `valores-catastrales-2026-2027.csv` y `tarifas-2027.csv`.
-- Cuatro palabras en el glosario: predial, valor catastral, al millar y UMA.
+- Cinco palabras en el glosario: predial, valor catastral, clave catastral, al millar y UMA.
 
 ### Cambios
 
