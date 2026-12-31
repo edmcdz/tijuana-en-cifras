@@ -20,7 +20,7 @@ VERSION = VERSION[1]
 QUIENES = 'Somos una iniciativa ciudadana independiente, sin fines de lucro y abierta a todas las personas que quieran participar.'
 
 # Va en el pie de todas las páginas
-AVISO = 'Este sitio lo hacemos ciudadanas y ciudadanos, para consulta ciudadana. No es un sitio oficial ni sirve para trámites o pagos. Revisamos cada cifra, pero puede haber errores: compruébala en el documento oficial y, si algo no cuadra, <a href="/aportar">avísanos</a>.'
+AVISO = 'Construimos esta herramienta entre ciudadanas y ciudadanos, para informar. No es un sitio oficial, no da asesoría ni sirve para trámites o pagos. Revisamos las cifras, pero puede haber errores: los datos que valen son los de los documentos oficiales. Si algo no cuadra, <a href="/aportar">avísanos</a>. <a href="/quienes-somos#que-es">Qué es este sitio y qué no es</a>.'
 
 # archivo: (título, descripción)
 PAGINAS = {
@@ -37,7 +37,7 @@ PAGINAS = {
  'temas/obra-publica/index': ('Cuánto hay para obra pública en Tijuana en 2026 y en qué se usará | Tijuana en Cifras', 'Cuánto del dinero para obra pública de Tijuana en 2026 tiene una lista de obras, cuánto no y qué dicen los documentos por delegación.'),
  'temas/personal-por-dependencia/index': ('Plazas y gasto de personal por dependencia en Tijuana 2026 | Tijuana en Cifras', 'Cuántas plazas tiene cada dependencia del municipio de Tijuana en 2026 y cuánto dinero hay para su personal.'),
  'temas/predial-2027/index': ('Predial 2027 en Tijuana: cómo se calcula, fechas y descuentos | Tijuana en Cifras', 'Cómo se calcula el predial 2027 en Tijuana, hasta cuándo se paga, qué descuentos hay y qué tasa se aplica, con la página oficial de cada regla.'),
- 'temas/valores-catastrales/index': ('Valores catastrales de Tijuana 2027 por colonia | Tijuana en Cifras', 'Busca tu colonia y compara el valor catastral del suelo por metro cuadrado en Tijuana, en 2026 y 2027, con la página oficial de cada dato.'),
+ 'temas/valores-catastrales/index': ('Valores catastrales de Tijuana 2027 por colonia | Tijuana en Cifras', 'Valor catastral del suelo por metro cuadrado en cada colonia de Tijuana, en 2026 y 2027, con la página oficial de cada dato.'),
  'temas/tarifas-2027/index': ('Cuánto cuestan los trámites municipales en Tijuana en 2027 | Tijuana en Cifras', 'Precio de actas, constancias, licencias para obras en casa, mascotas y estacionómetros en Tijuana en 2027, según la Ley de Ingresos.'),
  'datos': ('Datos abiertos del presupuesto de Tijuana, de 2020 a 2026 | Tijuana en Cifras', 'Datos abiertos del presupuesto de Tijuana en CSV y JSON, con la explicación de cada archivo y columna.'),
  'como-funciona': ('Cómo funciona y fuentes | Tijuana en Cifras', 'De dónde salen las cifras del presupuesto de Tijuana, cómo se verifican contra los PDF oficiales y qué límites tienen.'),
@@ -109,7 +109,7 @@ def cabecera(p):
     return f'''
 <a class="salto" href="#contenido">Saltar al contenido</a>
 <section class="aviso" id="aviso" aria-label="Aviso del sitio y de cookies">
-<p><strong>Sitio ciudadano, no oficial.</strong> Puede tener errores: comprueba cada cifra en su fuente. Sin publicidad ni rastreo. <a href="/privacidad#cookies">Cookies</a></p>
+<p><strong>Sitio hecho por ciudadanos, no oficial.</strong> Es para informar y puede tener errores. Sin publicidad ni rastreo. <a href="/privacidad#cookies">Cookies</a></p>
 <button class="boton" id="aviso-ok" type="button">Entendido</button>
 </section>
 <header class="barra"><div>

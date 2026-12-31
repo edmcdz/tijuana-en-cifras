@@ -23,6 +23,7 @@ Cada versión tiene tres números, como `1.0.0`:
 
 ### Cambios
 
+- Los textos informan sin recomendar, y "Quiénes somos" explica qué es este sitio y qué no es.
 - El pie de todas las páginas avisa que el sitio es para consulta ciudadana, no es oficial y puede tener errores. El aviso que aparece en la primera visita también lo dice, junto con lo de las cookies; quien ya lo había cerrado lo verá una vez más.
 - La portada y la ficha del presupuesto 2026 citan la ley de 2027 en lugar de la iniciativa.
 
