@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Escribe en cada página lo que todas comparten: metadatos, aviso de cookies, menú y pie.
+"""Escribe en cada página lo que todas comparten: metadatos, aviso del sitio y de cookies, menú y pie.
 Solo reemplaza lo que está entre marcas como <!--cabecera--> y <!--/cabecera-->; el resto se edita a mano.
 Con --revisa no escribe: falla si alguna página no está al día."""
 import hashlib, html, json, re, sys
@@ -108,8 +108,8 @@ def liga(p, t, actual): return f'<a href="{ruta(p)}"{" aria-current=" + chr(34) 
 def cabecera(p):
     return f'''
 <a class="salto" href="#contenido">Saltar al contenido</a>
-<section class="aviso" id="aviso" aria-label="Aviso de cookies">
-<p><strong>Sin cookies de publicidad ni rastreo.</strong> <a href="/privacidad#cookies">Ver detalle</a></p>
+<section class="aviso" id="aviso" aria-label="Aviso del sitio y de cookies">
+<p><strong>Sitio ciudadano, no oficial.</strong> Puede tener errores: comprueba cada cifra en su fuente. Sin publicidad ni rastreo. <a href="/privacidad#cookies">Cookies</a></p>
 <button class="boton" id="aviso-ok" type="button">Entendido</button>
 </section>
 <header class="barra"><div>
