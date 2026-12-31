@@ -14,7 +14,8 @@
 - Buscar por palabra, desde la portada o el explorador, entre 319 unidades, 227 partidas y 44 programas.
 - Comparar 2026 con 2025 y ver la serie desde 2020, con y sin inflación.
 - Comparar lo aprobado con lo gastado y lo pagado, de 2020 a 2025.
-- Ver de dónde viene el dinero, según la Ley de Ingresos 2026.
+- Ver de dónde viene el dinero, según la Ley de Ingresos 2027, y qué cambia frente a 2026.
+- Saber cómo se calcula el predial en 2027, buscar el valor del suelo de una colonia y ver cuánto cuestan 28 trámites.
 - Consultar obras, contratos plurianuales y plazas.
 - Compartir el enlace a cualquier nivel del explorador.
 - Descargar todo en CSV o JSON.
@@ -42,6 +43,9 @@ Abre <http://localhost:8000>.
 | `public/datos/gasto-real-2025-por-concepto.csv` | Cuenta Pública 2025 por concepto, **transcrito** |
 | `public/datos/gasto-real-por-dependencia.csv` | Cuenta Pública 2020 a 2025 por dependencia, **transcrito** |
 | `public/datos/gasto-real-2025-por-unidad.csv` | Cuenta Pública 2025 por unidad; las obras del FISM van sumadas en un renglón, **transcrito** |
+| `public/datos/ingresos-2027.csv` | Ley de Ingresos 2027, **transcrito** |
+| `public/datos/valores-catastrales-2026-2027.csv` | Valor del suelo por zona, con su página en el Periódico Oficial |
+| `public/datos/tarifas-2027.csv` | 28 cobros en veces la UMA, con su página y su texto en la ley, **transcrito** |
 | `public/datos/ingresos-2026.csv` | Ley de Ingresos 2026, **transcrito** |
 | `public/datos/ingresos-2025.csv` | Ingresos esperados y recibidos en 2025, **transcrito** |
 | `public/datos/presupuesto.json` | Lo que usa el explorador |
@@ -70,7 +74,7 @@ Salvo los marcados, los archivos los genera `scripts/extraer.py`. No los edites 
 python3 scripts/extraer.py
 ```
 
-Para 2026 compara al centavo cada unidad, dependencia, partida, programa y función, además del total. Las obras se comparan con el presupuesto de su unidad; los contratos, con el monto, proveedor y vigencia del PDF; el total y las plazas, con el Acta 32 de Cabildo. El gasto real debe cuadrar por fila y por columna, y lo aprobado, coincidir con el proyecto de cada año; de 2020 a 2024 se coteja además con el reporte de Disciplina Financiera (`fuentes/cotejo_DisciplinaFinanciera_2020-2024.csv`, transcrito); por dependencia debe sumar el total del año y, en 2025, coincidir con la suma de sus unidades; en 2020 y 2022, con un segundo documento (`fuentes/cotejo_dependencias_2020_2022.csv`), y en 2021, 2023 y 2024, con el listado por unidad (`fuentes/cotejo_unidades_2021_2023_2024.csv`, 1,375 renglones leídos con reconocimiento de texto; los nombres conservan los errores de esa lectura); los ingresos de 2026 se buscan en el texto de la ley. Las cifras sueltas de actas y otros documentos se buscan en el texto de su página (`CITAS`). También revisa las cifras principales escritas a mano en las páginas (`a_mano`, al final del script). Si algo no cuadra, se detiene. También escribe las cifras en el HTML, entre marcas como `<!--obras-->`: no las edites a mano. En años anteriores tolera centavos de redondeo que ya vienen en los originales.
+Para 2026 compara al centavo cada unidad, dependencia, partida, programa y función, además del total. Las obras se comparan con el presupuesto de su unidad; los contratos, con el monto, proveedor y vigencia del PDF; el total y las plazas, con el Acta 32 de Cabildo. El gasto real debe cuadrar por fila y por columna, y lo aprobado, coincidir con el proyecto de cada año; de 2020 a 2024 se coteja además con el reporte de Disciplina Financiera (`fuentes/cotejo_DisciplinaFinanciera_2020-2024.csv`, transcrito); por dependencia debe sumar el total del año y, en 2025, coincidir con la suma de sus unidades; en 2020 y 2022, con un segundo documento (`fuentes/cotejo_dependencias_2020_2022.csv`), y en 2021, 2023 y 2024, con el listado por unidad (`fuentes/cotejo_unidades_2021_2023_2024.csv`, 1,375 renglones leídos con reconocimiento de texto; los nombres conservan los errores de esa lectura); los ingresos de 2026 y 2027, las tarifas y las reglas del predial se buscan en el texto de su página en la ley. Los valores catastrales se leen del texto del Periódico Oficial; al agregarlos se compararon los 1,880 con un segundo lector de PDF. Las cifras sueltas de actas y otros documentos se buscan en el texto de su página (`CITAS`). También revisa las cifras principales escritas a mano en las páginas (`a_mano`, al final del script). Si algo no cuadra, se detiene. También escribe las cifras en el HTML, entre marcas como `<!--obras-->`: no las edites a mano. En años anteriores tolera centavos de redondeo que ya vienen en los originales.
 
 GitHub ejecuta esta comprobación en cada pull request y en cada cambio a `main` (`.github/workflows/verifica.yml`). También falla si un archivo generado se editó a mano. Compara con los textos de `fuentes/`; no abre los PDF en línea.
 
@@ -83,7 +87,9 @@ GitHub ejecuta esta comprobación en cada pull request y en cada cambio a `main`
 - Salvo `gasto-real.html` y los ingresos de 2025, es lo planeado, no lo gastado. Cabildo aprobó el proyecto por unanimidad y por el mismo total el 13 de noviembre de 2025 ([Acta 32](https://www.tijuana.gob.mx/dependencias/cabildo/documentos/ACTA_32_XXV_13%20de%20Noviembre%20de%202025.pdf), página 31).
 - Los pesos son corrientes, salvo donde se indica “descontando la inflación”: ahí se usa el INPC de `fuentes/inpc_diciembre.csv`, a precios de diciembre de 2025. Se cotejaron el 24 de diciembre de 2026 con la [calculadora del INEGI](https://www.inegi.org.mx/app/indicesdeprecios/CalculadoraInflacion.aspx) y sus boletines de enero de 2020 a 2026; el script comprueba que cuadren con la inflación anual publicada.
 - No incluye el gasto interno de los organismos paramunicipales.
-- 2027: el 14 de noviembre de 2026 Cabildo aprobó la iniciativa de Ley de Ingresos 2027 y retiró del orden del día el presupuesto de egresos ([Acta 54](https://www.tijuana.gob.mx/dependencias/cabildo/documentos/ACTA_54_XXV_14%20de%20Noviembre%20de%202026.pdf), páginas 1 y 58). Es la última acta publicada al 28 de diciembre de 2026. El presupuesto se agregará cuando el Ayuntamiento lo publique.
+- 2027: la [Ley de Ingresos](https://www.tijuana.gob.mx/dependencias/tesoreria/cp/2027/LI-TJBC_E-2027.pdf) se publicó el 30 de diciembre de 2026. El 14 de noviembre Cabildo había aprobado la iniciativa y retirado del orden del día el presupuesto de egresos ([Acta 54](https://www.tijuana.gob.mx/dependencias/cabildo/documentos/ACTA_54_XXV_14%20de%20Noviembre%20de%202026.pdf), páginas 1 y 58). El presupuesto de egresos no aparecía en la página de la Tesorería el 31 de diciembre de 2026. Se agregará cuando el Ayuntamiento lo publique.
+- La UMA cambia cada 1 de febrero. Las páginas de predial y tarifas usan la de 2026 (`fuentes/2026_INEGI_UMA.txt`): hay que actualizarla cuando el INEGI publique la de 2027.
+- El buscador de valores catastrales cubre las zonas, no los tramos de calle, bulevares ni corredores comerciales. La tabla de 2022, que aún se puede elegir para pagar el predial, está escaneada y solo se enlaza.
 - Gasto de 2025: la [Guía de Disciplina Financiera](https://www.tijuana.gob.mx/dependencias/tesoreria/cp/2025/I/V.LeyDeDisciplinaFinanciera/LDF-GuiaDeCumplimientoDiciembre2025.pdf) da $12,559.6 millones, no los $13,120.0 de la Cuenta Pública, y no explica la diferencia.
 
 ## Estructura
@@ -101,14 +107,14 @@ public/                  Lo que se publica
   como-funciona.html     Método, límites y fuentes
   glosario.html          Palabras del presupuesto
   dependencias/bomberos/ Ficha de Bomberos
-  temas/                 Fichas: presupuesto 2026, combustible, obra pública y personal por dependencia
+  temas/                 Fichas: presupuesto 2026, predial y tarifas 2027, valores catastrales, combustible, obra pública y personal por dependencia
   quienes-somos.html     Quién hace el sitio
   correcciones.html      Lo que publicamos mal y cómo se corrigió, editable a mano
   aportar.html           Cómo participar
   privacidad.html        Privacidad y cookies
   assets/                Estilos, código y tipografía
   datos/                 Datos abiertos
-fuentes/                 Texto extraído de los PDF oficiales e INPC del INEGI
+fuentes/                 Texto extraído de los PDF oficiales e INPC y UMA del INEGI
 scripts/extraer.py       Extracción y verificación
 scripts/plantilla.py     Menú, pie, versión, botones para compartir, aviso, metadatos, datos estructurados y mapa del sitio
 scripts/servidor.py      Servidor local

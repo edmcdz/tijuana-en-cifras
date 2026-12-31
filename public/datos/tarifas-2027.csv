@@ -1,0 +1,29 @@
+﻿tema,servicio,nota,veces_uma,pagina,texto_en_la_ley
+Registro civil,"Registrar un nacimiento en la oficina, en horario hábil",,0,33,En horas hábiles dentro de las oficinas
+Registro civil,Primera copia certificada del acta de nacimiento,Falta sumar el cobro del Gobierno del Estado,0,37,Primer copia certificada del registro de nacimiento
+Registro civil,"Copia certificada de un acta digitalizada, entrega inmediata",,2.00,38,"Servicio ordinario (registro automatizado o digitalizado), entrega inmediata"
+Registro civil,Copia certificada estatal o de otro estado,Falta sumar el cobro del Gobierno del Estado,2.00,38,"Copia certificada estatal o interestatal. (Debiéndose adicionar los derechos correspondientes a la Dirección del Registro Civil de Gobierno del Estado de B.C. de acuerdo su Ley de Ingresos vigente, dos campañas por año)"
+Registro civil,"Celebración del matrimonio en la oficina, en horario hábil",No incluye la solicitud y los formatos para los certificados médicos: 2 veces la UMA,5.00,34,Dentro de las oficinas en horas hábiles
+Registro civil,"Celebración del matrimonio en la oficina, fuera de horario",No incluye la solicitud y los formatos para los certificados médicos: 2 veces la UMA,8.75,34,Dentro de las oficinas en horas inhábiles
+Registro civil,"Divorcio administrativo, tramitado en el Registro Civil",,25.00,35,"Administrativo, tramitado en la oficina del Registro Civil"
+Registro civil,Constancia de que no hay registro de matrimonio en el municipio,,2.00,39,Inexistencia de registro de matrimonio municipal
+Registro civil,"Registrar una defunción en la oficina, en horario hábil",,0,36,En las oficinas en horas hábiles
+Constancias y pasaporte,"Constancia de residencia, servicio ordinario",,1.95,193,constancia de domicilio a extranjeros: a).-Servicio ordinario
+Constancias y pasaporte,"Constancia de residencia, servicio urgente",,3.25,193,constancia de domicilio a extranjeros: a).-Servicio ordinario 1.95 VECES b).-Servicio urgente
+Constancias y pasaporte,"Certificado de libertad de gravámenes fiscales, ordinario",,4.88,193,Certificado de libertad de gravámenes fiscales 1)Servicio ordinario
+Constancias y pasaporte,Trámite de pasaporte en la oficina municipal,Es solo el cobro del municipio,4.80,314,Trámite para la expedición de pasaportes en vinculación con la Delegación de la Secretaría de Relaciones Exteriores
+Obras en casa,Licencia para casa nueva de hasta 60 m²,Por metro cuadrado,0.04,82,"Nueva, de hasta 60.00 M² de construcción, por M²"
+Obras en casa,Licencia para casa nueva de más de 60 y hasta 90 m²,Por metro cuadrado,0.22,82,"Nueva, mayor de 60.00 M² y de hasta 90.00 M² de superficie de construcción, por M²"
+Obras en casa,Licencia para casa nueva de más de 90 y hasta 500 m²,Por metro cuadrado,0.29,82,"Nueva, mayor de 90.00 M² y de hasta 500.00 M² de superficie de construcción, por M²"
+Obras en casa,Licencia para ampliar una casa,Por metro cuadrado,0.44,82,"Ampliación, en cualquier superficie de construcción, por M²"
+Obras en casa,Licencia para remodelar o reparar una vivienda,Por metro cuadrado,0.18,84,"Para uso habitacional, por M²"
+Obras en casa,Licencia para una barda de hasta 2 metros de alto,Por metro lineal,0.65,84,"Bardas: 1).-Hasta de 2.00 M de altura, por metro lineal"
+Mascotas,Consulta veterinaria,,0.65,65,E).-Consulta
+Mascotas,Esterilizar a una perra o gata,,5.20,64,Ovario histerectomía en caninos o felinos
+Mascotas,Esterilizar a un perro o gato,,2.60,65,Orquiectomía en caninos o felinos
+Mascotas,Adoptar una mascota,,5.00,65,Adopción de animales
+Estacionómetros,Primera hora o fracción,,0.18,67,Por la primer hora o fracción del uso del espacio para estacionamiento tarifado:
+Estacionómetros,Cada media hora adicional o fracción,,0.05,67,Por cada media hora adicional o fracción del uso del espacio para estacionamiento tarifado:
+Estacionómetros,Retiro del inmovilizador,No incluye la multa,3.90,68,Por retiro de inmovilizador
+Panteones municipales,Renta de un espacio por seis años,,10.00,69,Renta de espacio (por seis años) en panteones municipales
+Panteones municipales,Renovar la renta por cinco años más,,6.50,69,Refrendo renta de espacio 5 años más

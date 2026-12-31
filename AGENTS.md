@@ -68,6 +68,8 @@ Anota el cambio en "Sin publicar", en `CHANGELOG.md`. No subas el número de ver
 - Escribe para gente no técnica, con frases cortas y palabras comunes.
 - Habla en plural: "nuestra ciudad", no "mi ciudad".
 - Describe lo que dicen los documentos, sin calificar si un gasto es bueno o malo.
+- Informa, no recomiendes: evita "conviene", "te sugerimos" o "aprovecha". Usa "la ley permite" o "el decreto dice".
+- En páginas sobre pagos o trámites, deja claro que la información es ciudadana, no oficial y puede tener errores.
 - No uses nombres de funcionarios, logotipos, lemas ni colores de partidos o administraciones.
 
 ## Reglas para el código

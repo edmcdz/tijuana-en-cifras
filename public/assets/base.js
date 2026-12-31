@@ -1,9 +1,11 @@
-// Menú del teléfono, aviso de cookies y animaciones de entrada. Se carga antes de dibujar la página para que el aviso no parpadee.
+// Menú del teléfono, aviso del sitio y de cookies, y animaciones de entrada. Se carga antes de dibujar la página para que el aviso no parpadee.
 {
-const raiz = document.documentElement, CLAVE = 'aviso-cookies';
+const raiz = document.documentElement, CLAVE = 'aviso-sitio';
 // El navegador puede bloquear el almacenamiento: en ese caso el aviso solo se cierra en esta página.
 const guardado = f => { try { return f(localStorage); } catch { return null; } };
 raiz.classList.add('js');
+// El aviso anterior solo hablaba de cookies: quien lo cerró debe ver el nuevo una vez.
+guardado(s => s.removeItem('aviso-cookies'));
 if (guardado(s => s.getItem(CLAVE)) === 'visto') raiz.classList.add('aviso-visto');
 
 // Bloques que entran con animación al llegar a la pantalla. Los grupos animan a sus hijos uno por uno.

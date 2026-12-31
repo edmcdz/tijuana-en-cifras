@@ -36,3 +36,4 @@ Al enviar un cambio aceptas que se publique con las licencias del proyecto: [MIT
 - Toda cifra lleva fuente oficial y se puede volver a calcular. No se aceptan notas de prensa como fuente.
 - Sin nombres de funcionarios, logotipos, lemas ni colores de partidos o administraciones.
 - Se describe lo que dicen los documentos, sin calificar el gasto.
+- Los textos informan, no recomiendan. En temas de pagos o trámites, avisamos que la información es ciudadana, no oficial y puede tener errores.

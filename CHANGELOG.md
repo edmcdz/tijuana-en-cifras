@@ -12,7 +12,20 @@ Cada versión tiene tres números, como `1.0.0`:
 
 ## Sin publicar
 
-Nada por ahora.
+### Nuevo
+
+- Los ingresos de 2027, según la Ley de Ingresos publicada el 30 de diciembre de 2026, y su comparación con 2026.
+- Ficha del predial 2027: fechas, descuentos, tasas y opciones, con la página oficial de cada regla.
+- Buscador del valor catastral del suelo en 941 zonas, en 2026 y 2027.
+- Precio de 28 trámites municipales en 2027.
+- Tres archivos de datos: `ingresos-2027.csv`, `valores-catastrales-2026-2027.csv` y `tarifas-2027.csv`.
+- Cinco palabras en el glosario: predial, valor catastral, clave catastral, al millar y UMA.
+
+### Cambios
+
+- Los textos informan sin recomendar, y "Quiénes somos" explica qué es este sitio y qué no es.
+- El pie de todas las páginas avisa que el sitio es para consulta ciudadana, no es oficial y puede tener errores. El aviso que aparece en la primera visita también lo dice, junto con lo de las cookies; quien ya lo había cerrado lo verá una vez más.
+- La portada y la ficha del presupuesto 2026 citan la ley de 2027 en lugar de la iniciativa.
 
 ## 1.0.0 - 2026-12-28
 
