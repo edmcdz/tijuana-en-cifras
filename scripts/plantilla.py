@@ -11,7 +11,7 @@ SITIO = 'https://tijuanaencifras.org'
 REPO = 'https://github.com/edmcdz/tijuana-en-cifras'
 OFICIAL = 'https://www.tijuana.gob.mx/Dependencias/Tesoreria/PresupuestoEgresos/presupuestoEgresos.aspx'
 
-ACTUALIZADO = '2026-12-28'  # fecha del mapa del sitio: súbela cuando cambie el contenido
+ACTUALIZADO = '2026-12-31'  # fecha del mapa del sitio: súbela cuando cambie el contenido
 # La versión es la primera con número en CHANGELOG.md: se cambia solo ahí
 VERSION = re.search(r'^## (\d+\.\d+\.\d+) - \d{4}-\d\d-\d\d$', (PUB.parent/'CHANGELOG.md').read_text(encoding='utf-8'), re.M)
 if not VERSION: sys.exit('ERROR: CHANGELOG.md no tiene una versión como "## 1.0.0 - 2026-12-28"')
@@ -19,13 +19,16 @@ VERSION = VERSION[1]
 # La misma descripción en todo el sitio
 QUIENES = 'Somos una iniciativa ciudadana independiente, sin fines de lucro y abierta a todas las personas que quieran participar.'
 
+# Va en el pie de todas las páginas
+AVISO = 'Este sitio lo hacemos ciudadanas y ciudadanos, para consulta ciudadana. No es un sitio oficial ni sirve para trámites o pagos. Revisamos cada cifra, pero puede haber errores: compruébala en el documento oficial y, si algo no cuadra, <a href="/aportar">avísanos</a>.'
+
 # archivo: (título, descripción)
 PAGINAS = {
  'index': ('Presupuesto municipal de Tijuana 2026, en números fáciles de leer | Tijuana en Cifras', '¿En qué se gastará el dinero de nuestra ciudad? Mira cuánto va a sueldos, seguridad, obras y servicios en 2026, con fuentes oficiales.'),
  'explorar': ('Explorar el presupuesto de Tijuana 2026 por dependencia y partida | Tijuana en Cifras', 'Busca y recorre los 5,154 renglones del presupuesto 2026 de Tijuana por dependencia, tipo de gasto o propósito.'),
  'cambios': ('Cómo cambió el presupuesto de Tijuana, de 2020 a 2026 | Tijuana en Cifras', 'Cómo ha cambiado el presupuesto de Tijuana de 2020 a 2026 y qué partidas suben o bajan frente a 2025.'),
  'gasto-real': ('Gasto real del municipio de Tijuana, de 2020 a 2025 | Tijuana en Cifras', 'Cuánto se aprobó, se gastó y se pagó en Tijuana, por año y por dependencia, según la Cuenta Pública.'),
- 'ingresos': ('Ingresos del municipio de Tijuana 2026: de dónde viene el dinero | Tijuana en Cifras', 'Cuánto espera recibir el municipio de Tijuana en 2026, de qué fuentes, y cuánto recibió en 2025.'),
+ 'ingresos': ('Ingresos del municipio de Tijuana 2027: de dónde viene el dinero | Tijuana en Cifras', 'Cuánto espera recibir el municipio de Tijuana en 2027, de qué fuentes, qué cambia frente a 2026 y cuánto recibió en 2025.'),
  'obras': ('Obras públicas y contratos de Tijuana 2026 | Tijuana en Cifras', 'Las 37 obras y estudios del programa anual 2026 de Tijuana, por tipo y delegación, y los contratos de varios años.'),
  'personal': ('Plazas y gasto de personal del municipio de Tijuana 2026 | Tijuana en Cifras', 'Cuántas plazas tiene el municipio de Tijuana en 2026, de qué tipo son y en qué se va el gasto de personal.'),
  'dependencias/bomberos/index': ('Presupuesto de Bomberos de Tijuana 2026 | Tijuana en Cifras', 'Cuánto dinero tienen los Bomberos de Tijuana en 2026, en qué se usa, cuántas plazas hay y por qué aparecen dos cifras distintas.'),
@@ -33,6 +36,9 @@ PAGINAS = {
  'temas/combustible/index': ('Presupuesto para combustible del municipio de Tijuana 2026 | Tijuana en Cifras', 'Cuánto dinero hay para combustible en el municipio de Tijuana en 2026, qué dependencias lo tienen y cuánto se gastó en 2025.'),
  'temas/obra-publica/index': ('Cuánto hay para obra pública en Tijuana en 2026 y en qué se usará | Tijuana en Cifras', 'Cuánto del dinero para obra pública de Tijuana en 2026 tiene una lista de obras, cuánto no y qué dicen los documentos por delegación.'),
  'temas/personal-por-dependencia/index': ('Plazas y gasto de personal por dependencia en Tijuana 2026 | Tijuana en Cifras', 'Cuántas plazas tiene cada dependencia del municipio de Tijuana en 2026 y cuánto dinero hay para su personal.'),
+ 'temas/predial-2027/index': ('Predial 2027 en Tijuana: cómo se calcula, fechas y descuentos | Tijuana en Cifras', 'Cómo se calcula el predial 2027 en Tijuana, hasta cuándo se paga, qué descuentos hay y qué tasa se aplica, con la página oficial de cada regla.'),
+ 'temas/valores-catastrales/index': ('Valores catastrales de Tijuana 2027 por colonia | Tijuana en Cifras', 'Busca tu colonia y compara el valor catastral del suelo por metro cuadrado en Tijuana, en 2026 y 2027, con la página oficial de cada dato.'),
+ 'temas/tarifas-2027/index': ('Cuánto cuestan los trámites municipales en Tijuana en 2027 | Tijuana en Cifras', 'Precio de actas, constancias, licencias para obras en casa, mascotas y estacionómetros en Tijuana en 2027, según la Ley de Ingresos.'),
  'datos': ('Datos abiertos del presupuesto de Tijuana, de 2020 a 2026 | Tijuana en Cifras', 'Datos abiertos del presupuesto de Tijuana en CSV y JSON, con la explicación de cada archivo y columna.'),
  'como-funciona': ('Cómo funciona y fuentes | Tijuana en Cifras', 'De dónde salen las cifras del presupuesto de Tijuana, cómo se verifican contra los PDF oficiales y qué límites tienen.'),
  'glosario': ('Glosario del presupuesto municipal de Tijuana | Tijuana en Cifras', 'Qué significan partida, ramo, unidad ejecutora, FORTAMUN y otras palabras del presupuesto, en lenguaje sencillo.'),
@@ -125,7 +131,8 @@ def pie(p):
     return comparte(p) + f'''
 <footer class="banda pie"><div>
 <div><h2>Tijuana en Cifras · Proyecto ciudadano independiente</h2>
-<p>{QUIENES} No pertenecemos al Ayuntamiento ni a ningún partido político. Las cifras salen de los documentos de la Tesorería Municipal; si algo no coincide, manda el documento oficial.</p>
+<p>{QUIENES} No pertenecemos al Ayuntamiento ni a ningún partido político.</p>
+<p>{AVISO}</p>
 <p><a href="{REPO}/blob/main/CHANGELOG.md">Versión {VERSION}</a></p></div>
 <nav aria-label="Datos del presupuesto"><h3>Consulta</h3>{''.join(liga(k, t, p) for k, t in MENU[:7])}</nav>
 <nav aria-label="Sobre el sitio"><h3>El proyecto</h3>{''.join(liga(k, t, p) for k, t in [('quienes-somos', 'Quiénes somos'), *MENU[7:], ('correcciones', 'Correcciones'), ('glosario', 'Glosario'), ('privacidad', 'Privacidad y cookies')])}</nav>

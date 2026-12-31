@@ -123,6 +123,8 @@ pre{background:var(--suave);padding:16px;border-radius:var(--radio);max-width:70
 .cuatro{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:24px 32px}.cuatro b{display:block;font-size:1.8rem;line-height:1.2}.cuatro span{color:var(--ink2)}.cuatro~.nota{margin-top:24px}
 .lista .num{text-align:right}.sub{margin-top:48px}
 .prueba{font-size:1rem;line-height:1.5;color:var(--ink2);max-width:70ch}.titular .intro .prueba{font-size:1rem}.portada .prueba{color:var(--campo2);margin-top:16px;max-width:44ch}.prueba+.cuatro{margin-top:8px}
+.ojo{font-size:1rem!important;border:1.5px solid var(--oro);border-radius:var(--radio);padding:12px 16px;max-width:70ch}
+.zonas :is(th,td) small{display:block;font-weight:400;color:var(--ink2);white-space:nowrap}.acciones:has(#mas){margin-top:24px}
 .cab .antetitulo{font-size:1.1rem;font-weight:650;color:#fff;margin-bottom:-12px}
 .comparte{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;border-top:1px solid var(--linea);padding-block:32px}.comparte h2{font-size:1.2rem}.comparte .nota:empty{display:none}
 .correcciones{list-style:none;margin:0;padding:0;border-top:1px solid var(--linea)}.correcciones>li{padding:32px 0;border-bottom:1px solid var(--linea)}.correcciones h2{font-size:1.4rem}.correcciones h2+p{margin:8px 0 24px}
@@ -146,7 +148,7 @@ pre{background:var(--suave);padding:16px;border-radius:var(--radio);max-width:70
  .minis{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}.grupos summary{grid-template-columns:1rem minmax(0,1fr) auto}.grupos summary .pista{grid-column:2/-1;grid-row:2}.grupos .lista{margin-left:0}
  /* Un nombre corto comparte renglón con su cifra; uno largo la baja al siguiente. */
  .comparada li{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:16px}.comparada .cifras,.bala{flex:0 0 100%}
- .lista li{flex-wrap:wrap;gap:4px 16px}.lista li>:first-child{flex:1 1 auto}
+ .lista li{flex-wrap:wrap;gap:4px 16px}.lista li>:first-child{flex:1 1 auto}.lista li>.num{margin-left:auto}
  .portada>div,.reparto,.evolucion,.datos,.lee,.dos,dl,.filtros{grid-template-columns:minmax(0,1fr)}figure svg{max-width:280px}figcaption{min-height:0}.resumen{border-left:0;border-top:1px solid #ffffff4d;padding:24px 0 0}.series{grid-template-columns:repeat(2,minmax(0,1fr))}.series button{padding:12px}.medida{width:100%}
  .cien summary{grid-template-columns:3.2rem minmax(0,1fr) auto}.cien .pista{grid-column:2/-1;grid-row:2}.cien details p{padding-left:calc(3.2rem + 16px)}
  .fila{grid-template-columns:minmax(0,1fr) auto}.fila .pista{grid-column:1;grid-row:2}.fila .pct{grid-column:2;grid-row:2}.fila .ir{display:none}

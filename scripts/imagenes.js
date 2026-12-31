@@ -41,7 +41,7 @@ const SECCIONES = [ // página, etiqueta, fuente, dirección
   ['explorar', 'Presupuesto · 2026', 'Tesorería Municipal de Tijuana', '/explorar'],
   ['cambios', 'Presupuesto · 2020 a 2026', 'Tesorería Municipal de Tijuana e INEGI', '/cambios'],
   ['gasto-real', 'Gasto real · 2025', 'Cuenta Pública 2025 de Tijuana', '/gasto-real'],
-  ['ingresos', 'Ingresos · 2026', 'Ley de Ingresos de Tijuana 2026', '/ingresos'],
+  ['ingresos', 'Ingresos · 2027', 'Ley de Ingresos de Tijuana 2027', '/ingresos'],
   ['obras', 'Obras y contratos de Tijuana · 2026', 'Programa anual de obra pública 2026', '/obras'],
   ['personal', 'Personal del municipio · 2026', 'Comparativo de plazas 2025-2026, Tesorería de Tijuana', '/personal'],
   ['dependencias/bomberos/index', 'Bomberos · 2026', 'Tesorería Municipal de Tijuana', '/dependencias/bomberos'],
@@ -49,6 +49,9 @@ const SECCIONES = [ // página, etiqueta, fuente, dirección
   ['temas/combustible/index', 'Combustible · 2026', 'Tesorería Municipal de Tijuana', '/temas/combustible'],
   ['temas/obra-publica/index', 'Obra pública · 2026', 'Tesorería Municipal de Tijuana', '/temas/obra-publica'],
   ['temas/personal-por-dependencia/index', 'Personal por dependencia · 2026', 'Tesorería Municipal de Tijuana', '/temas/personal-por-dependencia'],
+  ['temas/predial-2027/index', 'Predial · 2027', 'Periódico Oficial del Estado, 30 de diciembre de 2026', '/temas/predial-2027'],
+  ['temas/valores-catastrales/index', 'Valor del suelo · 2026 y 2027', 'Periódico Oficial del Estado de Baja California', '/temas/valores-catastrales'],
+  ['temas/tarifas-2027/index', 'Trámites municipales · 2027', 'Ley de Ingresos de Tijuana 2027', '/temas/tarifas-2027'],
   ['datos', 'Datos abiertos · 2020 a 2026', 'Documentos oficiales del municipio de Tijuana', '/datos'],
 ];
 for (const [pagina, etiqueta, fuente, ruta] of SECCIONES) {

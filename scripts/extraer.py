@@ -242,6 +242,62 @@ total_ing = int(re.search(r'TOTAL, DE INGRESOS +([\d,]+)', '\n'.join(ley))[1].re
 exige(abs(sum(v for k, v in monto_ing.items() if len(k) == 1) - total_ing) <= 2, 'total de la Ley de Ingresos')
 for k in monto_ing:
     if len(k) == 1: exige(abs(sum(v for q, v in monto_ing.items() if len(q) == 2 and q[0] == k) - monto_ing[k]) <= 2, f'rubro de ingresos {k}')
+# 13b. Ley de Ingresos 2027 (Periódico Oficial del 30 de diciembre de 2026): mismas comprobaciones que 2026
+def paginas(n):  # {número de página impreso: texto en un solo renglón}
+    return {int(re.search(r'Página +(\d+)', p)[1]): re.sub(r'\s+', ' ', p) for p in (F/n).read_text(encoding='utf-8').split('\f') if p.strip()}
+ley27 = [l for l in leer('2027_LeyDeIngresos_paginas9a13.txt') if l.strip()]; ing27 = tabla_csv('ingresos-2027.csv')
+for x in ing27:
+    donde = [i for i, l in enumerate(ley27) if re.match(rf'^ *{x["clave"]}(?: |$)', l)]
+    exige(any(f"{int(x['estimado_2027']):,}" in ' '.join(ley27[max(0, i-3):i+3]) for i in donde), f"ingreso 2027 {x['clave']} {x['nombre']}")
+monto27 = {x['clave']: int(x['estimado_2027']) for x in ing27}
+total27 = int(re.search(r'TOTAL, DE INGRESOS +([\d,]+)', '\n'.join(ley27))[1].replace(',', ''))
+exige(abs(sum(v for k, v in monto27.items() if len(k) == 1) - total27) <= 2, 'total de la Ley de Ingresos 2027')
+for k in monto27:
+    if len(k) == 1: exige(abs(sum(v for q, v in monto27.items() if len(q) == 2 and q[0] == k) - monto27[k]) <= 2, f'rubro de ingresos 2027 {k}')
+for k in ('12', '82'): exige(abs(sum(v for q, v in monto27.items() if len(q) == 4 and q[:2] == k) - monto27[k]) <= 2, f'tipo de ingresos 2027 {k}')
+exige(total27 < CITAS['ingresos27'], 'la ley 2027 es menor que la iniciativa')
+
+# 13c. Valor del suelo por zona, 2026 y 2027. El PDF parte los nombres largos en dos renglones y repite la clave 2042 en tres colonias
+def zonas(n):
+    o, act, lee = {}, None, False
+    for p in (F/n).read_text(encoding='utf-8').split('\f'):
+        if not p.strip(): continue
+        pag = int(re.search(r'Página +(\d+)', p)[1])
+        for l in p.splitlines():
+            if 'TABLA DE VALORES UNITARIOS PARA' in l: lee, act = not o or 'PARA LAS' in l, None; continue  # Entre las zonas y las no urbanizadas vienen las calles, que no se leen
+            if 'AJUSTE' in l: lee = False
+            if not lee or not l.strip() or 'PERIÓDICO' in l or re.match(r'^\s*(\d{1,3}\s*$|ZONAS? |ZONA$|HOM|REFERENCIA|VALOR|M2)', l): continue
+            if m := re.match(r'^\s*(\d{4}(?:-[NS])?|90\d)\s+(\S.*?)(?:\s+'+AMT+r')?\s*$', l):
+                act = (m[1], sum(k[0] == m[1] for k in o)); o[act] = [re.sub(r'\s+', ' ', m[2]), m[3] and num(m[3]), pag]
+            else:
+                exige(act, f'{n}, página {pag}: {l.strip()}')
+                if re.match(r'^\s*'+AMT+r'\s*$', l) and o[act][1] is None: o[act][1] = num(l.strip())
+                else: o[act][0] += ' ' + l.strip()
+    exige(all(v[1] for v in o.values()), n + ': zona sin valor'); return o
+z26, z27 = zonas('2026_ValoresCatastrales_paginas322a347y391.txt'), zonas('2027_ValoresCatastrales_paginas333a356y397.txt')
+exige(len(z26) == 939 and len(z27) == 941, 'número de zonas catastrales')  # Contadas también con un segundo lector de PDF
+exige(all(z26[k][0] == z27[k][0] for k in z26 if k in z27) and {k[0] for k in z26 if k not in z27} == {'3065'}, 'zonas de 2026 y 2027')
+
+# 13d. Tarifas 2027: cada una debe aparecer en su página, con su texto y su número de veces la UMA justo después
+UMA = num(re.search(r'Diario +([\d.]+) pesos', '\n'.join(leer('2026_INEGI_UMA.txt')))[1])
+sin_puntos = lambda t: re.sub(r'\s+', ' ', re.sub(r'(?:\. ?){2,}(?!\d)', ' ', t))
+hoja = {k: sin_puntos(v) for k, v in paginas('2027_LeyDeIngresos_tarifas.txt').items()}; tarifas = tabla_csv('tarifas-2027.csv')
+for x in tarifas:
+    t = hoja[int(x['pagina'])]; valor = 'EXENTO' if x['veces_uma'] == '0' else x['veces_uma'] + ' VECES'
+    exige(re.search(re.escape(x['texto_en_la_ley']) + r'[ .]*' + re.escape(valor), t), f"tarifa: {x['servicio']}, página {x['pagina']}")
+
+# 13e. Reglas del predial: cada frase que resume la ficha debe estar en la página que cita
+reglas = {**paginas('2027_LeyDeIngresos_paginas14a19.txt'), **paginas('2027_EstimulosFiscales_paginas430a435.txt'), **paginas('2027_LeyDeIngresos_tarifas.txt')}
+for p, frases in {
+ 14: ['multiplicando los Valores Catastrales Unitarios de Terreno y Construcción'], 15: ['4.29 AL MILLAR', '100% (cien por ciento) del valor unitario de construcción'],
+ 16: ['deberá cubrir adicionalmente', 'uso industrial 4.10 al millar', 'Predios baldíos 3.70 al millar', 'suburbanos 3.70 al millar'], 17: ['menor a 3.99 veces la unidad de medida', '01 de enero al 31 de marzo', 'causará recargos'],
+ 19: ['12% (doce por ciento) en el mes de enero', '10% (diez por ciento) en el mes de febrero', '5% (cinco por ciento) en el mes de marzo', 'exención de un 3% (tres por ciento) adicional', 'una sola exhibición'],
+ 430: ['construcciones verticales de 5 niveles o más, quienes podrán pagar con un 20% del valor de la construcción'],
+ 431: ['Ejercicio Fiscal del 2022', 'disminución del quince (15) por ciento'], 432: ['no podrá generar para los contribuyentes un pago del Impuesto Predial menor', 'no limita la aplicación', 'cincuenta por ciento (50%)', 'del mismo propietario y con una clave catastral'],
+ 433: ['veinticinco por ciento (25%)', 'ochenta por ciento(80%)', 'cincuenta y cinco por ciento (55%)', 'cuatro niveles e inferiores', 'tasa del 2.46 al millar', 'tasa de 3.50 al millar'],
+ 434: ['una sola propiedad del contribuyente', 'edad igual o mayor a los sesenta años', '0.84 al millar', 'una sola casa habitación'],
+ 40: ['menores de edad, pagarán el 50% (cincuenta por ciento)', 'personas migrantes, estarán exentos de pago, previa solicitud'], 195: ['Adultos mayores y personas con discapacidad', 'quedarán exentas de cubrir el monto para el trámite de certificado o constancia de residencia']}.items():
+    for t in frases: exige(t in reglas[p], f'página {p} de la Ley de Ingresos 2027: {t}')
 ing25 = {x['rubro']: [int(x[k]) for k in ('estimado', 'ampliaciones_reducciones', 'modificado', 'devengado', 'recaudado')] for x in tabla_csv('ingresos-2025.csv')}
 for k, v in ing25.items(): exige(abs(v[0] + v[1] - v[2]) <= 2, f'ingresos 2025, {k}')
 for i in range(5): exige(abs(sum(v[i] for k, v in ing25.items() if k != 'Total') - ing25['Total'][i]) <= 3, f'ingresos 2025, columna {i}')
@@ -264,6 +320,9 @@ def tabla(f, cab, filas):
     with open(R/'public/datos'/f, 'w', newline='', encoding='utf-8-sig') as h: w = csv.writer(h); w.writerow(cab); w.writerows(filas)
 CAPS = ['Servicios personales','Materiales y suministros','Servicios generales','Transferencias, subsidios y ayudas','Bienes muebles, inmuebles e intangibles','Inversión pública','Inversiones financieras y provisiones','Participaciones y aportaciones','Deuda pública']
 tabla('historico-por-capitulo.csv', ['anio', 'capitulo', 'nombre', 'monto'], [[a, f'{c}0000', CAPS[c-1], f"{h['c'].get(str(c), 0):.2f}"] for a, h in hist.items() for c in range(1, 10)])
+def cambio(k): return (z27[k][1] / z26[k][1] - 1) * 100 if k in z26 else None
+tabla('valores-catastrales-2026-2027.csv', ['zona', 'nombre', 'valor_m2_2026', 'valor_m2_2027', 'cambio_porcentual', 'pagina_2026', 'pagina_2027'],
+ [[k[0], n, z26[k][1] if k in z26 else '', v, f'{cambio(k):.1f}' if k in z26 else '', z26[k][2] if k in z26 else '', p] for k, (n, v, p) in z27.items()])
 tabla('partidas-2025-2026.csv', ['partida', 'nombre', 'monto_2025', 'monto_2026', 'definicion'], [[c, out['partidas'][c]['n'], g25[c][1] if c in g25 else 0, g26[c][1] if c in g26 else 0, defs.get(c, '')] for c in used])
 print(f"OK: {n} renglones, {sum(len(r['u']) for r in ramos.values())} unidades, {len(g26)} partidas, total {gran}; sin definición: {[c for c in g26 if c not in defs]}")
 
@@ -324,16 +383,18 @@ pagina('index', cien=cien, monedas=monedas, columnas=columnas,
 # Fecha, documento y página junto a la cifra principal de cada sección. Cambia REVISADO solo después de abrir cada PDF y ver la cifra en esa página.
 REVISADO = '28 de diciembre de 2026'
 WEB = 'https://www.tijuana.gob.mx/'; EGR = WEB + 'Dependencias/Tesoreria/PresupuestoEgresos/'; CP = WEB + 'dependencias/tesoreria/cp/'
-def prueba(*docs, que='esta cifra', ver='comprobarla'):  # (nombre, dirección, páginas)
+REVISADO27 = '31 de diciembre de 2026'  # Igual, para lo que sale de la Ley de Ingresos 2027
+def prueba(*docs, que='esta cifra', ver='comprobarla', fecha=REVISADO):  # (nombre, dirección, páginas)
     l = [f'<a href="{u}#page={re.match(r"[0-9]+", g)[0]}">{n}</a>, página{"" if g.isdigit() else "s"} {g}' for n, u, g in docs]
-    return f'<p class="prueba">Revisamos {que} el {REVISADO}. Puedes {ver} en {" y ".join(l)}.</p>'
+    return f'<p class="prueba">Revisamos {que} el {fecha}. Puedes {ver} en {" y ".join(l)}.</p>'
+LI26, LI27 = CP + '2026/LI-TJBC_E-2026.pdf', CP + '2027/LI-TJBC_E-2027.pdf'
 UNIDAD = EGR + '2026/LDPEGP/PPE_PorUnidadEjecutorayPartida.pdf'; PLAZAS = EGR + '2026/XII/ComparativodePlazas_2025-2026.pdf'
 for p, h in {
  'index': prueba(('el Acta 32 de Cabildo', WEB + 'dependencias/cabildo/documentos/ACTA_32_XXV_13%20de%20Noviembre%20de%202025.pdf', '31')),
  'explorar': prueba(('el presupuesto por unidad y partida', UNIDAD, '330'), que='el total', ver='comprobarlo'),
  'cambios': prueba(('el presupuesto de 2020', EGR + '2020/ClasificacionObjetoGastoCapituloConcepto.pdf', '1'), ('el de 2026', EGR + '2026/LDPEGP/PPE_PorObjetodelGasto_CapituloyConcepto.pdf', '2'), que='los totales de 2020 y 2026', ver='comprobarlos'),
  'gasto-real': prueba(('la Cuenta Pública 2025', CP + '2025/I/II.InformacionPresupuestaria/B1-EAE_ClasificacionPorObjetodelGasto.pdf', '3'), que='estas cifras', ver='comprobarlas'),
- 'ingresos': prueba(('la Ley de Ingresos 2026', CP + '2026/LI-TJBC_E-2026.pdf', '13')),
+ 'ingresos': prueba(('la Ley de Ingresos 2027', LI27, '13'), fecha=REVISADO27),
  'obras': prueba(('el programa anual de obra', EGR + '2026/XIII/ProgramaAnualdeObraPublica_2026.pdf', '2, 4, 5, 6 y 7'), que='la lista'),
  'personal': prueba(('el comparativo de plazas', PLAZAS, '1'), que='estas cifras', ver='comprobarlas')}.items(): pagina(p, prueba=h)
 from plantilla import QUIENES
@@ -409,13 +470,17 @@ pagina('gasto-real', titular=f'En 2025 se gastaron {mill(T25[3])}: {mill(T25[3] 
  t_gasto=f'{CORTO[tipos25[0][0]]} fue el mayor gasto de 2025: {tipos25[0][1][3] / T25[3] * 100:.0f} de cada 100 pesos',
  tipos=comparada([real(CORTO[c], v) for c, v in tipos25], 'Aprobado', 'Gastado') + tabla_ver('Ver la tabla, con lo ya pagado', ('Tipo de gasto', *CAB), [reng(CORTO[c], v) for c, v in tipos25]))
 pct = lambda v: f'{v:.1f}%' if v >= .05 else 'Menos de 0.1%'
-FUENTES = [('81', 'Participaciones federales y estatales', 'La parte que le toca a Tijuana de los impuestos que cobran la Federación y el Estado'), ('1', 'Impuestos', f'Sobre todo el predial, {mill(monto_ing["1201"])}, y el de compra de inmuebles, {mill(monto_ing["1202"])}'),
- ('82', 'Fondos federales con destino fijo', f'FORTAMUN, {mill(monto_ing["8202"])}, y FISM, {mill(monto_ing["8201"])}'), ('4', 'Derechos', 'Cobros por servicios y permisos, como registro civil, bomberos o licencias'), ('6', 'Aprovechamientos', 'Principalmente multas'),
- ('7', 'Ingresos de los organismos paramunicipales', 'Lo que cobran por sus servicios DIF, IMDET, IMAC y otros'), ('84', 'Incentivos por colaboración fiscal', 'Por ayudar a cobrar impuestos y multas federales y estatales'), ('5', 'Productos', 'La ley no detalla qué agrupa'), ('83', 'Convenios', 'Fondo de la Zona Federal Marítimo Terrestre (ZOFEMAT)')]
-exige(abs(sum(monto_ing[k] for k, _, _ in FUENTES) - total_ing) <= 3, 'fuentes de ingreso')
-FUENTES.sort(key=lambda t: -monto_ing[t[0]]); fuera = sum(monto_ing[k] for k in ('81', '82', '83', '84'))
-pagina('ingresos', titular=f'Para 2026 el municipio espera recibir {mill(total_ing)}', origen=f'De cada 100 pesos, {fuera / total_ing * 100:.0f} vienen de la Federación y el Estado.',
- fuentes=''.join(f'<li><span>{e(t)}<small>{e(d)}</small>{barra(monto_ing[k], monto_ing[FUENTES[0][0]])}</span><span class="num">{mdp(monto_ing[k])}<small>{pct(monto_ing[k] / total_ing * 100)}</small></span></li>' for k, t, d in FUENTES),
+FUENTES = [('81', 'Participaciones federales y estatales', 'La parte que le toca a Tijuana de los impuestos que cobran la Federación y el Estado'), ('1', 'Impuestos', f'Sobre todo el predial, {mill(monto27["1201"])}, y el de compra de inmuebles, {mill(monto27["1202"])}'),
+ ('82', 'Fondos federales con destino fijo', f'FORTAMUN, {mill(monto27["8202"])}, y FISM, {mill(monto27["8201"])}'), ('4', 'Derechos', 'Cobros por servicios y permisos, como registro civil, bomberos o licencias'), ('6', 'Aprovechamientos', 'Principalmente multas'),
+ ('7', 'Ingresos de los organismos paramunicipales', 'Lo que cobran por sus servicios DIF, IMDET, IMAC y otros'), ('84', 'Incentivos por colaboración fiscal', 'Por ayudar a cobrar impuestos y multas federales y estatales'), ('5', 'Productos', 'La ley no detalla qué agrupa'), ('83', 'Convenios', 'Convenio de administración del predial y fondo de la Zona Federal Marítimo Terrestre (ZOFEMAT)')]
+for m, t in ((monto_ing, total_ing), (monto27, total27)): exige(abs(sum(m[k] for k, _, _ in FUENTES) - t) <= 3, 'fuentes de ingreso')
+FUENTES.sort(key=lambda t: -monto27[t[0]]); fuera = sum(monto27[k] for k in ('81', '82', '83', '84'))
+sube27 = sorted(((n, '', monto_ing[k], monto27[k]) for k, n, _ in FUENTES), key=lambda t: -abs(t[3] - t[2]))
+pagina('ingresos', titular=f'Para 2027 el municipio espera recibir {mill(total27)}', origen=f'De cada 100 pesos, {fuera / total27 * 100:.0f} vienen de la Federación y el Estado.',
+ fuentes=''.join(f'<li><span>{e(t)}<small>{e(d)}</small>{barra(monto27[k], monto27[FUENTES[0][0]])}</span><span class="num">{mdp(monto27[k])}<small>{pct(monto27[k] / total27 * 100)}</small></span></li>' for k, t, d in FUENTES),
+ t_cambio=f'Son {mill(total27 - total_ing)} más que en 2026: {(total27 / total_ing - 1) * 100:.1f}%',
+ cambio=comparada([('Total', '', total_ing, total27)] + sube27, 'En 2026', 'En 2027'),
+ detalle=comparada([(n, '', monto_ing[k], monto27[k]) for k, n in (('1201', 'Predial'), ('1202', 'Impuesto por compra de inmuebles'), ('8202', 'FORTAMUN'), ('8201', 'FISM'))], 'En 2026', 'En 2027', clave=False),
  t_cobrado=f'En 2025 se recibieron {mill(abs(ing25["Total"][4] - ing25["Total"][0]))} {"menos" if ing25["Total"][4] < ing25["Total"][0] else "más"} de lo esperado',
  cobrado=comparada([(k, '', v[0], v[4]) for k, v in sorted(ing25.items(), key=lambda t: -t[1][4])], 'Esperado', 'Recibido'))
 
@@ -465,7 +530,7 @@ pagina('temas/presupuesto-2026/index', titular=f'El presupuesto de Tijuana para 
  datos=fichas((f'${float(gran) / HABITANTES:,.0f}', 'por habitante en todo el año'), (f'${float(gran) / 365 / M:,.1f}', 'millones de pesos por día, en promedio'), (f'+{sube25:.1f}%', 'frente al proyecto de 2025')),
  parecidas=''.join(f'<li><span>{t}<small>{d}</small></span><span class="num">{mill(v)}</span></li>' for t, d, v in (
   ('Presupuesto de egresos 2026', 'Lo que se planea gastar. Es la cifra de esta página.', gran), ('Ley de Ingresos 2026', f'Lo que se espera recibir. Es {mill(total_ing - int(gran))} más que lo planeado para gastar, y los documentos que revisamos no explican la diferencia.', total_ing),
-  ('Presupuesto de egresos 2025', 'Lo que se aprobó para el año anterior.', T25[0]), ('Gasto real de 2025', 'Lo que se gastó al cierre de ese año, según la Cuenta Pública.', T25[3]), ('Iniciativa de Ley de Ingresos 2027', 'Lo que se espera recibir el año siguiente. No es el presupuesto de egresos 2027.', CITAS['ingresos27']))),
+  ('Presupuesto de egresos 2025', 'Lo que se aprobó para el año anterior.', T25[0]), ('Gasto real de 2025', 'Lo que se gastó al cierre de ese año, según la Cuenta Pública.', T25[3]), ('Ley de Ingresos 2027', 'Lo que se espera recibir el año siguiente. No es el presupuesto de egresos 2027.', total27))),
  t_quien=f'Tres dependencias tienen {sum(v for _, _, v in gasto_dep[:3]) / gran * 100:.0f} de cada 100 pesos', quien=primeras(gasto_dep, 6, gran, f'las otras {len(gasto_dep) - 6}'))
 
 # Combustible: partida 26101
@@ -515,6 +580,43 @@ pagina('temas/personal-por-dependencia/index', titular=f'Seguridad tiene {pd[0][
  t_pago=f'Seguridad suma {mill(seg_per)} de los {mill(tp1)} para personal', r_pago=f'En la lista aparece en dos renglones: la Secretaría de Seguridad y el fondo federal FORTAMUN. La Secretaría de Finanzas sale primero porque ahí está Oficialía Mayor, que concentra las aportaciones para servicio médico, {mill(ss["14101"])}, y para el fondo de pensiones, {mill(ss["14102"])}. Ninguna otra oficina tiene dinero en esas dos partidas.',
  pago=primeras(per_dep, 6, tp1, f'las otras {len(per_dep) - 6}'))
 
+# Predial 2027, valores del suelo y tarifas: cada regla y cada precio enlaza a su página del Periódico Oficial
+ref = lambda *p, doc=LI27: ' y '.join(f'<a href="{doc}#page={x}">página {x}</a>' for x in p)
+Ref = lambda *p, doc=LI27: ref(*p, doc=doc).replace('página', 'Página', 1)  # Al inicio de una frase
+lista = lambda l: ''.join(f'<li><span>{a}<small>{b}</small></span><span class="num">{c}</span></li>' for a, b, c in l)
+pesos_uma = lambda v: f'${(D(v) * UMA).quantize(D("0.01")):,}'
+pagina('temas/predial-2027/index', prueba=prueba(('la Ley de Ingresos 2027', LI27, '14 a 19'), ('el decreto de estímulos fiscales', LI27, '431 a 435'), que='estas reglas', ver='comprobarlas', fecha=REVISADO27),
+ fechas=lista((('Si pagas en enero', f'En un solo pago. {Ref(19)}', '12% menos'), ('Si pagas en febrero', f'En un solo pago. {Ref(19)}', '10% menos'), ('Si pagas en marzo', f'En un solo pago. {Ref(19)}', '5% menos'), ('Si pagas por internet', f'En el portal del municipio, además de cualquier otro descuento. {Ref(19)}', '3% menos'))),
+ tasas=lista((('Casa habitación', f'Una sola propiedad por persona. {Ref(433, 434)}', '2.46'), ('Casa de personas de 60 años o más, jubiladas, pensionadas o con discapacidad', f'Una sola casa por persona. {Ref(434)}', '0.84'), ('Casa habitación multifamiliar', f'Una sola propiedad por persona. {Ref(433, 434)}', '3.50'), ('Las demás propiedades', f'Es la tasa general. {Ref(15)}', '4.29'))),
+ extra=f'La ley agrega un cobro para los terrenos industriales, de 4.10 al millar, y para los baldíos, rústicos y suburbanos, de 3.70 al millar ({ref(16)}). Los baldíos que se usan como estacionamiento de un comercio no lo pagan, si una inspección lo confirma.',
+ minimo=f'El predial no puede ser menor a 3.99 veces la UMA ({ref(17)}). Con la UMA de 2026, {pesos_uma("1")} diarios según el <a href="https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf">INEGI</a>, son {pesos_uma("3.99")}. El INEGI actualiza la UMA cada año.')
+def nombre_zona(s):
+    def uno(i, w):
+        a = re.sub(r'^\W+|\W+$', '', w)
+        if re.fullmatch(r'[IVX]+|(?:[A-ZÑ]\.)+[A-ZÑ]?|LC|UABC|INFONAVIT|[A-Z]-?\d+|[A-Z]', a) and not (a == 'Y' or a == 'A'): return w
+        if a.lower() in MINUS and i: return w.lower()
+        return re.sub(r'[^\W\d_]+', lambda m: m[0] if m[0].islower() else m[0][:1] + m[0][1:].lower(), w) if not re.match(r'\W*\d', w) else w.lower()
+    return ' '.join(uno(i, w) for i, w in enumerate(s.split()))
+comunes = [k for k in z27 if k in z26]; fuertes = sorted((k for k in comunes if cambio(k) > 5), key=lambda k: -cambio(k)); parejas = len(comunes) - len(fuertes)
+exige(all(3.4 < cambio(k) < 4.6 for k in comunes if k not in fuertes) and len(fuertes) == 12 and len(z27) - len(comunes) == 3, 'cambios en los valores del suelo')
+pesos2 = lambda v: f'${v:,.0f}'
+exige(all(v[1] == int(v[1]) for v in [*z26.values(), *z27.values()]), 'valores del suelo con centavos')
+def fila_z(k):
+    n, v, p = z27[k]; a = z26.get(k); hoja_z = lambda doc, x, año: f'<small><a href="{doc}#page={x}" aria-label="Página {x} del documento de {año}">pág. {x}</a></small>'
+    return f'<tr><th scope="row">{e(nombre_zona(n))}<small>Zona {k[0]}</small></th><td class="num">{pesos2(a[1]) + hoja_z(LI26, a[2], 2026) if a else "–"}</td><td class="num">{pesos2(v)}{hoja_z(LI27, p, 2027)}</td><td class="num">{f"+{cambio(k):.1f}%" if a else "Nueva"}</td></tr>'
+pagina('temas/valores-catastrales/index', titular=f'{parejas} de {len(z27)} zonas suben cerca de 4% en 2027', prueba=prueba(('la tabla de valores 2026', LI26, '322 a 347 y 391'), ('la de 2027', LI27, '333 a 356 y 397'), que='estos valores', ver='comprobarlos', fecha=REVISADO27),
+ datos=fichas((f'{len(z27)}', 'zonas con valor para 2027'), (f'{len(fuertes)}', f'zonas suben más: entre {cambio(fuertes[-1]):.0f}% y {cambio(fuertes[0]):.0f}%'), ('0', 'zonas bajan de valor')),
+ fuertes=comparada([(e(nombre_zona(z27[k][0])), f'Sube {cambio(k):.1f}%. Zona {k[0]}. {Ref(z26[k][2], doc=LI26)} de 2026 y {ref(z27[k][2])} de 2027', z26[k][1], z27[k][1]) for k in fuertes], 'En 2026', 'En 2027'),
+ nuevas=f'Tres claves no tienen valor de 2026 para comparar: {", ".join(e(nombre_zona(z27[k][0])) + " (" + k[0] + ")" for k in z27 if k not in z26)}. En 2026, Madero era una sola zona, la 3065, con un valor de {pesos2(z26[("3065", 0)][1])} ({ref(z26[("3065", 0)][2], doc=LI26)}). En 2027 se divide en dos.',
+ tabla='<thead><tr>' + th('Colonia o zona') + th('2026') + th('2027') + th('Cambio') + '</tr></thead><tbody id="zonas">' + ''.join(fila_z(k) for k in sorted(z27, key=lambda k: unicodedata.normalize('NFD', z27[k][0]))) + '</tbody>')
+exige(min(map(cambio, comunes)) > 0, 'ninguna zona baja')
+temas_t = {}
+for x in tarifas: temas_t.setdefault(x['tema'], []).append(x)
+pagina('temas/tarifas-2027/index', prueba=prueba(('la Ley de Ingresos 2027', LI27, '33 a 39, 64 a 69, 82, 84, 193 y 314'), que='estas tarifas', ver='comprobarlas', fecha=REVISADO27),
+ uma=f'La ley fija los precios en veces la UMA, una medida oficial que el INEGI actualiza cada año. Los pesos que mostramos usan la de 2026: {pesos_uma("1")} diarios, vigente desde el 1 de febrero de 2026 (<a href="https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.pdf">comunicado del INEGI, página 1</a>). Cuando cambie la UMA, cambiarán los pesos.',
+ tarifas=''.join(f'<h3 class="sub">{e(t)}</h3><ul class="lista">' + ''.join(f'<li><span>{e(x["servicio"])}<small>{e(x["nota"]) + ". " if x["nota"] else ""}{Ref(x["pagina"])}</small></span><span class="num">' + ('Sin costo' if x['veces_uma'] == '0' else f'{pesos_uma(x["veces_uma"])}<small>{x["veces_uma"]} veces la UMA</small>') + '</span></li>' for x in l) + '</ul>' for t, l in temas_t.items()),
+ exentos=f'<li>En el registro civil, las personas pensionadas, jubiladas, sus familias y los menores de edad pagan la mitad por documentos a su nombre ({ref(40)}).</li><li>También en el registro civil, no pagan las personas adultas mayores, con discapacidad, migrantes, indígenas, de escasos recursos o en situación de calle, ni las madres solteras. Deben solicitarlo y cumplir los requisitos ({ref(40, 41)}).</li><li>La constancia de residencia no tiene costo para personas adultas mayores o con discapacidad que lo acrediten ({ref(195)}).</li>')
+
 # Cifras redactadas a mano en las páginas: si los datos cambian y el texto no, se detiene
 suma = lambda f: sum(x[4] for x in todo if f(x))
 seg = suma(lambda x: x[0]['id'] in ('05', '32')); mayor_partida = max({x[2] for x in todo}, key=lambda c: g26[c][1])
@@ -523,12 +625,12 @@ exige({x[2] for x in todo if x[2][0] == '9'} == {'94101'}, 'deuda: solo gastos a
 a_mano = {
  'index': [mill(seg), f'{seg / gran * 100:.1f}% del total', mill(suma(lambda x: x[0]['id'] in ('32', '33'))), mill(suma(lambda x: x[2][:2] == '32')), mill(sum(v for c, (_, v) in g25.items() if c[:2] == '32')),
   mill(g26[mayor_partida][1]), mill(suma(lambda x: x[0]['id'] == '16')), f"{len(ramos['16']['u'])} organismos", mill(suma(lambda x: x[2][0] == '9')), mill(hist[2024]['c']['9']),
-  mill(hist[2025]['t']), mill(T25[3]), f'${gran:,.0f}', f'{HABITANTES:,}', f'{len(obras)} obras y estudios, y {len(contratos)} contratos', f'{plazas[-1][2]:,} plazas', mill(CITAS['ingresos27'])],
+  mill(hist[2025]['t']), mill(T25[3]), f'${gran:,.0f}', f'{HABITANTES:,}', f'{len(obras)} obras y estudios, y {len(contratos)} contratos', f'{plazas[-1][2]:,} plazas', mill(total27)],
  'explorar': [f'{n:,} renglones de {sum(len(r["u"]) for r in ramos.values())} unidades'],
  'obras': [f'{len(obras)} obras y estudios', mill(suma(lambda x: x[0]['id'] == '33')), mill(sum(D(c['monto_iva_incluido']) for c in contratos)), mdp(CITAS['camaras']), mdp(CITAS['obra_plurianual'])],
  'personal': [mill(suma(lambda x: x[2] == '47101')), f'{plazas[-1][2]:,} plazas para 2026, {plazas[-1][2] - plazas[-1][1]} más que en 2025', mill(montos[0]), f'{pesos[0]} de cada 100'],
  'gasto-real': [mill(CITAS['por_pagar']), mill(CITAS['proveedores']), mill(CITAS['guia25']), mill(real_dep[2025]['32'][3]), mill(next(u[3] for u in real_uni if 'para seguridad pública' in u[1])), mill(real_dep[2025]['05'][3]), mill(real_dep[2024]['03'][3]), mill(T25[3] - T25[4]), mill(real_anual[2024]['9'][3]), mill(real_anual[2024]['T'][3] - real_anual[2024]['9'][3])],
- 'ingresos': [mill(monto_ing['82']), mill(suma(lambda x: x[0]['id'] in ('32', '33'))), mill(monto_ing['7'])],
+ 'ingresos': [mill(monto_ing['82']), mill(suma(lambda x: x[0]['id'] in ('32', '33'))), mill(monto27['7']), mill(CITAS['ingresos27']), mill(CITAS['ingresos27'] - total27)],
  'como-funciona': [f"{sum(1 for _ in open(R/'fuentes/cotejo_unidades_2021_2023_2024.csv')) - 4:,} renglones", mill(CITAS['guia25']), mill(T25[3] - CITAS['guia25']), mill(T25[3]), f'{n:,} renglones', f'{plazas[-1][2]:,} plazas'], 'datos': [f'{n:,} renglones']}
 for p, textos in a_mano.items():
     # Las marcas generadas se quitan: solo interesa lo que alguien escribió
